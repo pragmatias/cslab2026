@@ -18,7 +18,7 @@ CV = "commerce_metrics."
 BY_COUNTRY = {"measures": [CV + "net_revenue"], "dimensions": [CV + "country"]}
 # endregion: by_country
 # region: measures
-MEASURES = {  # member -> (grain, ground truth)
+MEASURES = {  # member -> (grain, reference value)
     "shipping_revenue": ("orders", truth.shipping_revenue),
     "net_order_count": ("orders", truth.net_order_count),
     "collected_amount": ("payments", truth.collected_amount),

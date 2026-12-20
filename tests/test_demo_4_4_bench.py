@@ -1,6 +1,6 @@
 """Demo 4.4 - the bench of part 04 (15 questions, MCP servers, one pilot: the human drives Claude Code).
 
-The protocol itself (questions, ground truth, reference SQL, naive join) is checked by demo 4.1,
+The protocol itself (questions, reference value, reference SQL, naive join) is checked by demo 4.1,
 tests/test_demo_4_1_protocol.py. Three tests here. The first scores the transcripts the human deposits in
 output/demo_4_4_transcripts/claude-code/<server>/<Qnn>.txt, if any; it never replays a session, and it
 asserts no outcome: the result is what the transcripts say. The second scores the other runs of an arm

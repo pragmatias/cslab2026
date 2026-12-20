@@ -1,7 +1,7 @@
 """Demo 4.1 - The protocol of the bench, checked before any session: the naive join, measured.
 
 The 15 questions of bench/questions.py (10 governed, two of them simple, and 5 exploratory) each have a
-ground truth (bench/score.py on tests/truth.py). The raw SQL written with the grains in mind equals that
+reference value (bench/score.py on tests/truth.py). The raw SQL written with the grains in mind equals that
 truth where the protocol expects raw SQL to succeed (Q01, Q02, Q11-Q15); the naive join of orders, lines
 and payments does not (Q09: the trap exists). Output: output/demo_4_1_protocol.json. The transcripts are
 scored by tests/test_demo_4_4_bench.py, the silver arm checked there too.

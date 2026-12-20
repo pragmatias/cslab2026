@@ -5,7 +5,7 @@ demo 4.3). Asserted: the tools are cube_meta and cube_load, and no tool or argum
 identity; cube_meta lists the members of the view with the descriptions of the Cube model, unchanged;
 the measures without a description are exactly the four shares of the total added in part 01 (demo 1.4),
 as the bench sessions of demo 4.4 saw them; cube_load answers under the server's profile (global), with the
-ground truth.
+reference value.
 """
 import pytest
 

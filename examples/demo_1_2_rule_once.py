@@ -1,4 +1,4 @@
-"""Demo 1.2 - The rule written once in Cube: one SQL query, two SQL API users, the ground truth.
+"""Demo 1.2 - The rule written once in Cube: one SQL query, two SQL API users, the reference value.
 
 The query a BI tool sends is run on the view commerce_metrics as cube_global and as cube_manager_fr.
 The rule (net_revenue, net_order_count, aov_net) is the same YAML for both; the view's access policy

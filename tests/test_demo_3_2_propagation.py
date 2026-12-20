@@ -1,6 +1,6 @@
 """Demo 3.2 - Test 2: one business rule changes ("active customer", v1 -> v2). How many artefacts change in
 scenario A (the rule copied in Superset, Metabase, Streamlit mode 1, rules.md) and in scenario B (the
-Cube model)? After the switch, do the consumers of B equal the v2 ground truth, and after how long?
+Cube model)? After the switch, do the consumers of B equal the v2 reference value, and after how long?
 
 The rule is evaluated at a fixed date (as_of, from the generator), never at now().
 Output: output/demo_3_2_propagation.json (counts, values, delays, cache settings). The file state

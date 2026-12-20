@@ -1,4 +1,4 @@
-"""Ground truth of the cslab lab, computed in pure Python (Decimal) from the generated CSV files.
+"""reference value of the cslab lab, computed in pure Python (Decimal) from the generated CSV files.
 
 Independent of PostgreSQL, dbt and Cube: no SQL, no import of the lab's clients. Each measure is
 computed at its own grain (orders, order lines, payments), then combined.

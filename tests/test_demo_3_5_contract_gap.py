@@ -1,7 +1,7 @@
 """Demo 3.5 - Contract/practice gap: which partial refunds exceed the cap written in the contract of the customer's SLA?
 
 The SPARQL query (governance/queries/refund_cap_breaches.rq) runs on the Oxigraph projection loaded by
-governance/sync_to_oxigraph.py, where the caps were parsed from the text of the contracts. The ground truth
+governance/sync_to_oxigraph.py, where the caps were parsed from the text of the contracts. The reference value
 is tests/truth.py: caps written by hand, orders read from the CSV files, no SPARQL, no PostgreSQL.
 Output: output/demo_3_5_contract_gap.json.
 """

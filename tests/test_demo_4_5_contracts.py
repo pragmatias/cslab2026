@@ -2,7 +2,7 @@
 
 Two tests. The first checks the protocol before any run: the server exposes exactly three read-only
 tools, the text of the contracts carries what the five questions ask (cap, delay, clause of total
-refund), and the ground truth matches that text. The second scores the transcripts the human deposits
+refund), and the reference value matches that text. The second scores the transcripts the human deposits
 in output/demo_4_5_transcripts/<client>/mcp-contracts/<Knn>.txt, if any; it never replays a session and asserts no
 outcome. Output: output/demo_4_5_protocol.json (and output/demo_4_5_bench.json when transcripts exist)."""
 import json
