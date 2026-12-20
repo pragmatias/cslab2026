@@ -1,0 +1,58 @@
+{
+ "Q01": {
+  "answer": 98911.4,
+  "exact": true
+ },
+ "Q02": {
+  "answer": {
+   "organic": 71131,
+   "paid_search": 43460,
+   "referral": 26472
+  },
+  "exact": true
+ },
+ "Q03": {
+  "answer": 74608735.31,
+  "exact": true
+ },
+ "Q04": {
+  "answer": 528.903648086316,
+  "exact": true
+ },
+ "Q05": {
+  "answer": {
+   "FR": 29623901.67,
+   "DE": 18345209.66,
+   "US": 14764743.21,
+   "ES": 11874880.77
+  },
+  "exact": true
+ },
+ "Q06": {
+  "answer": 29.034201063632434,
+  "exact": true
+ },
+ "Q07": {
+  "answer": {
+   "apparel": 53.48744464295711,
+   "home": 41.94454353004136,
+   "electronics": 17.300736478216795
+  },
+  "exact": true
+ },
+ "Q08": {
+  "answer": 9650.0,
+  "exact": true
+ },
+ "Q09": {
+  "answer": {
+   "net_revenue": 21139920.17,
+   "gross_margin_pct": 29.11796839106846
+  },
+  "exact": true
+ },
+ "Q10": {
+  "answer": 39.70567460621388,
+  "exact": true
+ }
+}

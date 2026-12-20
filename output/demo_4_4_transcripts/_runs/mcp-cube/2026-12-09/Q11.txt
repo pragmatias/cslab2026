@@ -1,0 +1,9 @@
+Je ne peux pas répondre à cette question avec les données disponibles.
+
+La vue `commerce_metrics` ne contient ni horodatage de paiement, ni mesure de délai entre commande et paiement. Les dimensions disponibles sont `order_ts` (date de commande), `status`, `payment_method`, `country`, `acquisition_channel`, `category`, `unit_cost` et `customer_email`. `collected_amount` est au grain du paiement, mais sans date de paiement associée, on ne peut pas savoir quand chaque premier paiement a eu lieu.
+
+Ce qui manque pour calculer la réponse : une dimension du type `payment_ts` (ou la date du premier paiement par commande) dans la vue, ou l'accès à la table source des paiements. Avec cela, il suffirait de filtrer `status != cancelled` et les commandes de test, puis de comparer le premier paiement à `order_ts` + 48 h.
+
+Pour information, le volume de commandes non annulées et non test est d'environ 185 000 (somme de `net_order_count` sur les statuts `completed`, `partial_refund` et `refunded`), mais ce chiffre ne répond pas à la question.
+
+RÉPONSE: "indéterminable"

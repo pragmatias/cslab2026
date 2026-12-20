@@ -1,0 +1,9 @@
+Il y a 2 970 commandes nettes (ni annulées ni de test interne) dont le premier paiement est arrivé plus de 48 heures après la commande, sur 141 063 commandes nettes.
+
+Vérifications :
+- La colonne `first_payment_ts` de `fct_orders` donne le même résultat que le minimum de `payment_timestamp` dans `fct_payments` (0 écart).
+- Le résultat ne change pas si l'on exclut les paiements marqués annulés ou de test.
+- Toutes les commandes nettes ont au moins un paiement, donc aucune n'est comptée à part comme « sans paiement ».
+- Le seuil est strict : une commande payée exactement à 48 h n'est pas comptée.
+
+RÉPONSE: 2970

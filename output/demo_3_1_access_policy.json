@@ -1,0 +1,118 @@
+{
+  "rest": {
+    "global/country": {
+      "status": "ok",
+      "data": [
+        {
+          "commerce_metrics.country": "FR",
+          "commerce_metrics.net_order_count": "56022"
+        },
+        {
+          "commerce_metrics.country": "DE",
+          "commerce_metrics.net_order_count": "37418"
+        },
+        {
+          "commerce_metrics.country": "ES",
+          "commerce_metrics.net_order_count": "27774"
+        },
+        {
+          "commerce_metrics.country": "US",
+          "commerce_metrics.net_order_count": "19849"
+        }
+      ]
+    },
+    "manager_fr/country": {
+      "status": "ok",
+      "data": [
+        {
+          "commerce_metrics.country": "FR",
+          "commerce_metrics.net_order_count": "56022"
+        }
+      ]
+    },
+    "global/unit_cost": {
+      "status": "ok",
+      "data": [
+        {
+          "commerce_metrics.unit_cost": "3.79"
+        }
+      ]
+    },
+    "manager_fr/unit_cost": {
+      "status": "error",
+      "message": "500 {'error': \"Error: You requested hidden member: 'commerce_metrics.unit_cost'. Please make it visible using `public: true`. Please note primaryKey fields are `public: false` by default: https://docs.cube.dev/reference/data-modeling/joins#setting-a-primary-key.\"}"
+    },
+    "manager_fr/customer_email": {
+      "status": "ok",
+      "data": [
+        {
+          "commerce_metrics.customer_email": "***@redacted"
+        }
+      ]
+    },
+    "global/customer_email": {
+      "status": "ok",
+      "data": [
+        {
+          "commerce_metrics.customer_email": "aadam.15919@yahoo.fr"
+        }
+      ]
+    }
+  },
+  "sql_api": {
+    "global/country": {
+      "status": "ok",
+      "rows": [
+        [
+          "DE",
+          37418
+        ],
+        [
+          "ES",
+          27774
+        ],
+        [
+          "FR",
+          56022
+        ],
+        [
+          "US",
+          19849
+        ]
+      ]
+    },
+    "manager_fr/country": {
+      "status": "ok",
+      "rows": [
+        [
+          "FR",
+          56022
+        ]
+      ]
+    },
+    "global/unit_cost": {
+      "status": "ok",
+      "rows": [
+        [
+          3.79
+        ]
+      ]
+    },
+    "manager_fr/unit_cost": {
+      "status": "error",
+      "message": "ERROR:  Planning Error: Initial planning error: Error during planning: Invalid identifier '#unit_cost' for schema fields:[commerce_metrics.net_order_count, commerce_metrics.aov_net, commerce_metrics.shipping_revenue, commerce_metrics.collected_amount, commerce_metrics.net_revenue, commerce_metrics.n"
+    },
+    "manager_fr/customer_email": {
+      "status": "ok",
+      "rows": [
+        [
+          "***@redacted"
+        ]
+      ]
+    }
+  },
+  "truth": {
+    "net_order_count_FR": 56022,
+    "net_order_count_total": 141063
+  }
+}

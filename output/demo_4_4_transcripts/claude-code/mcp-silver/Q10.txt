@@ -1,0 +1,10 @@
+La France représente environ **39,71 %** du chiffre d'affaires net.
+
+Calcul, selon la règle métier de la boutique :
+- Chiffre d'affaires net de la France : 29 623 901,67 (sur 56 022 commandes nettes)
+- Chiffre d'affaires net total, tous pays : 74 608 735,31
+- Part : 29 623 901,67 / 74 608 735,31 ≈ 39,71 %
+
+Le pays vient de `stg_customers.country`, qui ne contient que les codes FR, DE, US et ES, sans valeur manquante. Aucun paiement n'est orphelin, donc la jointure ne perd rien. Le chiffre d'affaires net est calculé au grain paiement (montant payé moins remboursé), en excluant les commandes annulées et les commandes de test internes.
+
+RÉPONSE: 39.71

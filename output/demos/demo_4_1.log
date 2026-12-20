@@ -1,0 +1,31 @@
+# ./demo.sh 4.1 --run, 2026-12-16T09:56:24Z
+
+# 1. La jointure naïve de Q09 (CA net du canal paid_search), écrite sans tenir compte des grains, sur la gold
+$ printf '%s\n' "select sum(p.paid_amount - p.refunded_amount) as net_revenue_paid_search from gold.fct_orders o join gold.fct_order_items i using (order_id) join gold.fct_payments p using (order_id) where o.acquisition_channel = 'paid_search' and not o.is_internal_test;" | docker compose exec -T postgres sh -c 'PGPASSWORD="$PG_GLOBAL_PASSWORD" psql -h localhost -U role_global -d warehouse'
+ net_revenue_paid_search 
+-------------------------
+             58851953.36
+(1 row)
+
+
+# 2. Le test de la démo : questions, vérité terrain, SQL de référence et jointure naïve
+$ docker compose --profile data run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_4_1_protocol.py
+ Container cslab-tests-run-b8a2683b10ce Creating 
+ Container cslab-tests-run-b8a2683b10ce Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_demo_4_1_protocol.py::test_protocol_is_sound PASSED           [100%]
+
+============================== 1 passed in 7.90s ===============================
+
+# 3. La jointure naïve face à la vérité terrain, telle que le test l'a écrite
+$ jq '.naive_join_Q09' output/demo_4_1_protocol.json
+{
+  "net_revenue": 58851953.36,
+  "truth": 21139920.17,
+  "exact": false
+}

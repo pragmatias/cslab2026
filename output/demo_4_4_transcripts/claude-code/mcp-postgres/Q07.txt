@@ -1,0 +1,11 @@
+Taux de marge brute par catégorie, hors commandes annulées et commandes de test internes :
+
+| Catégorie | Taux de marge brute |
+|---|---|
+| apparel | 53,49 % |
+| electronics | 17,30 % |
+| home | 41,94 % |
+
+Le taux est calculé comme (revenu brut − coût) / revenu brut, au grain ligne de commande. Les catégories de `fct_order_items` correspondent à celles de `dim_products` sur toutes les lignes, et les indicateurs d'annulation et de test sont cohérents entre `fct_order_items` et `fct_orders`.
+
+RÉPONSE: {"apparel": 53.49, "electronics": 17.30, "home": 41.94}

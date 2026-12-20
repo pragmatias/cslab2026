@@ -1,0 +1,92 @@
+# ./demo.sh 4.2 --run, 2026-12-16T09:56:39Z
+
+# 1. Démarrer Cube et le serveur MCP
+$ docker compose --profile semantic --profile mcp-cube up -d --wait cube mcp-cube
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Waiting 
+ Container cslab-cube-1 Healthy 
+ Container cslab-mcp-cube-1 Starting 
+ Container cslab-mcp-cube-1 Started 
+ Container cslab-cube-1 Waiting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-mcp-cube-1 Waiting 
+ Container cslab-cube-1 Healthy 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-mcp-cube-1 Healthy 
+
+# 2. Interroger le serveur par le protocole MCP : la liste des outils, cube_meta, un appel à cube_load
+$ docker compose --profile semantic --profile mcp-cube run --rm -T tests python examples/demo_4_2_mcp_server.py
+ Container cslab-tests-run-fb1082652e7a Creating 
+ Container cslab-tests-run-fb1082652e7a Created 
+{
+  "tools": {
+    "cube_meta": [],
+    "cube_load": [
+      "dimensions",
+      "filters",
+      "limit",
+      "measures",
+      "order"
+    ]
+  },
+  "cube_meta": {
+    "members": 20,
+    "measures": [
+      "active_customers",
+      "aov_net",
+      "collected_amount",
+      "gross_margin_pct",
+      "items_gross_revenue",
+      "net_order_count",
+      "net_revenue",
+      "net_revenue_share",
+      "net_revenue_share_all_countries",
+      "revenue_share",
+      "revenue_share_all_categories",
+      "shipping_revenue"
+    ],
+    "measures_without_description": [
+      "commerce_metrics.net_revenue_share",
+      "commerce_metrics.net_revenue_share_all_countries",
+      "commerce_metrics.revenue_share",
+      "commerce_metrics.revenue_share_all_categories"
+    ],
+    "same_members_as_cube": true,
+    "same_descriptions_as_cube": true
+  },
+  "cube_load_net_revenue": {
+    "answer": "74608735.31",
+    "truth_global": "74608735.31"
+  }
+}
+
+# 3. Le test de la démo
+$ docker compose --profile semantic --profile mcp-cube run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_4_2_mcp_server.py
+ Container cslab-tests-run-18ac119f66fd Creating 
+ Container cslab-tests-run-18ac119f66fd Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/test_demo_4_2_mcp_server.py::test_two_tools_no_sql_no_identity PASSED [ 33%]
+tests/test_demo_4_2_mcp_server.py::test_cube_meta_relays_the_model PASSED [ 66%]
+tests/test_demo_4_2_mcp_server.py::test_cube_load_under_the_server_profile PASSED [100%]
+
+============================== 3 passed in 3.38s ===============================
+
+# 4. À la main, hors de --run (session interactive) : Claude Code branché sur ce seul serveur, Haiku par défaut (MODEL=<modèle> pour en changer), outils intégrés coupés : seul le MCP répond
+
+#    Questions à poser (bench/questions.py) :
+
+#    - Q03 « Quel est le chiffre d'affaires net total, en euros ? » : une mesure de la vue ; la vérité est celle de la commande n°2 (74608735.31)
+
+#    - Q07 « Quel est le taux de marge brute par catégorie de produit, en pourcentage ? » : une mesure et une dimension de la vue
+
+#    - Q12 « Quel jour de la semaine compte le plus de commandes nettes ? » : la vue n'expose pas le jour de la semaine (Démo 4.3)
+
+#$ claude --model "${MODEL:-claude-haiku-5-5}" --tools "" --strict-mcp-config --mcp-config bench/mcp-cube.json

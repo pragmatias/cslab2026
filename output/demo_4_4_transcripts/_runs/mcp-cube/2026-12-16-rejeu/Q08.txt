@@ -1,0 +1,5 @@
+Nous avons **9 650 clients actifs**.
+
+La mesure `active_customers` compte les clients ayant passé au moins une commande non annulée dans les 30 derniers jours. Il s'agit de la définition « v1 » du modèle, et la valeur est calculée sur l'ensemble des pays et des canaux d'acquisition.
+
+RÉPONSE: 9650

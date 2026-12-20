@@ -1,0 +1,9 @@
+La France représente environ **39,71 %** du chiffre d'affaires net.
+
+- Chiffre d'affaires net France : 29 623 901,67
+- Chiffre d'affaires net total (tous pays) : 74 608 735,31
+- 29 623 901,67 / 74 608 735,31 ≈ 0,3971
+
+La mesure `net_revenue_share` renvoie 100 % pour le filtre FR, car elle se calcule par rapport au périmètre filtré. J'ai donc calculé la part à partir des totaux.
+
+RÉPONSE: 39.71

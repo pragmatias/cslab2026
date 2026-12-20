@@ -1,0 +1,5 @@
+Le jour qui compte le plus de commandes nettes est **lundi**, avec 20 616 commandes.
+
+J'ai défini les commandes nettes comme les commandes de `silver.stg_orders` qui ne sont ni annulées (`is_cancelled`) ni des tests internes (`is_internal_test`). Les commandes remboursées restent comptées. Si on retire aussi les commandes au statut `refunded`, lundi reste en tête (19 736), donc la réponse ne change pas. Le jour est déterminé à partir de `order_ts` tel qu'il est stocké, sans conversion de fuseau horaire.
+
+RÉPONSE: "lundi"

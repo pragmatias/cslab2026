@@ -1,0 +1,11 @@
+Le nombre de commandes nettes (hors annulées et commandes de test internes) se répartit comme suit :
+
+| Canal d'acquisition | Commandes nettes |
+|---|---|
+| organic | 71 131 |
+| paid_search | 43 460 |
+| referral | 26 472 |
+
+Les données ne couvrent pas de période précise, donc ces chiffres portent sur l'ensemble de la vue `commerce_metrics`.
+
+RÉPONSE: {"organic": 71131, "paid_search": 43460, "referral": 26472}

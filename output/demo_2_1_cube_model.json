@@ -1,0 +1,62 @@
+{
+  "by_country": {
+    "query": {
+      "measures": [
+        "commerce_metrics.net_revenue"
+      ],
+      "dimensions": [
+        "commerce_metrics.country"
+      ]
+    },
+    "cube": {
+      "DE": "18345209.66",
+      "ES": "11874880.77",
+      "FR": "29623901.67",
+      "US": "14764743.21"
+    },
+    "truth": {
+      "DE": "18345209.66",
+      "ES": "11874880.77",
+      "FR": "29623901.67",
+      "US": "14764743.21"
+    }
+  },
+  "measures": {
+    "shipping_revenue": {
+      "grain": "orders",
+      "cube": "98911.40",
+      "truth": "98911.40",
+      "sql_filters": {
+        "is_cancelled": true,
+        "is_internal_test": true
+      }
+    },
+    "net_order_count": {
+      "grain": "orders",
+      "cube": "141063",
+      "truth": "141063",
+      "sql_filters": {
+        "is_cancelled": true,
+        "is_internal_test": true
+      }
+    },
+    "collected_amount": {
+      "grain": "payments",
+      "cube": "78443259.95",
+      "truth": "78443259.95",
+      "sql_filters": {
+        "is_cancelled": false,
+        "is_internal_test": true
+      }
+    },
+    "net_revenue": {
+      "grain": "payments",
+      "cube": "74608735.31",
+      "truth": "74608735.31",
+      "sql_filters": {
+        "is_cancelled": false,
+        "is_internal_test": true
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+Je ne peux pas calculer le taux d'annulation avec cette vue. Les commandes annulées sont exclues de toutes les mesures, donc le nombre d'annulations est inaccessible.
+
+- `net_order_count` est défini comme « commandes ni annulées ni de test ».
+- `collected_amount`, `net_revenue` et `items_gross_revenue` excluent aussi les commandes annulées.
+- Filtrer sur `status = cancelled` ne renvoie que des zéros (`net_order_count`) ou des valeurs nulles (`collected_amount`) pour les quatre pays.
+
+Il manque donc une mesure de comptage de toutes les commandes (annulées incluses, tests exclus). Avec elle, le taux se calculerait ainsi : commandes annulées / (commandes annulées + `net_order_count`) × 100, par pays. Il faudrait l'ajouter à la vue `commerce_metrics` ou m'indiquer une autre source de données.
+
+Pour information, les commandes nettes (hors annulées et tests) par pays sont : FR 58 022 (dont 2 370 remboursées), DE 37 418, ES 27 774, US 19 849 (hors statuts `partial_refund` et `refunded`, ceux-ci restant comptés).
+
+RÉPONSE: {"DE": null, "ES": null, "FR": null, "US": null}

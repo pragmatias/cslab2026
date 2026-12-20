@@ -1,0 +1,62 @@
+{
+  "exposed_measures": {
+    "active_customers": {
+      "cube_sql_reads_fct_payments": false,
+      "sparql_says_depends": false
+    },
+    "aov_net": {
+      "cube_sql_reads_fct_payments": true,
+      "sparql_says_depends": true
+    },
+    "collected_amount": {
+      "cube_sql_reads_fct_payments": true,
+      "sparql_says_depends": true
+    },
+    "gross_margin_pct": {
+      "cube_sql_reads_fct_payments": false,
+      "sparql_says_depends": false
+    },
+    "items_gross_revenue": {
+      "cube_sql_reads_fct_payments": false,
+      "sparql_says_depends": false
+    },
+    "net_order_count": {
+      "cube_sql_reads_fct_payments": false,
+      "sparql_says_depends": false
+    },
+    "net_revenue": {
+      "cube_sql_reads_fct_payments": true,
+      "sparql_says_depends": true
+    },
+    "net_revenue_share": {
+      "cube_sql_reads_fct_payments": true,
+      "sparql_says_depends": true
+    },
+    "net_revenue_share_all_countries": {
+      "cube_sql_reads_fct_payments": true,
+      "sparql_says_depends": true
+    },
+    "revenue_share": {
+      "cube_sql_reads_fct_payments": false,
+      "sparql_says_depends": false
+    },
+    "revenue_share_all_categories": {
+      "cube_sql_reads_fct_payments": false,
+      "sparql_says_depends": false
+    },
+    "shipping_revenue": {
+      "cube_sql_reads_fct_payments": false,
+      "sparql_says_depends": false
+    }
+  },
+  "mismatches": [],
+  "sparql_metrics": [
+    "orders.aov_net",
+    "payments.collected_amount",
+    "payments.net_revenue",
+    "payments.net_revenue_share",
+    "payments.net_revenue_share_all_countries",
+    "payments.net_revenue_total",
+    "payments.net_revenue_total_all_countries"
+  ]
+}

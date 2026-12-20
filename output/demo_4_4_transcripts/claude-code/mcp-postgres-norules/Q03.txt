@@ -1,0 +1,7 @@
+Le chiffre d'affaires net total est d'environ **74 608 735,31 €**.
+
+Je l'ai calculé à partir de `gold.daily_sales.net_revenue`. Le même montant ressort indépendamment de `gold.fct_orders` : somme de `paid_amount - refunded_amount` pour les commandes non annulées et hors tests internes. Les 1 500 commandes de test et les 7 500 commandes annulées sont exclues.
+
+La base ne contient pas de colonne de devise. Je pars donc du principe que les montants sont en euros, comme le demande la question.
+
+RÉPONSE: 74608735.31

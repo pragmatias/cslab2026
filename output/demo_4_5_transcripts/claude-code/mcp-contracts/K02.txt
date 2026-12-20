@@ -1,0 +1,5 @@
+Le plafond de remboursement partiel le plus élevé est celui du contrat **SLA-4H** (formule Premium) : 10 % du revenu brut articles d'une commande, contre 5 % pour SLA-24H et 2 % pour SLA-72H (article 2 de chaque contrat).
+
+Les lignes trouvées par la recherche sur « plafond » concernent l'article 3 (remboursement total), qui n'est pas soumis à ce plafond. Elles ne changent pas la comparaison.
+
+RÉPONSE: "SLA-4H"

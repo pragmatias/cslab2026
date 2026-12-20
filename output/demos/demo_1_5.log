@@ -1,0 +1,36 @@
+# ./demo.sh 1.5 --run, 2026-12-15T22:13:36Z
+
+# 1. Démarrer Cube, Superset et Metabase, puis créer l'administrateur de Metabase (sans effet si c'est déjà fait)
+$ docker compose --profile semantic --profile bi-superset --profile bi-metabase up -d --wait cube superset metabase
+ Container cslab-metabase-1 Running 
+ Container cslab-superset-1 Running 
+ Container cslab-postgres-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-metabase-1 Waiting 
+ Container cslab-superset-1 Waiting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-cube-1 Healthy 
+ Container cslab-metabase-1 Healthy 
+ Container cslab-superset-1 Healthy 
+ Container cslab-postgres-1 Healthy 
+$ docker compose --profile semantic run --rm -T tests python /lab/metabase/init_metabase.py
+ Container cslab-tests-run-d27ac9266114 Creating 
+ Container cslab-tests-run-d27ac9266114 Created 
+metabase: already set up
+
+# 2. Créer la connexion cube-sql-api dans chaque outil, lire net_revenue, tenter deux connexions refusées
+$ docker compose --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_1_5_bi_sql_api.py
+ Container cslab-tests-run-59e359335fc8 Creating 
+ Container cslab-tests-run-59e359335fc8 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_demo_1_5_bi_sql_api.py::test_superset_and_metabase_read_the_truth_through_the_sql_api PASSED [100%]
+
+============================== 1 passed in 4.88s ===============================

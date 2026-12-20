@@ -1,0 +1,24 @@
+@prefix s:    <https://cslab.example/onto#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Ontology of the cslab lab: the semantic layer (Cube model) and the contracts it must respect.
+s:Cube     a owl:Class ; rdfs:comment "A cube of the Cube model (cube/model/cubes/*.yml)." .
+s:Metric   a owl:Class ; rdfs:comment "A measure of a cube." .
+s:Table    a owl:Class ; rdfs:comment "A gold table read by a cube or a measure." .
+s:Contract a owl:Class ; rdfs:comment "A service contract (data/unstructured_docs/contrat_*.md)." .
+s:Order    a owl:Class ; rdfs:comment "An order that went through a partial refund." .
+
+s:definedIn          a owl:ObjectProperty ; rdfs:domain s:Metric   ; rdfs:range s:Cube .
+s:dependsOn          a owl:ObjectProperty ; rdfs:domain s:Metric   ; rdfs:range s:Metric ;
+                     rdfs:comment "The measure formula references the other measure ({member} or {cube.member})." .
+s:readsTable         a owl:ObjectProperty ; rdfs:range s:Table ;
+                     rdfs:comment "A cube (sql_table) or a measure (gold.<table> in its SQL) reads this table." .
+s:slaCode            a owl:DatatypeProperty ; rdfs:domain s:Contract ; rdfs:range xsd:string .
+s:partialRefundCap   a owl:DatatypeProperty ; rdfs:domain s:Contract ; rdfs:range xsd:decimal ;
+                     rdfs:comment "Article 2: share of the gross items revenue a partial refund may not exceed." .
+s:customerSla        a owl:DatatypeProperty ; rdfs:domain s:Order    ; rdfs:range xsd:string .
+s:grossItemsAmount   a owl:DatatypeProperty ; rdfs:domain s:Order    ; rdfs:range xsd:decimal .
+s:refundedAmount     a owl:DatatypeProperty ; rdfs:domain s:Order    ; rdfs:range xsd:decimal .
+s:isInternalTest     a owl:DatatypeProperty ; rdfs:domain s:Order    ; rdfs:range xsd:boolean .

@@ -1,0 +1,11 @@
+Par canal, en comptant les commandes non annulées et hors commandes de test (`is_cancelled = false` et `is_internal_test = false`), on obtient 141 063 commandes nettes. Les commandes remboursées ou partiellement remboursées sont conservées, car elles restent des commandes passées.
+
+| Canal | Commandes nettes | Brut (toutes commandes) |
+|---|---|---|
+| organic | 71 131 | 75 632 |
+| paid_search | 43 460 | 46 223 |
+| referral | 26 472 | 28 145 |
+
+Le total brut est de 150 000 commandes. Les 8 937 écartées se composent de 7 500 annulations et de 1 437 commandes de test non annulées. Si « net » doit aussi exclure les remboursements, les totaux deviennent organic 62 178, paid_search 37 982, referral 23 089.
+
+RÉPONSE: {"organic": 71131, "paid_search": 43460, "referral": 26472}

@@ -1,0 +1,11 @@
+Taux de marge brute par catégorie, sur les commandes nettes (hors annulées et tests internes) :
+
+| Catégorie | Revenu brut articles | Coût | Taux de marge brute |
+|---|---|---|---|
+| apparel | 13 284 962,70 | 6 179 175,63 | 53,49 % |
+| electronics | 47 265 399,31 | 39 088 137,13 | 17,30 % |
+| home | 17 793 986,54 | 10 330 380,11 | 41,94 % |
+
+Le taux suit la règle métier : somme(revenu brut − coût) / somme(revenu brut), avec revenu brut = `quantity` × `unit_price` et coût = `quantity` × `unit_cost`, au grain ligne de commande. Toutes les lignes ont une catégorie renseignée, aucune n'est tombée dans un groupe vide.
+
+RÉPONSE: {"apparel": 53.49, "electronics": 17.30, "home": 41.94}

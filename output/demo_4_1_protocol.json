@@ -1,0 +1,30 @@
+{
+  "reference_sql": {
+    "Q01": {
+      "exact": true
+    },
+    "Q02": {
+      "exact": true
+    },
+    "Q11": {
+      "exact": true
+    },
+    "Q12": {
+      "exact": true
+    },
+    "Q13": {
+      "exact": true
+    },
+    "Q14": {
+      "exact": true
+    },
+    "Q15": {
+      "exact": true
+    }
+  },
+  "naive_join_Q09": {
+    "net_revenue": 58851953.36,
+    "truth": 21139920.17,
+    "exact": false
+  }
+}

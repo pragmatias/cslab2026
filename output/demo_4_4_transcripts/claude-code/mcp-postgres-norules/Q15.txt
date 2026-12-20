@@ -1,0 +1,7 @@
+Il y a **12 000 paiements** avec un remboursement partiel, c'est-à-dire un montant remboursé strictement compris entre 0 et le montant payé, dans `gold.fct_payments`.
+
+Vérifications :
+- La table contient 195 000 lignes, sans doublon sur `payment_id` ni valeur NULL sur `paid_amount` ou `refunded_amount`.
+- Parmi ces 12 000, 124 sont marqués `is_cancelled` ou `is_internal_test`. Je les ai inclus, car la question ne demande pas de les exclure. Si vous les écartez, le total tombe à 11 876.
+
+RÉPONSE: 12000

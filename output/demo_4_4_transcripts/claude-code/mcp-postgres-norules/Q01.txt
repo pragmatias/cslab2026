@@ -1,0 +1,10 @@
+Le revenu de livraison est de **98 911,40 €** une fois exclues les commandes annulées et les commandes de test interne. Ce total est la somme de `shipping_amount` dans `gold.fct_orders` pour les commandes non annulées (`is_cancelled = false`) et hors test (`is_internal_test = false`).
+
+Les autres périmètres donnent :
+- Toutes commandes confondues : 107 537,30 € (150 000 commandes, dont 7 500 annulées et 1 500 de test)
+- Hors annulées uniquement : 99 854,20 €
+- Hors test uniquement : 106 536,30 €
+
+J'ai retenu le périmètre « facturé » : une commande annulée n'a pas généré de revenu, et les commandes de test ne sont pas de vrais clients. Si tu veux inclure les annulations ou les tests, dis-le-moi et je recalcule.
+
+RÉPONSE: 98911.40

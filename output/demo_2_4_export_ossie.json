@@ -1,0 +1,97 @@
+{
+  "written_version": "0.1.1",
+  "exported_version": "0.1.1",
+  "written_datasets": [
+    "orders",
+    "order_items",
+    "payments"
+  ],
+  "exported_datasets": [
+    "orders",
+    "order_items",
+    "payments"
+  ],
+  "written_relations": 2,
+  "exported_relations": 3,
+  "written_metrics": [
+    "items_gross_revenue",
+    "shipping_revenue",
+    "collected_amount",
+    "net_revenue",
+    "aov_net"
+  ],
+  "exported_metrics": [
+    "items_gross_revenue",
+    "shipping_revenue",
+    "collected_amount",
+    "net_revenue",
+    "aov_net_numerator",
+    "aov_net_denominator",
+    "aov_net"
+  ],
+  "expression_unchanged_after_export": {
+    "items_gross_revenue": false,
+    "shipping_revenue": false,
+    "collected_amount": false,
+    "net_revenue": false,
+    "aov_net": false
+  },
+  "expressions": {
+    "items_gross_revenue": {
+      "written": {
+        "expression": "SUM(CASE WHEN NOT order_items.is_cancelled AND NOT order_items.is_internal_test THEN order_items.line_gross_amount ELSE 0 END)",
+        "execution": "ok",
+        "value": "78344348.55",
+        "equals_truth": true
+      },
+      "exported": {
+        "expression": "SUM(SUM(CASE WHEN NOT order_items.is_cancelled AND NOT order_items.is_internal_test THEN order_items.line_gross_amount ELSE 0 END))",
+        "execution": "error",
+        "value": "ERROR:  aggregate function calls cannot be nested",
+        "equals_truth": false
+      }
+    },
+    "shipping_revenue": {
+      "written": {
+        "expression": "SUM(CASE WHEN NOT orders.is_cancelled AND NOT orders.is_internal_test THEN orders.shipping_amount ELSE 0 END)",
+        "execution": "ok",
+        "value": "98911.40",
+        "equals_truth": true
+      },
+      "exported": {
+        "expression": "SUM(SUM(CASE WHEN NOT orders.is_cancelled AND NOT orders.is_internal_test THEN orders.shipping_amount ELSE 0 END))",
+        "execution": "error",
+        "value": "ERROR:  aggregate function calls cannot be nested",
+        "equals_truth": false
+      }
+    },
+    "collected_amount": {
+      "written": {
+        "expression": "SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount ELSE 0 END)",
+        "execution": "ok",
+        "value": "78443259.95",
+        "equals_truth": true
+      },
+      "exported": {
+        "expression": "SUM(SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount ELSE 0 END))",
+        "execution": "error",
+        "value": "ERROR:  aggregate function calls cannot be nested",
+        "equals_truth": false
+      }
+    },
+    "net_revenue": {
+      "written": {
+        "expression": "SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount - payments.refunded_amount ELSE 0 END)",
+        "execution": "ok",
+        "value": "74608735.31",
+        "equals_truth": true
+      },
+      "exported": {
+        "expression": "SUM(SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount - payments.refunded_amount ELSE 0 END))",
+        "execution": "error",
+        "value": "ERROR:  aggregate function calls cannot be nested",
+        "equals_truth": false
+      }
+    }
+  }
+}

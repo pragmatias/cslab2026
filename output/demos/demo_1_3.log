@@ -1,0 +1,50 @@
+# ./demo.sh 1.3 --run, 2026-12-15T22:12:48Z
+
+# 1. Démarrer Cube (sans effet s'il tourne déjà)
+$ docker compose --profile semantic up -d --wait cube
+ Container cslab-postgres-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Healthy 
+
+# 2. Moyenne des lignes de gold.daily_sales et gold.daily_category_margin, face au ratio global
+$ docker compose --profile data run --rm -T tests python examples/demo_1_3_average_of_averages.py
+ Container cslab-tests-run-b97228b5d7c5 Creating 
+ Container cslab-tests-run-b97228b5d7c5 Created 
+{
+  "daily_sales_rows": 4380,
+  "aov_net": {
+    "ratio_global": "528.90",
+    "average_of_rows": "562.99",
+    "gap_pct": "6.44"
+  },
+  "gross_margin_pct": {
+    "ratio_global": "0.2903",
+    "average_of_rows": "0.3756",
+    "gap_points": "8.52"
+  }
+}
+
+# 3. Les mêmes ratios sous cinq filtres : vérité terrain, Cube, moyenne des lignes
+$ docker compose --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_1_3_ratio_cube.py
+ Container cslab-tests-run-a8ee6dce3b92 Creating 
+ Container cslab-tests-run-a8ee6dce3b92 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_demo_1_3_ratio_cube.py::test_cube_returns_global_ratio_and_average_of_rows_drifts PASSED [100%]
+
+============================== 1 passed in 4.45s ===============================
+
+# 4. Pour aller plus loin, à la main, hors de --run (mots de passe PG_GLOBAL_PASSWORD puis CUBE_SQL_GLOBAL_PASSWORD de .env) : le filtre country=FR, moyenne des lignes de la gold puis ratio de Cube
+
+#$ docker compose exec postgres psql -h localhost -U role_global warehouse -c "SELECT avg(aov_net) FROM gold.daily_sales WHERE net_orders > 0 AND country = 'FR'"
+
+#$ docker compose exec postgres psql -h localhost -p 15432 -U cube_global cube -c "SELECT MEASURE(aov_net) AS aov_net FROM commerce_metrics WHERE country = 'FR'"

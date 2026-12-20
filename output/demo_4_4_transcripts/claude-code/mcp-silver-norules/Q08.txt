@@ -1,0 +1,15 @@
+Nous avons **39 344 clients actifs**, si l'on définit un client actif comme ayant passé au moins une commande valide au cours des 12 derniers mois.
+
+La base n'a pas de colonne « actif », j'ai donc dû choisir une définition. Une commande est considérée comme valide si elle n'est ni annulée ni une commande de test interne. Les données commencent en décembre 2025, donc la fenêtre de 12 mois couvre presque tout l'historique.
+
+| Définition | Nombre de clients |
+|---|---|
+| Au moins une commande valide, toute période | 39 647 |
+| Au moins une commande valide, 12 derniers mois (retenu) | 39 344 |
+| Au moins une commande valide, 90 derniers jours | 18 481 |
+
+Pour référence, la table `stg_customers` contient 50 000 clients, tous avec un identifiant et un e-mail uniques. Environ 10 000 n'ont donc jamais passé de commande valide.
+
+Si votre définition d'« actif » est différente (par exemple, un seuil de commandes minimum ou une exclusion des remboursements totaux), je peux l'adapter.
+
+RÉPONSE: 39344

@@ -1,0 +1,10 @@
+Je ne peux pas répondre à cette question avec les données disponibles.
+
+- **Pas de mesure de quantité** : la vue `commerce_metrics` n'expose ni nombre d'articles vendus ni quantité. Le seul indicateur lié aux articles, `items_gross_revenue`, est un chiffre d'affaires (quantité × prix unitaire), pas une quantité.
+- **Pas de dimension « nom du produit »** : les seules dimensions produit disponibles sont `category` (catégorie), sans niveau produit.
+
+Le classement par chiffre d'affaires des articles par catégorie est : electronics (47 265 399,31), home (17 793 986,54), apparel (13 284 962,70). Ce n'est pas le classement demandé, et je ne l'utilise pas comme réponse.
+
+Pour obtenir les 3 produits les plus vendus en quantité, il faudrait exposer dans la vue une mesure de quantité (somme de `quantity` au niveau ligne de commande) et une dimension nom de produit. Si vous me confirmez que ces champs existent dans la source de données, je peux les vérifier ou vous indiquer ce qu'il faut ajouter au modèle.
+
+RÉPONSE: "indéterminable"

@@ -1,0 +1,336 @@
+{
+  "version": "0.1.1",
+  "semantic_model": [
+    {
+      "name": "commerce",
+      "description": "Orders, order lines and payments of the cslab lab, written as an Ossie document that dbt reads.",
+      "datasets": [
+        {
+          "name": "orders",
+          "source": "warehouse.gold.fct_orders",
+          "primary_key": [
+            "order_id"
+          ],
+          "fields": [
+            {
+              "name": "order_id",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "order_id"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "country",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "country"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "order_ts",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "order_ts"
+                  }
+                ]
+              },
+              "dimension": {
+                "is_time": true
+              }
+            },
+            {
+              "name": "shipping_amount",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "shipping_amount"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "is_cancelled",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "is_cancelled"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "is_internal_test",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "is_internal_test"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "net_order_flag",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "CASE WHEN NOT is_cancelled AND NOT is_internal_test THEN 1 ELSE 0 END"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "order_items",
+          "source": "warehouse.gold.fct_order_items",
+          "primary_key": [
+            "order_item_id"
+          ],
+          "fields": [
+            {
+              "name": "order_item_id",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "order_item_id"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "order_id",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "order_id"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "category",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "category"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "line_gross_amount",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "line_gross_amount"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "is_cancelled",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "is_cancelled"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "is_internal_test",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "is_internal_test"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "payments",
+          "source": "warehouse.gold.fct_payments",
+          "primary_key": [
+            "payment_id"
+          ],
+          "fields": [
+            {
+              "name": "payment_id",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "payment_id"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "order_id",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "order_id"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "payment_method",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "payment_method"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "paid_amount",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "paid_amount"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "refunded_amount",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "refunded_amount"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "is_internal_test",
+              "expression": {
+                "dialects": [
+                  {
+                    "dialect": "ANSI_SQL",
+                    "expression": "is_internal_test"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "name": "order_items_to_orders",
+          "from": "order_items",
+          "to": "orders",
+          "from_columns": [
+            "order_id"
+          ],
+          "to_columns": [
+            "order_id"
+          ]
+        },
+        {
+          "name": "payments_to_orders",
+          "from": "payments",
+          "to": "orders",
+          "from_columns": [
+            "order_id"
+          ],
+          "to_columns": [
+            "order_id"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "items_gross_revenue",
+          "description": "Order lines, cancelled and internal test orders excluded.",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "SUM(CASE WHEN NOT order_items.is_cancelled AND NOT order_items.is_internal_test THEN order_items.line_gross_amount ELSE 0 END)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "shipping_revenue",
+          "description": "Shipping charged per order, cancelled and internal test orders excluded.",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "SUM(CASE WHEN NOT orders.is_cancelled AND NOT orders.is_internal_test THEN orders.shipping_amount ELSE 0 END)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collected_amount",
+          "description": "Amount paid, internal test orders excluded.",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount ELSE 0 END)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "net_revenue",
+          "description": "Paid minus refunded, internal test orders excluded.",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount - payments.refunded_amount ELSE 0 END)"
+              }
+            ]
+          }
+        },
+        {
+          "name": "aov_net",
+          "description": "Net revenue per net order (ratio of sums).",
+          "expression": {
+            "dialects": [
+              {
+                "dialect": "ANSI_SQL",
+                "expression": "SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount - payments.refunded_amount ELSE 0 END) / SUM(orders.net_order_flag)"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

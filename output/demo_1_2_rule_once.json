@@ -1,0 +1,43 @@
+{
+  "query": "SELECT MEASURE(net_revenue) AS net_revenue, MEASURE(aov_net) AS aov_net FROM commerce_metrics",
+  "users": {
+    "cube_global": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "truth": {
+        "net_revenue": "74608735.31",
+        "aov_net": "528.90"
+      }
+    },
+    "cube_manager_fr": {
+      "net_revenue": "29623901.67",
+      "aov_net": "528.79",
+      "truth": {
+        "net_revenue": "29623901.67",
+        "aov_net": "528.79"
+      }
+    }
+  },
+  "view_members": [
+    "acquisition_channel",
+    "active_customers",
+    "aov_net",
+    "category",
+    "collected_amount",
+    "country",
+    "customer_email",
+    "gross_margin_pct",
+    "items_gross_revenue",
+    "net_order_count",
+    "net_revenue",
+    "net_revenue_share",
+    "net_revenue_share_all_countries",
+    "order_ts",
+    "payment_method",
+    "revenue_share",
+    "revenue_share_all_categories",
+    "shipping_revenue",
+    "status",
+    "unit_cost"
+  ]
+}

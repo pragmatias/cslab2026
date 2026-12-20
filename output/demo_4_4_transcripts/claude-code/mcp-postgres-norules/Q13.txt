@@ -1,0 +1,12 @@
+Le taux d'annulation est d'environ 5 % dans chaque pays. Je l'ai calculé sur `gold.fct_orders` : part des commandes avec `is_cancelled = true`, hors commandes avec `is_internal_test = true`.
+
+| Pays | Commandes | Annulées | Taux |
+|---|---|---|---|
+| DE | 39 407 | 1 989 | 5,05 % |
+| ES | 29 257 | 1 483 | 5,07 % |
+| FR | 58 940 | 2 918 | 4,95 % |
+| US | 20 896 | 1 047 | 5,01 % |
+
+Les colonnes `is_cancelled` et `is_internal_test` ne contiennent pas de valeurs nulles, et le statut `cancelled` correspond exactement à `is_cancelled = true`. Les pourcentages sont arrondis à deux décimales.
+
+RÉPONSE: {"DE": 5.05, "ES": 5.07, "FR": 4.95, "US": 5.01}

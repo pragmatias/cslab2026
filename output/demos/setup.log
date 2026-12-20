@@ -1,0 +1,262 @@
+# ./demo.sh setup --run, 2026-12-16T10:57:18Z
+
+# 1. Créer le fichier .env (mots de passe du lab) et les dossiers
+$ sh ./init_dirs.sh
+
+# 2. Construire les images des profils data, semantic, bi-superset, bi-metabase et bi-streamlit
+$ docker compose --profile data --profile semantic --profile bi-superset --profile bi-metabase --profile bi-streamlit build
+ Image cslab-app:1 Building 
+ Image cslab-app:1 Building 
+ Image cslab-superset:6.1.0 Building 
+ Image cslab-dbt:1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.03kB done
+#1 DONE 0.0s
+
+#2 [superset internal] load build definition from Dockerfile
+#2 transferring dockerfile: 357B 0.0s done
+#2 DONE 0.0s
+
+#3 [tests internal] load build definition from Dockerfile
+#3 transferring dockerfile: 424B 0.0s done
+#3 DONE 0.0s
+
+#4 [dbt-pipeline internal] load build definition from Dockerfile
+#4 transferring dockerfile: 485B 0.0s done
+#4 DONE 0.0s
+
+#5 [dbt-pipeline internal] load metadata for docker.io/library/python:3.12.16-slim
+#5 ...
+
+#6 [superset internal] load metadata for docker.io/apache/superset:6.1.0
+#6 DONE 0.6s
+
+#7 [superset internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [superset 1/2] FROM docker.io/apache/superset:6.1.0@sha256:16b50bbef6648912a79e3293d418fefa743ce555d36c5af6b85d859119ed7f88
+#8 DONE 0.0s
+
+#9 [superset 2/2] RUN uv pip install --python /app/.venv/bin/python psycopg2-binary==2.9.13
+#9 CACHED
+
+#5 [dbt-pipeline internal] load metadata for docker.io/library/python:3.12.16-slim
+#5 DONE 0.6s
+
+#10 [superset] exporting to image
+#10 exporting layers done
+#10 writing image sha256:208c0da811c8c118688a95be9fa0fb349dca0b69e367ec134367c74361e865ec done
+#10 naming to docker.io/library/cslab-superset:6.1.0 done
+#10 DONE 0.0s
+
+#11 [streamlit internal] load .dockerignore
+#11 transferring context: 2B 0.0s done
+#11 DONE 0.0s
+
+#12 [dbt-pipeline 1/4] FROM docker.io/library/python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#12 DONE 0.0s
+
+#13 [dbt-pipeline internal] load .dockerignore
+#13 transferring context: 2B 0.0s done
+#13 DONE 0.0s
+
+#14 [tests internal] load build context
+#14 transferring context: 39B 0.0s done
+#14 DONE 0.0s
+
+#15 [dbt-pipeline internal] load build context
+#15 transferring context: 39B 0.0s done
+#15 DONE 0.0s
+
+#16 [superset] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [tests 3/4] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt
+#17 CACHED
+
+#18 [tests 2/4] COPY requirements.txt /tmp/requirements.txt
+#18 CACHED
+
+#19 [tests 4/4] WORKDIR /lab
+#19 CACHED
+
+#20 [dbt-pipeline 2/4] COPY requirements.txt /tmp/requirements.txt
+#20 CACHED
+
+#21 [dbt-pipeline 3/4] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt
+#21 CACHED
+
+#22 [dbt-pipeline 4/4] WORKDIR /dbt
+#22 CACHED
+
+#23 [dbt-pipeline] exporting to image
+#23 exporting layers done
+#23 writing image sha256:78b38b58c67e9db83dd830a6de2d00761f7d5c5a278f275e22e92f648b8023a0 done
+#23 naming to docker.io/library/cslab-dbt:1
+#23 naming to docker.io/library/cslab-dbt:1 done
+#23 DONE 0.0s
+
+#24 [tests] exporting to image
+#24 exporting layers done
+#24 writing image sha256:015340f4def926e7f7494f80cc956e335caa6824b643bba2eadb9dce622b2f9b done
+#24 naming to docker.io/library/cslab-app:1 done
+#24 DONE 0.0s
+
+#25 [streamlit] exporting to image
+#25 exporting layers done
+#25 writing image sha256:f7dbf4f62a9b88bfbaaf74ddb908ef4467427568f91b33b46df1de8aa0edbcb6 done
+#25 naming to docker.io/library/cslab-app:1 done
+#25 DONE 0.0s
+
+#26 [tests] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [streamlit] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [dbt-pipeline] resolving provenance for metadata file
+#28 DONE 0.0s
+ Image cslab-app:1 Built 
+ Image cslab-superset:6.1.0 Built 
+ Image cslab-app:1 Built 
+ Image cslab-dbt:1 Built 
+
+# 3. Démarrer PostgreSQL, l'entrepôt
+$ docker compose up -d --wait postgres
+ Container cslab-postgres-1 Creating 
+ Container cslab-postgres-1 Created 
+ Container cslab-postgres-1 Starting 
+ Container cslab-postgres-1 Started 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+
+# 4. Générer le jeu de données, le charger dans raw, construire silver et gold (dbt build)
+$ docker compose --profile data run --rm dbt-pipeline
+ Container cslab-postgres-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-dbt-pipeline-run-7296f1a19fdc Creating 
+ Container cslab-dbt-pipeline-run-7296f1a19fdc Created 
+{"customers": 50000, "products": 300, "orders": 150000, "order_items": 340000, "payments": 195000}
+raw.customers: 50000 rows
+raw.products: 300 rows
+raw.orders: 150000 rows
+raw.order_items: 340000 rows
+raw.payments: 195000 rows
+10:57:39  Running with dbt=1.12.8
+10:57:39  Registered adapter: postgres=1.11.0
+10:57:39  Unable to do partial parsing because saved manifest not found. Starting full parse.
+10:57:40  Found 14 models, 3 operations, 13 data tests, 5 sources, 7 metrics, 482 macros, 3 semantic models
+10:57:40  
+10:57:40  Concurrency: 4 threads (target='lab')
+10:57:40  
+10:57:40  1 of 27 START sql table model gold.metricflow_time_spine ....................... [RUN]
+10:57:40  2 of 27 START sql view model silver.stg_customers .............................. [RUN]
+10:57:40  3 of 27 START sql view model silver.stg_order_items ............................ [RUN]
+10:57:40  4 of 27 START sql view model silver.stg_orders ................................. [RUN]
+10:57:41  4 of 27 OK created sql view model silver.stg_orders ............................ [CREATE VIEW in 0.11s]
+10:57:41  3 of 27 OK created sql view model silver.stg_order_items ....................... [CREATE VIEW in 0.11s]
+10:57:41  2 of 27 OK created sql view model silver.stg_customers ......................... [CREATE VIEW in 0.12s]
+10:57:41  5 of 27 START sql view model silver.stg_payments ............................... [RUN]
+10:57:41  6 of 27 START sql view model silver.stg_products ............................... [RUN]
+10:57:41  1 of 27 OK created sql table model gold.metricflow_time_spine .................. [SELECT 4018 in 0.13s]
+10:57:41  7 of 27 START sql table model gold.dim_customers ............................... [RUN]
+10:57:41  6 of 27 OK created sql view model silver.stg_products .......................... [CREATE VIEW in 0.03s]
+10:57:41  8 of 27 START sql table model gold.dim_products ................................ [RUN]
+10:57:41  5 of 27 OK created sql view model silver.stg_payments .......................... [CREATE VIEW in 0.04s]
+10:57:41  9 of 27 START sql table model gold.fct_orders .................................. [RUN]
+10:57:41  8 of 27 OK created sql table model gold.dim_products ........................... [SELECT 300 in 0.04s]
+10:57:41  10 of 27 START test not_null_dim_products_product_id ........................... [RUN]
+10:57:41  11 of 27 START test unique_dim_products_product_id ............................. [RUN]
+10:57:41  7 of 27 OK created sql table model gold.dim_customers .......................... [SELECT 50000 in 0.11s]
+10:57:41  12 of 27 START test accepted_values_dim_customers_country__FR__DE__ES__US ...... [RUN]
+10:57:41  11 of 27 PASS unique_dim_products_product_id ................................... [PASS in 0.05s]
+10:57:41  13 of 27 START test not_null_dim_customers_customer_id ......................... [RUN]
+10:57:41  10 of 27 PASS not_null_dim_products_product_id ................................. [PASS in 0.06s]
+10:57:41  14 of 27 START test unique_dim_customers_customer_id ........................... [RUN]
+10:57:41  12 of 27 PASS accepted_values_dim_customers_country__FR__DE__ES__US ............ [PASS in 0.04s]
+10:57:41  13 of 27 PASS not_null_dim_customers_customer_id ............................... [PASS in 0.03s]
+10:57:41  14 of 27 PASS unique_dim_customers_customer_id ................................. [PASS in 0.03s]
+10:57:41  15 of 27 START sql view model gold.v_customers_masked .......................... [RUN]
+10:57:41  15 of 27 OK created sql view model gold.v_customers_masked ..................... [CREATE VIEW in 0.02s]
+10:57:44  9 of 27 OK created sql table model gold.fct_orders ............................. [SELECT 150000 in 3.12s]
+10:57:44  16 of 27 START test accepted_values_fct_orders_status__completed__refunded__partial_refund__cancelled  [RUN]
+10:57:44  17 of 27 START test not_null_fct_orders_order_id ............................... [RUN]
+10:57:44  18 of 27 START test relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [RUN]
+10:57:44  19 of 27 START test unique_fct_orders_order_id ................................. [RUN]
+10:57:44  17 of 27 PASS not_null_fct_orders_order_id ..................................... [PASS in 0.05s]
+10:57:44  16 of 27 PASS accepted_values_fct_orders_status__completed__refunded__partial_refund__cancelled  [PASS in 0.05s]
+10:57:44  18 of 27 PASS relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [PASS in 0.06s]
+10:57:44  19 of 27 PASS unique_fct_orders_order_id ....................................... [PASS in 0.09s]
+10:57:44  20 of 27 START sql table model gold.daily_sales ................................ [RUN]
+10:57:44  21 of 27 START sql table model gold.fct_order_items ............................ [RUN]
+10:57:44  22 of 27 START sql table model gold.fct_payments ............................... [RUN]
+10:57:44  20 of 27 OK created sql table model gold.daily_sales ........................... [SELECT 4380 in 0.12s]
+10:57:44  22 of 27 OK created sql table model gold.fct_payments .......................... [SELECT 195000 in 0.28s]
+10:57:44  23 of 27 START test not_null_fct_payments_payment_id ........................... [RUN]
+10:57:44  24 of 27 START test unique_fct_payments_payment_id ............................. [RUN]
+10:57:44  23 of 27 PASS not_null_fct_payments_payment_id ................................. [PASS in 0.03s]
+10:57:44  24 of 27 PASS unique_fct_payments_payment_id ................................... [PASS in 0.09s]
+10:57:44  21 of 27 OK created sql table model gold.fct_order_items ....................... [SELECT 340000 in 0.56s]
+10:57:44  25 of 27 START test not_null_fct_order_items_order_item_id ..................... [RUN]
+10:57:44  26 of 27 START test unique_fct_order_items_order_item_id ....................... [RUN]
+10:57:44  25 of 27 PASS not_null_fct_order_items_order_item_id ........................... [PASS in 0.04s]
+10:57:44  26 of 27 PASS unique_fct_order_items_order_item_id ............................. [PASS in 0.15s]
+10:57:44  27 of 27 START sql table model gold.daily_category_margin ...................... [RUN]
+10:57:45  27 of 27 OK created sql table model gold.daily_category_margin ................. [SELECT 13137 in 0.25s]
+10:57:45  
+10:57:45  1 of 3 START hook: cslab_warehouse.on-run-end.0 ................................ [RUN]
+10:57:45  1 of 3 OK hook: cslab_warehouse.on-run-end.0 ................................... [OK in 0.01s]
+10:57:45  2 of 3 START hook: cslab_warehouse.on-run-end.1 ................................ [RUN]
+10:57:45  2 of 3 OK hook: cslab_warehouse.on-run-end.1 ................................... [OK in 0.00s]
+10:57:45  3 of 3 START hook: cslab_warehouse.on-run-end.2 ................................ [RUN]
+10:57:45  3 of 3 OK hook: cslab_warehouse.on-run-end.2 ................................... [OK in 0.00s]
+10:57:45  
+10:57:45  Finished running 3 project hooks, 8 table models, 13 data tests, 6 view models in 0 hours 0 minutes and 4.49 seconds (4.49s).
+10:57:45  
+10:57:45  Completed successfully
+10:57:45  
+10:57:45  Done. PASS=30 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=30
+10:57:46  Running with dbt=1.12.8
+10:57:46  Registered adapter: postgres=1.11.0
+10:57:47  Building catalog
+10:57:47  Catalog written to /tmp/dbt-target/catalog.json
+
+# 5. Démarrer Cube, Superset, Metabase et Streamlit
+$ docker compose --profile semantic --profile bi-superset --profile bi-metabase --profile bi-streamlit up -d --wait cube superset metabase streamlit
+ Container cslab-postgres-1 Running 
+ Container cslab-superset-1 Creating 
+ Container cslab-metabase-1 Creating 
+ Container cslab-cube-1 Creating 
+ Container cslab-streamlit-1 Creating 
+ Container cslab-streamlit-1 Created 
+ Container cslab-metabase-1 Created 
+ Container cslab-cube-1 Created 
+ Container cslab-superset-1 Created 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-streamlit-1 Starting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-superset-1 Starting 
+ Container cslab-cube-1 Starting 
+ Container cslab-metabase-1 Starting 
+ Container cslab-streamlit-1 Started 
+ Container cslab-superset-1 Started 
+ Container cslab-cube-1 Started 
+ Container cslab-metabase-1 Started 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-streamlit-1 Waiting 
+ Container cslab-metabase-1 Waiting 
+ Container cslab-superset-1 Waiting 
+ Container cslab-streamlit-1 Healthy 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Healthy 
+ Container cslab-superset-1 Healthy 
+ Container cslab-metabase-1 Healthy 
+
+# 6. Créer le compte administrateur de Metabase (sans effet s'il existe déjà)
+$ docker compose --profile semantic run --rm -T tests python /lab/metabase/init_metabase.py
+ Container cslab-tests-run-60873872fdee Creating 
+ Container cslab-tests-run-60873872fdee Created 
+metabase: admin created

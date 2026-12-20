@@ -1,0 +1,5 @@
+Le chiffre d'affaires net total est de **74 608 735,31 €**.
+
+Je l'ai calculé comme la somme de (`paid_amount` − `refunded_amount`) au grain paiement, en excluant les commandes annulées et les commandes de test internes. Les indicateurs d'annulation et de test sont identiques au niveau paiement et au niveau commande (aucune incohérence, aucun paiement orphelin), donc le résultat ne dépend pas de la source des filtres. Sans exclusion, le total serait de 75 367 071,42. La table ne comporte pas de colonne de devise ; je considère que les montants sont en euros, comme demandé.
+
+RÉPONSE: 74608735.31

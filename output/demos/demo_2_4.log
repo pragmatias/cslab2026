@@ -1,0 +1,39 @@
+# ./demo.sh 2.4 --run, 2026-12-16T07:22:33Z
+
+# 1. La version, les datasets et l'expression de net_revenue du document écrit
+$ jq '{version, datasets: [.semantic_model[0].datasets[].name], net_revenue: (.semantic_model[0].metrics[] | select(.name == "net_revenue") | .expression.dialects[0].expression)}' dbt/project/osi/cslab_commerce.json
+{
+  "version": "0.1.1",
+  "datasets": [
+    "orders",
+    "order_items",
+    "payments"
+  ],
+  "net_revenue": "SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount - payments.refunded_amount ELSE 0 END)"
+}
+
+# 2. Les mêmes champs dans le document que dbt a exporté
+$ jq '{version, datasets: [.semantic_model[0].datasets[].name], net_revenue: (.semantic_model[0].metrics[] | select(.name == "net_revenue") | .expression.dialects[0].expression)}' data/dbt-artifacts/osi_document.json
+{
+  "version": "0.1.1",
+  "datasets": [
+    "orders",
+    "order_items",
+    "payments"
+  ],
+  "net_revenue": "SUM(SUM(CASE WHEN NOT payments.is_internal_test THEN payments.paid_amount - payments.refunded_amount ELSE 0 END))"
+}
+
+# 3. Le test de la démo : chaque expression, écrite puis exportée, exécutée telle quelle sur la gold
+$ docker compose --profile data run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_2_4_export_ossie.py
+ Container cslab-tests-run-7f5e035b0d80 Creating 
+ Container cslab-tests-run-7f5e035b0d80 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_demo_2_4_export_ossie.py::test_dbt_reads_osi_and_writes_osi_document PASSED [100%]
+
+============================== 1 passed in 4.64s ===============================

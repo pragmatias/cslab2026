@@ -1,0 +1,7 @@
+Le taux de marge brute global est d'environ **29,03 %**.
+
+Calcul : sur les lignes de commande des commandes ni annulées ni de test interne (322 211 lignes), le revenu brut vaut 78 344 348,55 et le coût vaut 55 597 692,87. La marge brute est donc de 22 746 655,68, soit 29,03 % du revenu brut.
+
+Le revenu et le coût sont recalculés à partir de `quantity` × `unit_price` et `quantity` × `unit_cost`, comme le prévoit la règle métier. Je n'ai pas pu vérifier que ces montants égalent les colonnes `line_gross_amount` et `line_cost_amount` : la requête de contrôle a dépassé le délai. Le résultat repose donc sur le recalcul.
+
+RÉPONSE: 29.03

@@ -1,0 +1,5 @@
+Nous avons **9 650 clients actifs**.
+
+Cette mesure suit la définition v1 du modèle : un client est actif s'il a passé au moins une commande non annulée sur les 30 derniers jours. Je n'ai pas appliqué de filtre de pays ni de canal, donc le chiffre couvre l'ensemble des données.
+
+RÉPONSE: 9650

@@ -1,0 +1,24 @@
+# ./demo.sh stop --run, 2026-12-15T22:41:18Z
+
+# 1. Arrêter et supprimer les conteneurs ; le volume PostgreSQL et ses données restent
+$ docker compose --profile data --profile semantic --profile semantic-preagg --profile bi-superset --profile bi-metabase --profile bi-streamlit --profile mcp-postgres --profile mcp-cube --profile mcp-contracts --profile governance --profile governance-run down
+ Container cslab-cube-1 Stopping 
+ Container cslab-superset-1 Stopping 
+ Container cslab-metabase-1 Stopping 
+ Container cslab-streamlit-1 Stopping 
+ Container cslab-cube-1 Stopped 
+ Container cslab-cube-1 Removing 
+ Container cslab-cube-1 Removed 
+ Container cslab-streamlit-1 Stopped 
+ Container cslab-streamlit-1 Removing 
+ Container cslab-streamlit-1 Removed 
+ Container cslab-superset-1 Stopped 
+ Container cslab-superset-1 Removing 
+ Container cslab-superset-1 Removed 
+ Container cslab-metabase-1 Stopped 
+ Container cslab-metabase-1 Removing 
+ Container cslab-metabase-1 Removed 
+ Container cslab-postgres-1 Stopping 
+ Container cslab-postgres-1 Stopped 
+ Container cslab-postgres-1 Removing 
+ Container cslab-postgres-1 Removed 

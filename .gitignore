@@ -1,0 +1,7 @@
+.env
+data/raw/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/dbt-artifacts/
+output/replay/

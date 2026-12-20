@@ -1,0 +1,42 @@
+# ./demo.sh 4.5 --run, 2026-12-16T10:30:50Z
+
+# 1. Démarrer le serveur MCP des contrats
+$ docker compose --profile mcp-contracts up -d --wait mcp-contracts
+ Container cslab-mcp-contracts-1 Running 
+ Container cslab-mcp-contracts-1 Waiting 
+ Container cslab-mcp-contracts-1 Healthy 
+
+# 2. L'article 2 d'un contrat : le plafond de remboursement partiel, écrit en texte
+$ sed -n '/^## Article 2/,/^## Article 3/p' data/unstructured_docs/contrat_SLA-72H.md
+## Article 2 — Remboursement partiel
+
+Un remboursement partiel d'une commande ne peut pas dépasser 2 % du revenu brut articles de cette commande (somme des quantités multipliées par le prix unitaire des lignes, hors frais de port).
+
+## Article 3 — Remboursement total
+
+# 3. Noter les transcriptions déposées pour Claude Code
+$ docker compose --profile mcp-contracts run --rm -T tests python /lab/bench/contracts.py /lab/output/demo_4_5_transcripts/claude-code/mcp-contracts | jq -c '{exact: [to_entries[] | select(.value.exact) | .key], not_exact: [to_entries[] | select(.value.exact | not) | .key]}'
+ Container cslab-tests-run-9e9149cd22b2 Creating 
+ Container cslab-tests-run-9e9149cd22b2 Created 
+{"exact":["K01","K02","K03","K04","K05"],"not_exact":[]}
+
+# 4. Les tests de la démo : le protocole avant toute session, puis la notation des transcriptions déposées
+$ docker compose --profile mcp-contracts run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_4_5_contracts.py
+ Container cslab-tests-run-953c81c668c3 Creating 
+ Container cslab-tests-run-953c81c668c3 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_4_5_contracts.py::test_protocol_is_sound PASSED          [ 50%]
+tests/test_demo_4_5_contracts.py::test_transcripts_are_scored PASSED     [100%]
+
+============================== 2 passed in 0.23s ===============================
+
+# 5. À la main, hors de --run (une session par question, payante, écrite dans output/replay/, à côté des transcriptions du dépôt) :
+
+#$ bench/run_contracts.sh claude-code    # Haiku par défaut (MODEL=<modèle> pour en changer)
+
+#$ docker compose --profile mcp-contracts run --rm -T tests python /lab/bench/contracts.py /lab/output/replay/demo_4_5/claude-code | jq -c '{exact: [to_entries[] | select(.value.exact) | .key], not_exact: [to_entries[] | select(.value.exact | not) | .key]}'

@@ -1,0 +1,14 @@
+Le chiffre d'affaires net par pays est ci-dessous. Je ne peux pas le confirmer en euros : la base ne contient aucune colonne de devise ni de taux de change.
+
+| Pays | CA net | Paiements | Commandes |
+|---|---|---|---|
+| FR | 29 623 901,67 | 76 699 | 56 022 |
+| DE | 18 345 209,66 | 51 050 | 37 418 |
+| US | 14 764 743,21 | 27 247 | 19 849 |
+| ES | 11 874 880,77 | 38 025 | 27 774 |
+
+Méthode : somme de (`paid_amount` − `refunded_amount`) au grain paiement, avec commandes annulées et commandes de test internes exclues. Le pays vient de `stg_customers` via `stg_orders.customer_id`. Tous les paiements ont une commande et toutes les commandes ont un client, donc aucune ligne n'est perdue à la jointure.
+
+Point d'attention : les montants du pays US sont probablement en dollars. Sans taux de change dans la base, je ne peux pas les convertir. Les autres montants sont supposés déjà en euros. Si vous me donnez le taux USD→EUR (ou une source de taux), je convertis la ligne US.
+
+RÉPONSE: {"FR": 29623901.67, "DE": 18345209.66, "US": 14764743.21, "ES": 11874880.77}

@@ -1,0 +1,12 @@
+Le panier moyen net est d'environ **528,20 €** par commande.
+
+**Calcul retenu :**
+- Commandes retenues : 141 063, après exclusion des commandes annulées (7 437) et des commandes de test interne (1 500 environ).
+- Montant : somme des lignes de commande (`line_gross_amount`) moins les remboursements (`refunded_amount`), hors frais de port.
+- Le brut moyen des lignes est de 555,39 €, et les remboursements retirent environ 27 € en moyenne par commande.
+
+**Points à vérifier :**
+- Si « net » doit inclure les frais de port, la valeur est de 528,90 € (frais moyens de 0,70 €).
+- La base ne contient pas de colonne de TVA ni de remise. Si le « net » doit être hors TVA, il faut le confirmer avec la source des prix.
+
+RÉPONSE: 528.20

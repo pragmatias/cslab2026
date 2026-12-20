@@ -1,0 +1,13 @@
+Je ne peux pas répondre à cette question avec le cube `commerce_metrics`.
+
+Le calcul demande l'écart entre la date de commande et la date du premier paiement. La vue n'expose qu'un seul horodatage, `order_ts`. Les dimensions disponibles sont `country`, `acquisition_channel`, `status`, `payment_method`, `category`, `unit_cost` et `customer_email`. Il n'existe donc aucune date de paiement sur laquelle filtrer ou comparer.
+
+Ce que j'ai vérifié : la mesure `collected_amount` est bien calculée au niveau du paiement, mais la vue ne fournit pas la date de chaque paiement. Une estimation à partir des montants n'est pas fiable.
+
+Pour répondre, il faut l'une de ces options :
+- ajouter une dimension `first_payment_ts` (ou équivalent) à la vue `commerce_metrics`, puis je calcule le comptage avec le filtre `status` différent de `cancelled` et sans commandes de test ;
+- ou me fournir la table des paiements brute, avec l'identifiant de commande et la date de paiement.
+
+Dès que l'une de ces options est disponible, je fais le calcul.
+
+RÉPONSE: null

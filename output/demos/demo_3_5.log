@@ -1,0 +1,30 @@
+# ./demo.sh 3.5 --run, 2026-12-16T07:59:19Z
+
+# 1. Question 1 : les métriques qui dépendent du cube payments, directement ou par une autre métrique
+$ curl -s http://localhost:7878/query -H 'Content-Type: application/sparql-query' -H 'Accept: application/sparql-results+json' --data-binary @governance/queries/metrics_depending_on_payments.rq | jq -r '.results.bindings[].metric.value'
+https://cslab.example/data/metric/orders.aov_net
+https://cslab.example/data/metric/payments.collected_amount
+https://cslab.example/data/metric/payments.net_revenue
+https://cslab.example/data/metric/payments.net_revenue_share
+https://cslab.example/data/metric/payments.net_revenue_share_all_countries
+https://cslab.example/data/metric/payments.net_revenue_total
+https://cslab.example/data/metric/payments.net_revenue_total_all_countries
+
+# 2. Question 2 : les remboursements partiels au-delà du plafond du contrat, comptés par code SLA
+$ curl -s http://localhost:7878/query -H 'Content-Type: application/sparql-query' -H 'Accept: application/sparql-results+json' --data-binary @governance/queries/refund_cap_breaches.rq | jq -c '[.results.bindings[].sla.value] | group_by(.) | map({sla: .[0], orders: length})'
+[{"sla":"SLA-24H","orders":4276},{"sla":"SLA-4H","orders":823},{"sla":"SLA-72H","orders":3281}]
+
+# 3. Les deux tests de la démo : la réponse 1 face au SQL que Cube génère, la réponse 2 face à la vérité terrain
+$ docker compose --profile governance --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_3_5_sparql_dependencies.py tests/test_demo_3_5_contract_gap.py
+ Container cslab-tests-run-7a3cf502fbf4 Creating 
+ Container cslab-tests-run-7a3cf502fbf4 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_3_5_sparql_dependencies.py::test_metrics_depending_on_payments PASSED [ 50%]
+tests/test_demo_3_5_contract_gap.py::test_refund_cap_breaches PASSED     [100%]
+
+============================== 2 passed in 5.98s ===============================

@@ -1,0 +1,274 @@
+{
+  "cells": [
+    {
+      "profile": "global",
+      "path": "1 — SQL sur la gold",
+      "country": "(tous)",
+      "expected": [
+        "74608735.31",
+        "528.90"
+      ],
+      "expected_identity": "role_global",
+      "displayed": [
+        "74608735.31",
+        "528.90"
+      ],
+      "identity": "Identité : PostgreSQL role_global@localhost:5432/warehouse"
+    },
+    {
+      "profile": "global",
+      "path": "1 — SQL sur la gold",
+      "country": "FR",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "role_global",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : PostgreSQL role_global@localhost:5432/warehouse"
+    },
+    {
+      "profile": "global",
+      "path": "1 — SQL sur la gold",
+      "country": "DE",
+      "expected": [
+        "18345209.66",
+        "490.28"
+      ],
+      "expected_identity": "role_global",
+      "displayed": [
+        "18345209.66",
+        "490.28"
+      ],
+      "identity": "Identité : PostgreSQL role_global@localhost:5432/warehouse"
+    },
+    {
+      "profile": "global",
+      "path": "2 — Cube SQL API",
+      "country": "(tous)",
+      "expected": [
+        "74608735.31",
+        "528.90"
+      ],
+      "expected_identity": "cube_global",
+      "displayed": [
+        "74608735.31",
+        "528.90"
+      ],
+      "identity": "Identité : Cube SQL API cube_global@localhost:15432"
+    },
+    {
+      "profile": "global",
+      "path": "2 — Cube SQL API",
+      "country": "FR",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "cube_global",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : Cube SQL API cube_global@localhost:15432"
+    },
+    {
+      "profile": "global",
+      "path": "2 — Cube SQL API",
+      "country": "DE",
+      "expected": [
+        "18345209.66",
+        "490.28"
+      ],
+      "expected_identity": "cube_global",
+      "displayed": [
+        "18345209.66",
+        "490.28"
+      ],
+      "identity": "Identité : Cube SQL API cube_global@localhost:15432"
+    },
+    {
+      "profile": "global",
+      "path": "3 — Cube REST",
+      "country": "(tous)",
+      "expected": [
+        "74608735.31",
+        "528.90"
+      ],
+      "expected_identity": "\"role\": \"global\"",
+      "displayed": [
+        "74608735.31",
+        "528.90"
+      ],
+      "identity": "Identité : Cube REST, JWT {\"role\": \"global\"}"
+    },
+    {
+      "profile": "global",
+      "path": "3 — Cube REST",
+      "country": "FR",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "\"role\": \"global\"",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : Cube REST, JWT {\"role\": \"global\"}"
+    },
+    {
+      "profile": "global",
+      "path": "3 — Cube REST",
+      "country": "DE",
+      "expected": [
+        "18345209.66",
+        "490.28"
+      ],
+      "expected_identity": "\"role\": \"global\"",
+      "displayed": [
+        "18345209.66",
+        "490.28"
+      ],
+      "identity": "Identité : Cube REST, JWT {\"role\": \"global\"}"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "1 — SQL sur la gold",
+      "country": "(tous)",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "role_manager_fr",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : PostgreSQL role_manager_fr@localhost:5432/warehouse"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "1 — SQL sur la gold",
+      "country": "FR",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "role_manager_fr",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : PostgreSQL role_manager_fr@localhost:5432/warehouse"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "1 — SQL sur la gold",
+      "country": "DE",
+      "expected": [
+        "—",
+        "—"
+      ],
+      "expected_identity": "role_manager_fr",
+      "displayed": [
+        "—",
+        "—"
+      ],
+      "identity": "Identité : PostgreSQL role_manager_fr@localhost:5432/warehouse"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "2 — Cube SQL API",
+      "country": "(tous)",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "cube_manager_fr",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : Cube SQL API cube_manager_fr@localhost:15432"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "2 — Cube SQL API",
+      "country": "FR",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "cube_manager_fr",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : Cube SQL API cube_manager_fr@localhost:15432"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "2 — Cube SQL API",
+      "country": "DE",
+      "expected": [
+        "—",
+        "—"
+      ],
+      "expected_identity": "cube_manager_fr",
+      "displayed": [
+        "—",
+        "—"
+      ],
+      "identity": "Identité : Cube SQL API cube_manager_fr@localhost:15432"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "3 — Cube REST",
+      "country": "(tous)",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "\"country\": \"FR\"",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : Cube REST, JWT {\"role\": \"manager_fr\", \"country\": \"FR\"}"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "3 — Cube REST",
+      "country": "FR",
+      "expected": [
+        "29623901.67",
+        "528.79"
+      ],
+      "expected_identity": "\"country\": \"FR\"",
+      "displayed": [
+        "29623901.67",
+        "528.79"
+      ],
+      "identity": "Identité : Cube REST, JWT {\"role\": \"manager_fr\", \"country\": \"FR\"}"
+    },
+    {
+      "profile": "manager_fr",
+      "path": "3 — Cube REST",
+      "country": "DE",
+      "expected": [
+        "—",
+        "—"
+      ],
+      "expected_identity": "\"country\": \"FR\"",
+      "displayed": [
+        "—",
+        "—"
+      ],
+      "identity": "Identité : Cube REST, JWT {\"role\": \"manager_fr\", \"country\": \"FR\"}"
+    }
+  ]
+}

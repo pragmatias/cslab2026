@@ -1,0 +1,20 @@
+Je n'ai pas pu calculer le taux d'annulation par pays : la couche sémantique ne donne pas accès aux commandes annulées.
+
+- `net_order_count` exclut les commandes annulées et les commandes de test, donc le statut `cancelled` renvoie 0 pour chaque pays.
+- Les autres mesures (`collected_amount`, `net_revenue`) sont aussi nulles pour `cancelled`.
+- Il n'existe aucune mesure de nombre total de commandes incluant les annulées, donc je ne peux pas construire le dénominateur ni le numérateur.
+
+Les données disponibles ne permettent donc pas de répondre à la question. Pour l'obtenir, il faut une mesure « commandes totales » (hors tests) et une mesure « commandes annulées » dans le modèle Cube, ou un accès à la table source.
+
+Pour information, voici le nombre de commandes nettes par pays et statut, hors annulées et hors tests :
+
+| Pays | completed | partial_refund | refunded |
+|---|---|---|---|
+| FR | 48 915 | 4 737 | 2 370 |
+| DE | 32 714 | 3 145 | 1 559 |
+| ES | 24 319 | 2 297 | 1 158 |
+| US | 17 301 | 1 697 | 851 |
+
+Ces statuts correspondent à des remboursements, pas à des annulations, donc ils ne répondent pas à votre question.
+
+RÉPONSE: null

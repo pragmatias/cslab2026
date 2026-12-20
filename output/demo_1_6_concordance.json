@@ -1,0 +1,72 @@
+{
+  "truth": [
+    "74608735.31",
+    "528.90"
+  ],
+  "paths": {
+    "sql_gold": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "gap": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    "cube_sql_api": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "gap": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    "cube_rest": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "gap": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    "superset": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "gap": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    "metabase": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "gap": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    "streamlit 1 — SQL sur la gold": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "gap": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    "streamlit 2 — Cube SQL API": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "gap": [
+        "0.00",
+        "0.00"
+      ]
+    },
+    "streamlit 3 — Cube REST": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "gap": [
+        "0.00",
+        "0.00"
+      ]
+    }
+  }
+}

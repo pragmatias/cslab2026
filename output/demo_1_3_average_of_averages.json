@@ -1,0 +1,13 @@
+{
+  "daily_sales_rows": 4380,
+  "aov_net": {
+    "ratio_global": "528.90",
+    "average_of_rows": "562.99",
+    "gap_pct": "6.44"
+  },
+  "gross_margin_pct": {
+    "ratio_global": "0.2903",
+    "average_of_rows": "0.3756",
+    "gap_points": "8.52"
+  }
+}

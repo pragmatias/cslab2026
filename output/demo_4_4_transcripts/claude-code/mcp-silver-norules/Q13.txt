@@ -1,0 +1,15 @@
+Taux d'annulation par pays, en pourcentage des commandes hors tests (`is_internal_test = false`), calculé sur `silver.stg_orders` joint à `silver.stg_customers` pour le pays :
+
+| Pays | Commandes | Annulées | Taux |
+|---|---|---|---|
+| DE | 39 407 | 1 989 | 5,05 % |
+| ES | 29 257 | 1 483 | 5,07 % |
+| FR | 58 940 | 2 918 | 4,95 % |
+| US | 20 896 | 1 047 | 5,01 % |
+
+Choix faits :
+- Une commande est « annulée » si `is_cancelled = true`. Ce flag coïncide exactement avec `status = 'cancelled'` dans les données.
+- Les commandes remboursées (`refunded`, `partial_refund`) ne sont pas comptées comme annulées.
+- Les 1 500 commandes de test sont exclues. Le total de 148 500 correspond bien à 150 000 moins ces 1 500.
+
+RÉPONSE: {"DE": 5.05, "ES": 5.07, "FR": 4.95, "US": 5.01}

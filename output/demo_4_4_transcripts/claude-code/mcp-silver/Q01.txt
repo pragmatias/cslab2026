@@ -1,0 +1,5 @@
+Le revenu de livraison total est de **98 911,40 €** sur les commandes nettes (141 063 commandes).
+
+J'ai appliqué la règle générale de la boutique : les commandes annulées et les commandes de test interne sont exclues. Le brut toutes commandes confondues est de 107 537,30 €, dont 8 625,90 € proviennent de commandes exclues. La mesure est calculée au grain commande, à partir de `shipping_amount` dans `silver.stg_orders`.
+
+RÉPONSE: 98911.40

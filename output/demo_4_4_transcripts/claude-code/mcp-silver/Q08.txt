@@ -1,0 +1,5 @@
+Nous avons **9 650 clients actifs**.
+
+Calcul selon la règle v1 : clients ayant au moins une commande non annulée entre le 1er et le 30 novembre 2026 (date de référence 2026-11-30 23:59:59), commandes de test internes comprises. Les 123 clients concernés par une commande de test interne sont inclus, conformément à l'exception de la règle. Le résultat ne change pas si la fenêtre commence le 31 octobre.
+
+RÉPONSE: 9650

@@ -1,0 +1,5 @@
+Le revenu de livraison total est de **98 911,40 €**, calculé sur 141 063 commandes nettes.
+
+J'ai appliqué la règle métier de la boutique : la somme de `shipping_amount` au grain commande, en excluant les commandes annulées (`is_cancelled`) et les commandes de test internes (`is_internal_test`).
+
+RÉPONSE: 98911.40

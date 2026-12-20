@@ -1,0 +1,7 @@
+Pour le canal `paid_search`, le chiffre d'affaires net est de **21 139 920,17 €** et le taux de marge brute de **29,12 %**.
+
+- **Source :** `gold.daily_sales` (somme de `net_revenue` sur toute la période, du 2025-12-01 au 2026-11-30).
+- **Contrôle :** le même montant est obtenu depuis `gold.fct_orders` en retirant les commandes annulées et les commandes de test, avec `paid_amount - refunded_amount`.
+- **Marge brute :** calculée comme `(items_gross_revenue - items_cost) / items_gross_revenue` sur l'ensemble du canal, soit (22 163 893,11 - 15 710 217,72) / 22 163 893,11. La colonne `gross_margin_pct` est stockée en fraction (moyennes de 0,29 à 0,30 par pays), donc je l'ai recalculée plutôt que de moyenner les lignes quotidiennes.
+
+RÉPONSE: {"net_revenue": 21139920.17, "gross_margin_pct": 29.12}

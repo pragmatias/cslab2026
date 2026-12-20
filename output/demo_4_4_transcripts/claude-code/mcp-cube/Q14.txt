@@ -1,0 +1,9 @@
+Je ne peux pas répondre à cette question avec les données disponibles.
+
+La vue `commerce_metrics` ne contient ni mesure de **quantité vendue** ni dimension **nom de produit** :
+- Les mesures disponibles concernent les commandes, le chiffre d'affaires, la marge, les clients actifs et la part de revenu. `items_gross_revenue` est un chiffre d'affaires (quantité × prix unitaire), pas une quantité.
+- Les dimensions disponibles sont la date, le pays, le canal d'acquisition, le statut, le moyen de paiement, la catégorie, le coût unitaire et l'e-mail client. Il n'y a pas de nom de produit, et la catégorie est un niveau plus large.
+
+Pour obtenir ce classement, il faut une mesure de quantité et une dimension produit dans la vue, ou l'accès à la table source des lignes de commande. Si vous voulez, je peux à la place classer les 3 catégories qui rapportent le plus de chiffre d'affaires (`items_gross_revenue`) ; ce n'est pas la même chose que les produits les plus vendus en quantité.
+
+RÉPONSE: null

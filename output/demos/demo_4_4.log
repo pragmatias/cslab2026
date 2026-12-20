@@ -1,0 +1,40 @@
+# ./demo.sh 4.4 --run, 2026-12-16T10:59:24Z
+
+# 1. Noter les transcriptions déposées pour un bras (ici mcp-cube) contre la vérité terrain
+$ docker compose --profile data run --rm -T tests python /lab/bench/score.py /lab/output/demo_4_4_transcripts/claude-code/mcp-cube | jq -c '{exact: [to_entries[] | select(.value.exact) | .key], not_exact: [to_entries[] | select(.value.exact | not) | .key]}'
+ Container cslab-tests-run-fb7c099d3ddf Creating 
+ Container cslab-tests-run-fb7c099d3ddf Created 
+{"exact":["Q01","Q02","Q03","Q04","Q05","Q06","Q07","Q08","Q09","Q10","Q12","Q15"],"not_exact":["Q11","Q13","Q14"]}
+
+# 2. Les tests de la démo : la notation de chaque bras déposé, celle des autres exécutions d'un bras, puis la sonde du bras silver
+$ docker compose --profile data run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_4_4_bench.py
+ Container cslab-tests-run-e99728065376 Creating 
+ Container cslab-tests-run-e99728065376 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 3 items
+
+tests/test_demo_4_4_bench.py::test_transcripts_are_scored PASSED         [ 33%]
+tests/test_demo_4_4_bench.py::test_runs_are_scored PASSED                [ 66%]
+tests/test_demo_4_4_bench.py::test_silver_is_sound PASSED                [100%]
+
+============================== 3 passed in 43.90s ==============================
+
+# 3. Les trois exécutions du bras mcp-cube, notées par le test : score par exécution, puis les questions dont la réponse change d'une exécution à l'autre
+$ jq -c '.["mcp-cube"] | (.runs | to_entries[] | {run: .key, date: .value.meta.date, claude_code: .value.meta.claude_code, model: .value.meta.model, exact: .value.exact, not_exact: [.value.questions | to_entries[] | select(.value.exact | not) | .key]}), {different_answer: .different_answer}' output/demo_4_4_runs.json
+{"run":"reference","date":"2026-12-16","claude_code":"2.1.348","model":"claude-haiku-5-5","exact":{"governed":10,"exploratory":2},"not_exact":["Q11","Q13","Q14"]}
+{"run":"2026-12-09","date":"2026-12-09","claude_code":"2.1.340","model":"haiku","exact":{"governed":10,"exploratory":1},"not_exact":["Q11","Q12","Q13","Q14"]}
+{"run":"2026-12-16-rejeu","date":"2026-12-16","claude_code":"2.1.348","model":"claude-haiku-5-5","exact":{"governed":10,"exploratory":1},"not_exact":["Q11","Q12","Q13","Q14"]}
+{"different_answer":["Q11","Q12","Q13","Q14"]}
+
+# 4. À la main, hors de --run (une session par question, payante, écrite dans output/replay/, à côté des transcriptions du dépôt) :
+
+#$ docker compose --profile mcp-postgres up -d --wait dbhub    # bras SQL (mcp-postgres, mcp-silver et leurs variantes sans règles)
+
+#$ docker compose --profile semantic --profile mcp-cube up -d --wait cube mcp-cube    # bras mcp-cube
+
+#$ bench/run_arm.sh mcp-cube    # Haiku par défaut (MODEL=<modèle> pour en changer)
+
+#$ docker compose --profile data run --rm -T tests python /lab/bench/score.py /lab/output/replay/demo_4_4/mcp-cube | jq -c '{exact: [to_entries[] | select(.value.exact) | .key], not_exact: [to_entries[] | select(.value.exact | not) | .key]}'

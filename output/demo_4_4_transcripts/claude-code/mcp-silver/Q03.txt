@@ -1,0 +1,5 @@
+Le chiffre d'affaires net total est d'environ **74 608 735,31 €**.
+
+Calcul : somme de (`paid_amount` − `refunded_amount`) au grain paiement, en excluant les commandes annulées (`is_cancelled`) et les commandes de test internes (`is_internal_test`), conformément à la règle générale. Les 193 021 paiements retenus ont tous une commande correspondante et aucun drapeau n'est nul, donc aucune ligne n'a été écartée pour une raison de données.
+
+RÉPONSE: 74608735.31

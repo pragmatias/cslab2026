@@ -1,0 +1,5 @@
+**11 876 paiements** portent un remboursement partiel (0 < remboursé < payé), après exclusion des commandes annulées et des commandes de test internes, conformément à la règle générale de la boutique.
+
+Sans cette exclusion, le total brut est de **12 000**. Sur les 195 000 paiements, tous rattachés à une commande, la différence de 124 correspond aux paiements de commandes annulées ou de test.
+
+RÉPONSE: 11876

@@ -1,0 +1,71 @@
+# Grain: one row per order line (gold.fct_order_items); category is copied onto the line.
+cubes:
+  - name: order_items
+    sql_table: gold.fct_order_items
+
+    dimensions:
+      - name: order_item_id
+        sql: order_item_id
+        type: string
+        primary_key: true
+      - name: order_id
+        sql: order_id
+        type: string
+        public: false
+      - name: category
+        sql: category
+        type: string
+      - name: unit_cost
+        description: Cost price of one unit; hidden from the manager_fr group by the access policy of the view.
+        sql: unit_cost
+        type: number
+
+    measures:
+      - name: items_gross_revenue
+        description: Quantity x unit price, cancelled and internal test orders excluded.
+        type: sum
+        sql: line_gross_amount
+        filters:
+          - sql: "NOT {CUBE}.is_cancelled AND NOT {CUBE}.is_internal_test"
+      - name: items_cost
+        type: sum
+        sql: line_cost_amount
+        filters:
+          - sql: "NOT {CUBE}.is_cancelled AND NOT {CUBE}.is_internal_test"
+      # region: gross_margin_pct
+      - name: gross_margin_pct
+        description: Weighted gross margin = sum(revenue - cost) / sum(revenue).
+        type: number
+        sql: "1.0 * ({items_gross_revenue} - {items_cost}) / NULLIF({items_gross_revenue}, 0)"
+      # endregion: gross_margin_pct
+      # The share measures carry no description on purpose: the bench (C64) ran on this model,
+      # and tests/test_demo_4_2_mcp_server.py checks it.
+      # region: revenue_share
+      - name: items_gross_revenue_total
+        description: Total of the query's scope, computed once (inner stage grouped by nothing).
+        multi_stage: true
+        type: sum
+        sql: "{items_gross_revenue}"
+        grain:
+          keep_only: []
+      - name: revenue_share
+        multi_stage: true
+        type: number
+        sql: "1.0 * {items_gross_revenue} / NULLIF({items_gross_revenue_total}, 0)"
+      # endregion: revenue_share
+      # region: revenue_share_all_categories
+      - name: items_gross_revenue_all_categories
+        description: Same total, but a filter on category does not reach the inner stage.
+        multi_stage: true
+        type: sum
+        sql: "{items_gross_revenue}"
+        grain:
+          keep_only: []
+        filter:
+          exclude:
+            - category
+      - name: revenue_share_all_categories
+        multi_stage: true
+        type: number
+        sql: "1.0 * {items_gross_revenue} / NULLIF({items_gross_revenue_all_categories}, 0)"
+      # endregion: revenue_share_all_categories

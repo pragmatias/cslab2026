@@ -1,0 +1,27 @@
+{
+  "orders_truth": {
+    "total": 150000,
+    "FR": 59522
+  },
+  "role_manager_fr": {
+    "fct_orders_rows": 59522,
+    "distinct_countries": 1,
+    "unit_cost": "InsufficientPrivilege: ERROR:  permission denied for table fct_order_items",
+    "customer_email_table": "InsufficientPrivilege: ERROR:  permission denied for table dim_customers",
+    "customer_email_seen": [
+      "***@redacted"
+    ],
+    "customers_visible_through_view": 19965
+  },
+  "role_global": {
+    "fct_orders_rows": 150000,
+    "distinct_countries": 4
+  },
+  "masked_view_reloptions": [
+    "security_invoker=true"
+  ],
+  "view_without_security_invoker": {
+    "rows_seen_by_role_manager_fr": 150000,
+    "distinct_countries": 4
+  }
+}

@@ -1,0 +1,11 @@
+Le taux de marge brute par catégorie est calculé comme (revenu brut − coût) / revenu brut, pondéré par les montants et non par une moyenne des taux. Les lignes annulées et les tests internes sont exclus.
+
+| Catégorie | Revenu brut | Coût | Taux de marge brute |
+|---|---|---|---|
+| apparel | 13 284 962,70 | 6 179 175,63 | 53,49 % |
+| electronics | 47 265 399,31 | 39 088 137,13 | 17,30 % |
+| home | 17 793 986,54 | 10 330 380,11 | 41,94 % |
+
+Source : `gold.fct_order_items` filtrée sur `NOT is_cancelled AND NOT is_internal_test`. Les totaux correspondent exactement à `gold.daily_category_margin`, donc les deux sources sont cohérentes. Sans ce filtre, les taux seraient quasiment identiques (53,48 %, 17,31 %, 41,94 %), mais les montants seraient gonflés par les commandes annulées et de test.
+
+RÉPONSE: {"apparel": 53.49, "electronics": 17.30, "home": 41.94}

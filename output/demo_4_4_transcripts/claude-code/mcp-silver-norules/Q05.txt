@@ -1,0 +1,16 @@
+Le chiffre d'affaires net est de **paid_amount − refunded_amount**, sur les commandes non annulées et non test. Ces montants sont ceux de la base, sans conversion. Les taux de change ne sont pas disponibles, et le pays US ne peut pas être converti en euros avec ces données.
+
+| Pays | CA net (montant stocké) | Commandes |
+|---|---|---|
+| FR | 29 623 901,67 | 56 022 |
+| DE | 18 345 209,66 | 37 418 |
+| US | 14 764 743,21 | 19 849 |
+| ES | 11 874 880,77 | 27 774 |
+
+**Points à vérifier :**
+- **Devise :** aucune colonne de devise ni table de taux n'existe dans le schéma `silver`. Le prix moyen unitaire est quasiment identique entre les pays (environ 171 à 173). Les montants semblent donc être dans une même devise, probablement l'euro, pour tous les pays, y compris US. Si US est en dollars, son montant en euros serait plus faible. Il faut confirmer la devise source avant de publier ce chiffre.
+- **Exclusions :** 7 500 commandes annulées et environ 1 500 commandes de test interne sont exclues.
+- **Remboursements :** le net tient compte des remboursements (`refunded_amount`), qui représentent environ 5 % du brut.
+- **Frais de port :** inclus dans le montant payé.
+
+RÉPONSE: {"FR": 29623901.67, "DE": 18345209.66, "US": 14764743.21, "ES": 11874880.77}

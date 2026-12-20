@@ -1,0 +1,5 @@
+La France représente environ **39,71 %** du chiffre d'affaires net, soit 29 623 901,67 sur un total de quatre pays (FR, DE, US, ES) dans la vue `commerce_metrics`. Les deux mesures de part (`net_revenue_share` et `net_revenue_share_all_countries`) donnent le même résultat, et les quatre parts totalisent 100 %.
+
+Le chiffre d'affaires net est le montant payé moins les remboursements, hors commandes de test internes.
+
+RÉPONSE: 39.71

@@ -1,0 +1,14 @@
+Le chiffre d'affaires net par pays est calculé à partir de `gold.fct_payments` (paid_amount − refunded_amount), en excluant les commandes annulées et les commandes de test internes, selon les règles métier.
+
+| Pays | CA net | Paiements |
+|---|---|---|
+| FR | 29 623 901,67 | 76 699 |
+| DE | 18 345 209,66 | 51 050 |
+| US | 14 764 743,21 | 27 247 |
+| ES | 11 874 880,77 | 38 025 |
+
+Deux points à vérifier :
+- **Devise :** aucune colonne de devise ni de taux de change n'existe dans le schéma `gold`. Je n'ai donc pas pu convertir les montants. Je suppose qu'ils sont déjà en euros, mais le pays US fait probablement référence à des dollars. Si c'est le cas, le montant US est à convertir avant de le comparer aux autres.
+- **Filtres :** les indicateurs d'annulation et de test sont identiques entre `fct_payments` et `fct_orders` (0 écart, 0 paiement orphelin). Le filtre est donc fiable.
+
+RÉPONSE: {"FR": 29623901.67, "DE": 18345209.66, "US": 14764743.21, "ES": 11874880.77}

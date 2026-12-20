@@ -1,0 +1,100 @@
+version: 2
+# Descriptions and owner are read by OpenMetadata's dbt workflow (dbtUpdateDescriptions: true, meta.openmetadata.owner).
+# They describe the tables; the definition of a metric stays in the semantic layer (cube/model/).
+models:
+  - name: dim_customers
+    description: One row per customer. Country and acquisition channel are attributes of the customer, copied onto the orders.
+    config:
+      meta: {openmetadata: {owner: ["admin@cslab.org"]}}
+    columns:
+      - name: customer_id
+        description: Customer key.
+        data_tests: [unique, not_null]
+      - name: customer_email
+        description: Personal data. Not granted to role_manager_fr; read it through v_customers_masked.
+      - name: country
+        description: Country of the customer (FR, DE, ES, US). Row-level security filters on it.
+        data_tests: [{accepted_values: {arguments: {values: [FR, DE, ES, US]}}}]
+      - name: sla_code
+        description: Service level of the customer's contract (SLA-4H, SLA-24H, SLA-72H); the refund cap is written in the contract.
+  - name: dim_products
+    description: One row per product, with its category.
+    config:
+      meta: {openmetadata: {owner: ["admin@cslab.org"]}}
+    columns:
+      - name: product_id
+        description: Product key.
+        data_tests: [unique, not_null]
+  - name: fct_orders
+    description: >
+      One row per order. Line and payment amounts are summed at their own grain before the join,
+      so the amounts are not fanned out. Cancelled orders and internal test orders are kept and flagged:
+      each metric decides what it excludes.
+    config:
+      meta: {openmetadata: {owner: ["admin@cslab.org"]}}
+    columns:
+      - name: order_id
+        description: Order key.
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: Customer who placed the order.
+        data_tests: [{relationships: {arguments: {to: ref('dim_customers'), field: customer_id}}}]
+      - name: status
+        description: completed, refunded, partial_refund or cancelled.
+        data_tests: [{accepted_values: {arguments: {values: [completed, refunded, partial_refund, cancelled]}}}]
+      - name: is_cancelled
+        description: True for a cancelled order. Excluded from the order count and from the margin, not from net revenue.
+      - name: is_internal_test
+        description: True for an internal test order. Excluded from every governed metric.
+      - name: shipping_amount
+        description: Shipping fee charged on the order.
+      - name: items_gross_amount
+        description: Sum of the order lines (quantity x unit price), shipping excluded.
+      - name: items_cost_amount
+        description: Cost of the lines. Not granted to role_manager_fr.
+      - name: paid_amount
+        description: Sum of the payments of the order (0 when there is none). Shipping included.
+      - name: refunded_amount
+        description: Sum of the refunds of the order (0 when there is none).
+  - name: fct_order_items
+    description: One row per order line. The order flags and the product category are copied onto the line.
+    config:
+      meta: {openmetadata: {owner: ["admin@cslab.org"]}}
+    columns:
+      - name: order_item_id
+        description: Order line key.
+        data_tests: [unique, not_null]
+      - name: unit_cost
+        description: Unit cost of the product. Not granted to role_manager_fr.
+  - name: fct_payments
+    description: One row per payment (an order can have several). Joining it to the lines fans out the amounts.
+    config:
+      meta: {openmetadata: {owner: ["admin@cslab.org"]}}
+    columns:
+      - name: payment_id
+        description: Payment key.
+        data_tests: [unique, not_null]
+      - name: payment_method
+        description: Payment method; an order paid with two methods has two rows.
+  - name: daily_sales
+    description: >
+      Day x country x acquisition channel. The ratios (aov_net, gross_margin_pct) are right for one row
+      and wrong once a tool averages them over several rows: sum the numerator and the denominator instead.
+    config:
+      meta: {openmetadata: {owner: ["admin@cslab.org"]}}
+  - name: daily_category_margin
+    description: Day x country x acquisition channel x category, lines of orders neither cancelled nor internal tests. Same caveat on gross_margin_pct as daily_sales.
+    config:
+      meta: {openmetadata: {owner: ["admin@cslab.org"]}}
+  - name: v_customers_masked
+    description: dim_customers with the e-mail masked. security_invoker = true, so the caller's row-level security applies.
+    config:
+      meta: {openmetadata: {owner: ["admin@cslab.org"]}}
+
+  - name: metricflow_time_spine
+    description: Day calendar required by dbt for the semantic layer artifacts (osi/, export to target/osi_document.json).
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day

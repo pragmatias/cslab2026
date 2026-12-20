@@ -1,0 +1,11 @@
+Le revenu de livraison est de **98 911,40 €** sur les commandes réelles.
+
+Pour arriver à ce chiffre, j'ai pris `shipping_amount` dans `silver.stg_orders` et exclu les commandes annulées (`is_cancelled`) ainsi que les commandes de test interne (`is_internal_test`). Les 150 000 commandes ont chacune un identifiant unique, et aucune valeur de frais n'est nulle à cause d'un manque de données.
+
+- Total brut, toutes commandes : 107 537,30 €
+- Commandes annulées ou de test exclues : 8 626,80 €
+- Reste, commandes réelles (completed, partial_refund, refunded) : 98 911,40 €
+
+Les commandes remboursées ou partiellement remboursées sont gardées, car les frais de port ont été facturés. Si tu veux exclure les remboursements, le total descend à 86 539,30 € (completed seulement).
+
+RÉPONSE: 98911.4

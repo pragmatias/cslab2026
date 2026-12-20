@@ -1,0 +1,81 @@
+# ./demo.sh 1.2 --run, 2026-12-15T22:12:02Z
+
+# 1. Démarrer Cube (sans effet s'il tourne déjà)
+$ docker compose --profile semantic up -d --wait cube
+ Container cslab-postgres-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-cube-1 Healthy 
+ Container cslab-postgres-1 Healthy 
+
+# 2. Lire la vue commerce_metrics sous cube_global puis sous cube_manager_fr, et lister ses membres
+$ docker compose --profile semantic run --rm -T tests python examples/demo_1_2_rule_once.py
+ Container cslab-tests-run-f6440e35d82c Creating 
+ Container cslab-tests-run-f6440e35d82c Created 
+{
+  "query": "SELECT MEASURE(net_revenue) AS net_revenue, MEASURE(aov_net) AS aov_net FROM commerce_metrics",
+  "users": {
+    "cube_global": {
+      "net_revenue": "74608735.31",
+      "aov_net": "528.90",
+      "truth": {
+        "net_revenue": "74608735.31",
+        "aov_net": "528.90"
+      }
+    },
+    "cube_manager_fr": {
+      "net_revenue": "29623901.67",
+      "aov_net": "528.79",
+      "truth": {
+        "net_revenue": "29623901.67",
+        "aov_net": "528.79"
+      }
+    }
+  },
+  "view_members": [
+    "acquisition_channel",
+    "active_customers",
+    "aov_net",
+    "category",
+    "collected_amount",
+    "country",
+    "customer_email",
+    "gross_margin_pct",
+    "items_gross_revenue",
+    "net_order_count",
+    "net_revenue",
+    "net_revenue_share",
+    "net_revenue_share_all_countries",
+    "order_ts",
+    "payment_method",
+    "revenue_share",
+    "revenue_share_all_categories",
+    "shipping_revenue",
+    "status",
+    "unit_cost"
+  ]
+}
+
+# 3. Les tests de la démo : chaque utilisateur lit la vérité terrain de son périmètre
+$ docker compose --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_1_2_rule_once.py
+ Container cslab-tests-run-5b59cfbe0331 Creating 
+ Container cslab-tests-run-5b59cfbe0331 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_1_2_rule_once.py::test_one_query_two_users_ground_truth PASSED [ 50%]
+tests/test_demo_1_2_rule_once.py::test_view_exposes_only_its_includes PASSED [100%]
+
+============================== 2 passed in 3.76s ===============================
+
+# 4. Pour aller plus loin, à la main, hors de --run (mots de passe CUBE_SQL_GLOBAL_PASSWORD puis CUBE_SQL_MANAGER_FR_PASSWORD de .env) : la même requête par psql, comme un outil de BI
+
+#$ docker compose exec postgres psql -h localhost -p 15432 -U cube_global cube -c "SELECT MEASURE(net_revenue) AS net_revenue, MEASURE(aov_net) AS aov_net FROM commerce_metrics"
+
+#$ docker compose exec postgres psql -h localhost -p 15432 -U cube_manager_fr cube -c "SELECT MEASURE(net_revenue) AS net_revenue, MEASURE(aov_net) AS aov_net FROM commerce_metrics"

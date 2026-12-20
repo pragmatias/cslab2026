@@ -1,0 +1,11 @@
+Le nombre de commandes nettes (hors annulées et tests internes) par canal d'acquisition est :
+
+| Canal d'acquisition | Commandes nettes |
+|---|---|
+| organic | 71 131 |
+| paid_search | 43 460 |
+| referral | 26 472 |
+
+Ces trois canaux couvrent l'ensemble des données, sans valeur vide. Aucun filtre de période ou de pays n'a été appliqué, donc le total porte sur tout l'historique et tous les pays.
+
+RÉPONSE: {"organic": 71131, "paid_search": 43460, "referral": 26472}

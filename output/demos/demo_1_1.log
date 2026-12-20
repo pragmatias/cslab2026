@@ -1,0 +1,56 @@
+# ./demo.sh 1.1 --run, 2026-12-15T22:09:51Z
+
+# 1. Lancer les quatre requêtes sur la gold (role_global) et les comparer à truth.py
+$ docker compose --profile data run --rm -T tests python examples/demo_1_1_divergence.py
+ Container cslab-tests-run-f26bde6b978c Creating 
+ Container cslab-tests-run-f26bde6b978c Created 
+{
+  "reference": {
+    "net_revenue": "74608735.31",
+    "aov_net": "528.90"
+  },
+  "queries": {
+    "refunds ignored": {
+      "net_revenue": "78443259.95",
+      "net_revenue_gap_pct": "5.14",
+      "aov_net": "556.09",
+      "aov_net_gap_pct": "5.14"
+    },
+    "test orders included": {
+      "net_revenue": "75367071.42",
+      "net_revenue_gap_pct": "1.02",
+      "aov_net": "528.89",
+      "aov_net_gap_pct": "-0.00"
+    },
+    "cancelled orders counted": {
+      "net_revenue": "74608735.31",
+      "net_revenue_gap_pct": "0.00",
+      "aov_net": "502.42",
+      "aov_net_gap_pct": "-5.01"
+    },
+    "joined to order lines": {
+      "net_revenue": "207767529.58",
+      "net_revenue_gap_pct": "178.48",
+      "aov_net": "1472.87",
+      "aov_net_gap_pct": "178.48"
+    }
+  }
+}
+
+# 2. Le test de la démo : chaque requête s'écarte de la référence sur au moins un des deux indicateurs
+$ docker compose --profile data run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_1_1_divergence.py::test_every_naive_query_drifts
+ Container cslab-tests-run-ab334b10ba16 Creating 
+ Container cslab-tests-run-ab334b10ba16 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_demo_1_1_divergence.py::test_every_naive_query_drifts PASSED  [100%]
+
+============================== 1 passed in 3.40s ===============================
+
+# 3. Pour aller plus loin, à la main, hors de --run (session interactive, mot de passe PG_GLOBAL_PASSWORD de .env) : la gold en role_global, pour y coller une requête de examples/demo_1_1_divergence.py et la corriger
+
+#$ docker compose exec postgres psql -h localhost -U role_global warehouse

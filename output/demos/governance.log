@@ -1,0 +1,76 @@
+# ./demo.sh governance --run, 2026-12-16T07:55:42Z
+
+# 1. Arrêter les outils de BI et les serveurs MCP (sans effet s'ils ne tournent pas) : OpenMetadata a besoin de leur mémoire
+$ docker compose --profile semantic --profile semantic-preagg --profile bi-superset --profile bi-metabase --profile bi-streamlit --profile mcp-postgres --profile mcp-cube --profile mcp-contracts stop superset metabase streamlit dbhub mcp-cube mcp-contracts cube-preagg cube-rollup-only cubestore
+ Container cslab-metabase-1 Stopping 
+ Container cslab-superset-1 Stopping 
+ Container cslab-streamlit-1 Stopping 
+ Container cslab-dbhub-1 Stopping 
+ Container cslab-streamlit-1 Stopped 
+ Container cslab-superset-1 Stopped 
+ Container cslab-metabase-1 Stopped 
+ Container cslab-dbhub-1 Stopped 
+
+# 2. Démarrer Cube (la Démo 3.5 l'interroge), puis OpenMetadata et Oxigraph
+$ docker compose --profile semantic up -d --wait cube
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Healthy 
+$ docker compose --profile governance up -d --wait om-server oxigraph
+ Volume cslab_oxigraph-data Creating 
+ Container cslab-om-mysql-1 Creating 
+ Container cslab-om-elasticsearch-1 Creating 
+ Volume cslab_oxigraph-data Created 
+ Container cslab-oxigraph-1 Creating 
+ Container cslab-om-elasticsearch-1 Created 
+ Container cslab-om-mysql-1 Created 
+ Container cslab-om-migrate-1 Creating 
+ Container cslab-oxigraph-1 Created 
+ Container cslab-om-migrate-1 Created 
+ Container cslab-om-server-1 Creating 
+ Container cslab-om-server-1 Created 
+ Container cslab-om-elasticsearch-1 Starting 
+ Container cslab-oxigraph-1 Starting 
+ Container cslab-om-mysql-1 Starting 
+ Container cslab-om-elasticsearch-1 Started 
+ Container cslab-om-elasticsearch-1 Waiting 
+ Container cslab-oxigraph-1 Started 
+ Container cslab-om-mysql-1 Started 
+ Container cslab-om-mysql-1 Waiting 
+ Container cslab-om-mysql-1 Healthy 
+ Container cslab-om-elasticsearch-1 Healthy 
+ Container cslab-om-migrate-1 Starting 
+ Container cslab-om-migrate-1 Started 
+ Container cslab-om-migrate-1 Waiting 
+ Container cslab-om-migrate-1 Exited 
+ Container cslab-om-server-1 Starting 
+ Container cslab-om-server-1 Started 
+ Container cslab-om-elasticsearch-1 Waiting 
+ Container cslab-om-migrate-1 Waiting 
+ Container cslab-om-mysql-1 Waiting 
+ Container cslab-oxigraph-1 Waiting 
+ Container cslab-om-server-1 Waiting 
+ Container cslab-om-migrate-1 Exited 
+ Container cslab-oxigraph-1 Healthy 
+ Container cslab-om-mysql-1 Healthy 
+ Container cslab-om-elasticsearch-1 Healthy 
+ Container cslab-om-server-1 Healthy 
+
+# 3. Ingérer la base puis les artefacts dbt dans OpenMetadata (code de sortie de chaque ingestion)
+$ docker compose --profile governance-run run --rm om-ingest
+ Container cslab-om-ingest-run-9aab1d24d907 Creating 
+ Container cslab-om-ingest-run-9aab1d24d907 Created 
+{"postgres": 0,"dbt": 0}
+
+# 4. Charger l'ontologie et projeter le modèle Cube, les contrats et les remboursements partiels dans Oxigraph
+$ docker compose --profile governance-run run --rm --no-deps --entrypoint python om-ingest /lab/governance/sync_to_oxigraph.py
+ Container cslab-om-ingest-run-db4efa5b55d6 Creating 
+ Container cslab-om-ingest-run-db4efa5b55d6 Created 
+cube: 60 triples
+contract: 9 triples
+order: 60000 triples

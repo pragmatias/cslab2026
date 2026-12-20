@@ -1,0 +1,12 @@
+Je ne peux pas répondre de façon fiable avec les outils disponibles.
+
+Le cube `commerce_metrics` n'a pas de dimension « jour de la semaine ». Le seul axe temporel est `order_ts`, qui est au niveau de la seconde. Une requête `net_order_count` groupée par `order_ts` renvoie donc une ligne par horodatage, soit plus de 535 000 caractères. Ce résultat dépasse la limite de l'outil et a été enregistré dans un fichier. Je n'ai pas d'outil Bash ni de lecture de fichiers pour le parcourir avec `jq` ou Python, donc je ne peux pas regrouper les commandes nettes par jour de la semaine.
+
+Pour débloquer le calcul, il faudrait l'une de ces options :
+- me donner un accès shell pour que je lise le fichier de résultat et l'agrège par jour de la semaine ;
+- ajouter au cube une dimension `jour_semaine` (ou une granularité `day_of_week`) ;
+- ou me préciser une plage de dates restreinte, pour que la requête tienne dans la limite de taille.
+
+Une fois l'une de ces options disponible, je ferai le calcul et je donnerai la réponse.
+
+RÉPONSE: null

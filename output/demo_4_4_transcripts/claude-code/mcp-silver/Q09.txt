@@ -1,0 +1,6 @@
+Pour le canal `paid_search`, le chiffre d'affaires net est d'environ **21 139 920,17 €** et le taux de marge brute est d'environ **29,12 %**.
+
+- **Chiffre d'affaires net** : somme de (`paid_amount` − `refunded_amount`) au grain paiement, hors commandes annulées et de test interne. Le canal vient de `stg_customers.acquisition_channel`, joint à la commande par `customer_id`. La devise n'est pas précisée dans la base ; je considère qu'il s'agit d'euros.
+- **Taux de marge brute** : (revenu brut − coût) / revenu brut, au grain ligne de commande, hors commandes annulées et de test interne. Revenu brut ≈ 22 163 893,11 €, coût ≈ 15 710 217,72 €, soit 29,118 %. Le calcul via `line_gross_amount` / `line_cost_amount` et via `quantity` × `unit_price` / `unit_cost` donne le même résultat.
+
+RÉPONSE: {"net_revenue": 21139920.17, "gross_margin_pct": 29.118}

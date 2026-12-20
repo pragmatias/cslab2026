@@ -1,0 +1,5 @@
+Le panier moyen net est d'environ **528,90 €**, calculé sur l'ensemble des données (tous pays, toutes périodes, sans filtre).
+
+Cette valeur vient de la mesure `aov_net` : chiffre d'affaires net (74 608 735,31 €) divisé par le nombre de commandes nettes (141 063). Les commandes annulées et les commandes de test interne sont exclues.
+
+RÉPONSE: 528.90

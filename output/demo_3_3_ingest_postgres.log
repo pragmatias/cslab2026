@@ -1,0 +1,51 @@
+/home/airflow/.local/lib/python3.12/site-packages/metadata/ingestion/source/database/postgres/models.py:29: UserWarning: Field name "schema" in "PostgresStoredProcedure" shadows an attribute in parent "BaseModel"
+  class PostgresStoredProcedure(BaseModel):
+[2026-12-16 12:42:42] INFO     {metadata.OMetaAPI:server_mixin:157} - OpenMetadata client running with Server version [2.1.1] and Client version [2.1.1.0]
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - CheckAccess: Passed
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetDatabases: Passed
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetSchemas: Passed
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetTables: Passed
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetViews: Passed
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetTags: Passed
+[2026-12-16 12:42:42] WARNING  {metadata.Utils:utils:506} - Neither 'total_exec_time' nor 'total_time' found in pg_stat_statements. Defaulting to 'total_exec_time'.
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetQueries: Warning - (psycopg2.errors.UndefinedTable) relation "pg_stat_statements" does not exist
+LINE 9:         pg_stat_statements s
+                ^
+
+[SQL: /* {"app": "OpenMetadata", "version": "2.1.1.0"} */
+
+      SELECT
+        u.usename,
+        d.datname database_name,
+        s.query query_text,
+        s.total_exec_time duration
+      FROM
+        pg_stat_statements s
+        JOIN pg_catalog.pg_database d ON s.dbid = d.oid
+        JOIN pg_catalog.pg_user u ON s.userid = u.usesysid
+        LIMIT 1
+    ]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetColumnMetadata: Passed
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetTableComments: Passed
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:98} - GetInformationSchemaColumns: Passed
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:runner:105} - Test connection for 'Postgres': Successful
+[2026-12-16 12:42:42] WARNING  {metadata.Metadata:test_connections:236} - You might be missing metadata in: GetQueries due to None
+[2026-12-16 12:42:42] INFO     {metadata.Ingestion:common_db_source:164} - Ingesting from database: warehouse
+[2026-12-16 12:42:43] INFO     {metadata.Ingestion:database_service:806} - Mark Deleted Tables set to True. Processing database [warehouse]
+[2026-12-16 12:42:45] INFO     {metadata.Ingestion:database_service:823} - Mark Deleted Stored Procedures Processing database [warehouse]
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - [1mWorkflow Postgres Summary:[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Processed records: 14[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Updated records: 0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Warnings: 0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Filtered: 4[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Errors: 0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Success %: 100.0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - [1mWorkflow OpenMetadata Summary:[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Processed records: 16[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Updated records: 0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Warnings: 0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Errors: 0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - Success %: 100.0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - [1m[36;1mWorkflow Success %: 100.0[0m
+[2026-12-16 12:42:45] INFO     {metadata.Utils:logger:227} - [1m[36;1mWorkflow finished in time: 3s 295.020ms[0m

@@ -1,0 +1,3 @@
+Le taux de marge brute global est d'environ **29,03 %**. Il s'agit de la marge pondérée, calculée comme sum(revenue − cost) / sum(revenue) sur l'ensemble des données, sans filtre.
+
+RÉPONSE: 29.03

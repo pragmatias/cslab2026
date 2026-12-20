@@ -1,0 +1,10 @@
+Il y a **2 970 commandes** (ni annulées ni de test interne) dont le premier paiement est arrivé plus de 48 heures après la commande.
+
+Sur les 141 063 commandes nettes :
+- toutes ont au moins un paiement, donc aucune n'a été exclue faute de paiement ;
+- aucune n'a de `order_ts` ou de `payment_timestamp` manquant ;
+- aucun premier paiement n'est antérieur à la commande.
+
+Le délai est calculé comme `MIN(payment_timestamp) - order_ts` par commande, et la comparaison porte sur un seuil strict de 48 heures.
+
+RÉPONSE: 2970

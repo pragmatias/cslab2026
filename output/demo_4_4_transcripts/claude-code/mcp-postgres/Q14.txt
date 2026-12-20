@@ -1,0 +1,9 @@
+Les 3 produits les plus vendus en quantité, hors commandes annulées et commandes de test internes, sont :
+
+1. Aide apparel (41 034 unités)
+2. Lequel electronics (23 329 unités)
+3. Mesure apparel (17 176 unités)
+
+Le filtre au niveau de la commande et celui au niveau de la ligne donnent les mêmes totaux. J'ai regroupé par nom de produit, comme demandé.
+
+RÉPONSE: ["Aide apparel", "Lequel electronics", "Mesure apparel"]

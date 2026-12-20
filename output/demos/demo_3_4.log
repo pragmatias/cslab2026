@@ -1,0 +1,94 @@
+# ./demo.sh 3.4 --run, 2026-12-16T07:58:56Z
+
+# 1. Le nombre de nœuds de la projection par classe de l'ontologie
+$ curl -s http://localhost:7878/query -H 'Content-Type: application/sparql-query' -H 'Accept: application/sparql-results+json' --data-binary 'SELECT ?class (COUNT(?node) AS ?n) WHERE { ?node a ?class . FILTER(STRSTARTS(STR(?node), "https://cslab.example/data/")) } GROUP BY ?class' | jq -c '.results.bindings[] | {class: .class.value, n: .n.value}'
+{"class":"https://cslab.example/onto#Cube","n":"4"}
+{"class":"https://cslab.example/onto#Contract","n":"3"}
+{"class":"https://cslab.example/onto#Order","n":"12000"}
+{"class":"https://cslab.example/onto#Metric","n":"17"}
+
+# 2. Le vocabulaire du fichier face à celui d'Oxigraph, les classes et propriétés qu'emploie la projection
+$ docker compose --profile governance run --rm -T tests python examples/demo_3_4_ontology.py
+ Container cslab-tests-run-9b22c7b0516f Creating 
+ Container cslab-tests-run-9b22c7b0516f Created 
+{
+  "declared_in_file": {
+    "classes": [
+      "Contract",
+      "Cube",
+      "Metric",
+      "Order",
+      "Table"
+    ],
+    "object_properties": [
+      "definedIn",
+      "dependsOn",
+      "readsTable"
+    ],
+    "datatype_properties": [
+      "customerSla",
+      "grossItemsAmount",
+      "isInternalTest",
+      "partialRefundCap",
+      "refundedAmount",
+      "slaCode"
+    ]
+  },
+  "declared_in_oxigraph": {
+    "classes": [
+      "Contract",
+      "Cube",
+      "Metric",
+      "Order",
+      "Table"
+    ],
+    "object_properties": [
+      "definedIn",
+      "dependsOn",
+      "readsTable"
+    ],
+    "datatype_properties": [
+      "customerSla",
+      "grossItemsAmount",
+      "isInternalTest",
+      "partialRefundCap",
+      "refundedAmount",
+      "slaCode"
+    ]
+  },
+  "nodes_by_class": {
+    "Contract": 3,
+    "Cube": 4,
+    "Metric": 17,
+    "Order": 12000
+  },
+  "triples_by_property": {
+    "customerSla": 12000,
+    "definedIn": 17,
+    "dependsOn": 16,
+    "grossItemsAmount": 12000,
+    "isInternalTest": 12000,
+    "partialRefundCap": 3,
+    "readsTable": 5,
+    "refundedAmount": 12000,
+    "slaCode": 3
+  },
+  "objects_without_range_type": {
+    "readsTable": 4
+  }
+}
+
+# 3. Le test de la démo
+$ docker compose --profile governance run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_3_4_ontology.py
+ Container cslab-tests-run-586da638edf3 Creating 
+ Container cslab-tests-run-586da638edf3 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_3_4_ontology.py::test_oxigraph_holds_the_declared_vocabulary PASSED [ 50%]
+tests/test_demo_3_4_ontology.py::test_projection_uses_only_declared_terms PASSED [100%]
+
+============================== 2 passed in 0.20s ===============================

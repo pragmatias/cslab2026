@@ -1,0 +1,14 @@
+Le chiffre d'affaires net par pays (paiements moins remboursements, hors commandes annulées et tests internes) est :
+
+| Pays | CA net (€) |
+|---|---|
+| DE | 18 345 209,66 |
+| ES | 11 874 880,77 |
+| FR | 29 623 901,67 |
+| US | 14 764 743,21 |
+
+Ces montants correspondent exactement à la colonne `net_revenue` de `gold.daily_sales`, que j'ai recalculée depuis `gold.fct_orders` : `SUM(paid_amount - refunded_amount)` avec `is_cancelled = false` et `is_internal_test = false`.
+
+点 à noter : la base ne contient aucune colonne de devise. Je suppose que les montants sont déjà en euros, y compris pour les États-Unis. Si ce n'est pas le cas, le montant US est à convertir.
+
+RÉPONSE: {"DE": 18345209.66, "ES": 11874880.77, "FR": 29623901.67, "US": 14764743.21}

@@ -1,0 +1,39 @@
+# ./demo.sh 1.6 --run, 2026-12-15T22:13:48Z
+
+# 1. Démarrer Cube, Superset, Metabase et Streamlit, puis créer l'administrateur de Metabase (sans effet si c'est déjà fait)
+$ docker compose --profile semantic --profile bi-superset --profile bi-metabase --profile bi-streamlit up -d --wait cube superset metabase streamlit
+ Container cslab-metabase-1 Running 
+ Container cslab-streamlit-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-superset-1 Running 
+ Container cslab-postgres-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-metabase-1 Waiting 
+ Container cslab-streamlit-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-superset-1 Waiting 
+ Container cslab-metabase-1 Healthy 
+ Container cslab-superset-1 Healthy 
+ Container cslab-cube-1 Healthy 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-streamlit-1 Healthy 
+$ docker compose --profile semantic run --rm -T tests python /lab/metabase/init_metabase.py
+ Container cslab-tests-run-1a827b76c3aa Creating 
+ Container cslab-tests-run-1a827b76c3aa Created 
+metabase: already set up
+
+# 2. Les huit lectures, chacune comparée à truth.py
+$ docker compose --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_1_6_concordance.py
+ Container cslab-tests-run-e1a0074609ce Creating 
+ Container cslab-tests-run-e1a0074609ce Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_demo_1_6_concordance.py::test_eight_paths_equal_ground_truth PASSED [100%]
+
+============================== 1 passed in 5.77s ===============================

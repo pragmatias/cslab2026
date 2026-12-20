@@ -1,0 +1,27 @@
+{
+  "covered/preagg": {
+    "status": "ok",
+    "rows": 48,
+    "usedPreAggregations": [
+      "prod_pre_aggregations.orders_net_by_month_country"
+    ],
+    "equals_truth_by_country": true
+  },
+  "covered/rollup_only": {
+    "status": "ok",
+    "rows": 48,
+    "usedPreAggregations": [
+      "prod_pre_aggregations.orders_net_by_month_country"
+    ],
+    "equals_truth_by_country": true
+  },
+  "not_covered/preagg": {
+    "status": "ok",
+    "rows": 3,
+    "usedPreAggregations": []
+  },
+  "not_covered/rollup_only": {
+    "status": "error",
+    "message": "400 {'error': 'Error: No pre-aggregation table has been built for this query yet. Please check your refresh worker configuration if it persists.'}"
+  }
+}

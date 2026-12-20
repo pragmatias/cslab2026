@@ -1,0 +1,10 @@
+Pour le canal `paid_search`, le chiffre d'affaires net est d'environ 21,1 M€ et la marge brute d'environ 25,57 %.
+
+Le schéma ne documente pas ces métriques, j'ai donc retenu les définitions suivantes :
+- **Périmètre :** clients `paid_search`, hors commandes annulées (`is_cancelled`) et commandes de test interne (`is_internal_test`).
+- **Chiffre d'affaires net :** somme de `line_gross_amount` moins les remboursements (`refunded_amount` des paiements). Les frais de port sont exclus.
+- **Marge brute :** (chiffre d'affaires net − somme de `line_cost_amount`) / chiffre d'affaires net.
+
+Le coût de marchandise est repris pour toutes les commandes retenues, y compris les commandes entièrement remboursées. Si les produits retournés sont réintégrés au coût, la marge serait un peu différente. Dites-moi si vous voulez cette variante.
+
+RÉPONSE: {"net_revenue": 21106566.07, "gross_margin_pct": 25.5672}

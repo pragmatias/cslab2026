@@ -1,0 +1,8 @@
+Le panier moyen net est d'environ **528,90 €**.
+
+Calcul : chiffre d'affaires net de 74 608 735,31 € divisé par 141 063 commandes, sur la période du 1er décembre 2025 au 30 novembre 2026.
+
+- **Source** : `gold.daily_sales`, colonnes `net_revenue` et `net_orders`. J'ai recoupé avec `gold.fct_orders` : les commandes annulées et les commandes de test sont exclues, et `net_revenue` = paiements − remboursements (livraison incluse). Les totaux concordent exactement.
+- **Pondération** : le ratio global (somme du CA net / somme des commandes) donne 528,90 €. La moyenne simple des `aov_net` journaliers donnerait 562,99 €, mais elle ne tient pas compte du volume de chaque jour et de chaque segment. Je ne la retiens donc pas.
+
+RÉPONSE: 528.90

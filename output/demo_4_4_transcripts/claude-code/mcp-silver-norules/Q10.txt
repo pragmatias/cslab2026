@@ -1,0 +1,7 @@
+La France représente **environ 39,7 %** du chiffre d'affaires net.
+
+Pour l'obtenir, j'ai sommé `line_gross_amount` sur `silver.stg_order_items`, en excluant les commandes annulées et les commandes de test interne, puis regroupé par `country` de `silver.stg_customers` (code `FR`). Le total de la base est d'environ 78,3 M€ : FR 31,1 M€, DE 19,2 M€, US 15,5 M€, ES 12,5 M€.
+
+La base n'a pas de colonne de chiffre d'affaires net. J'ai donc pris le montant brut des lignes, sans déduire les frais de port (`shipping_amount`) ni d'éventuelles remises, faute de colonne dédiée. Si votre définition du net exclut autre chose, le pourcentage peut bouger.
+
+RÉPONSE: 39.7

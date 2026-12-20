@@ -1,0 +1,30 @@
+# Grain: one row per customer (gold.dim_customers).
+cubes:
+  - name: customers
+    sql_table: gold.dim_customers
+
+    dimensions:
+      - name: customer_id
+        sql: customer_id
+        type: string
+        primary_key: true
+      - name: customer_email
+        description: E-mail address; masked for the manager_fr group by the access policy of the view.
+        sql: customer_email
+        type: string
+        mask: "'***@redacted'"
+
+    measures:
+      # region: active_customers
+      - name: active_customers
+        description: "Active customers, v1: at least 1 non-cancelled order in the last 30 days."
+        type: count_distinct
+        sql: >
+          CASE WHEN {CUBE}.customer_id IN (
+            SELECT customer_id FROM gold.fct_orders
+            WHERE NOT is_cancelled
+              AND order_ts > TIMESTAMP '2026-11-30 23:59:59' - INTERVAL '30 days' AND order_ts <= TIMESTAMP '2026-11-30 23:59:59'
+            GROUP BY customer_id
+            HAVING count(*) >= 1
+          ) THEN {CUBE}.customer_id END
+      # endregion: active_customers

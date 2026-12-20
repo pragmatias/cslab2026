@@ -1,0 +1,11 @@
+Nombre de commandes nettes (ni annulées, ni de test interne) par canal d'acquisition, calculé sur `gold.fct_orders` :
+
+| Canal | Commandes nettes |
+|---|---|
+| organic | 71 131 |
+| paid_search | 43 460 |
+| referral | 26 472 |
+
+Total : 141 063 commandes nettes. Il n'y a aucune valeur NULL dans `acquisition_channel`, `is_cancelled` ou `is_internal_test`.
+
+RÉPONSE: {"organic": 71131, "paid_search": 43460, "referral": 26472}

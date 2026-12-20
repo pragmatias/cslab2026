@@ -1,0 +1,555 @@
+# ./demo.sh serie --run, 2026-12-16T12:34:34Z
+
+# 1. Lister les démos et les tests que chacune lance
+$ ./validate.sh --list
+1.1    tests/test_demo_1_1_divergence.py::test_every_naive_query_drifts
+1.2    tests/test_demo_1_2_rule_once.py
+1.3    tests/test_demo_1_3_average_of_averages.py::test_runs tests/test_demo_1_3_ratio_cube.py
+1.4    tests/test_demo_1_4_share_of_total.py
+1.5    tests/test_demo_1_5_bi_sql_api.py
+1.6    tests/test_demo_1_6_concordance.py
+1      (part 1 only) tests/test_part_1_dataset.py
+2.1    tests/test_demo_2_1_cube_model.py
+2.2    tests/test_demo_2_2_fan_out.py
+2.3    tests/test_demo_2_3_pre_aggregation.py tests/test_demo_2_3_latency.py
+2.4    tests/test_demo_2_4_export_ossie.py
+3.1    tests/test_demo_3_1_rls_postgres.py tests/test_demo_3_1_access_policy.py tests/test_demo_3_1_dbhub_readonly.py tests/test_demo_3_1_streamlit_profiles.py
+3.2    tests/test_demo_3_2_propagation.py
+3.3    tests/test_demo_3_3_ingestion_dbt.py tests/test_demo_3_3_metric_entity.py
+3.4    tests/test_demo_3_4_ontology.py
+3.5    tests/test_demo_3_5_sparql_dependencies.py tests/test_demo_3_5_contract_gap.py
+4.1    tests/test_demo_4_1_protocol.py
+4.2    tests/test_demo_4_2_mcp_server.py
+4.3    tests/test_demo_4_3_mcp_cube.py
+4.4    tests/test_demo_4_4_bench.py
+4.5    tests/test_demo_4_5_contracts.py
+
+# 2. Tout reconstruire de zéro et lancer tous les tests ; les services s'arrêtent à la fin
+$ ./validate.sh
+== reset
+ Volume cslab_pgdata Removing 
+ Volume cslab_pgdata Removed 
+ Image cslab-app:1 Building 
+ Image cslab-mcp:1 Building 
+ Image cslab-superset:6.1.0 Building 
+ Image cslab-mcp:1 Building 
+ Image cslab-dbt:1 Building 
+ Image cslab-app:1 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.02kB done
+#1 DONE 0.0s
+
+#2 [superset internal] load build definition from Dockerfile
+#2 transferring dockerfile: 357B 0.0s done
+#2 DONE 0.0s
+
+#3 [streamlit internal] load build definition from Dockerfile
+#3 transferring dockerfile: 424B 0.0s done
+#3 DONE 0.0s
+
+#4 [mcp-contracts internal] load build definition from Dockerfile
+#4 transferring dockerfile: 445B 0.0s done
+#4 DONE 0.0s
+
+#5 [dbt-pipeline internal] load build definition from Dockerfile
+#5 transferring dockerfile: 485B 0.0s done
+#5 DONE 0.0s
+
+#6 [dbt-pipeline internal] load metadata for docker.io/library/python:3.12.16-slim
+#6 ...
+
+#7 [superset internal] load metadata for docker.io/apache/superset:6.1.0
+#7 DONE 0.7s
+
+#6 [mcp-cube internal] load metadata for docker.io/library/python:3.12.16-slim
+#6 DONE 0.7s
+
+#8 [superset internal] load .dockerignore
+#8 transferring context: 2B 0.0s done
+#8 DONE 0.0s
+
+#9 [tests internal] load .dockerignore
+#9 transferring context: 2B 0.0s done
+#9 DONE 0.0s
+
+#10 [superset 1/2] FROM docker.io/apache/superset:6.1.0@sha256:16b50bbef6648912a79e3293d418fefa743ce555d36c5af6b85d859119ed7f88
+#10 DONE 0.0s
+
+#11 [mcp-contracts internal] load .dockerignore
+#11 transferring context: 2B 0.0s done
+#11 DONE 0.0s
+
+#12 [dbt-pipeline internal] load .dockerignore
+#12 transferring context: 2B 0.0s done
+#12 DONE 0.0s
+
+#13 [superset 2/2] RUN uv pip install --python /app/.venv/bin/python psycopg2-binary==2.9.13
+#13 CACHED
+
+#14 [dbt-pipeline 1/4] FROM docker.io/library/python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#14 DONE 0.0s
+
+#15 [superset] exporting to image
+#15 exporting layers done
+#15 writing image sha256:208c0da811c8c118688a95be9fa0fb349dca0b69e367ec134367c74361e865ec done
+#15 naming to docker.io/library/cslab-superset:6.1.0 done
+#15 DONE 0.0s
+
+#16 [mcp-cube internal] load build context
+#16 transferring context: 91.08kB 0.0s done
+#16 DONE 0.0s
+
+#17 [dbt-pipeline internal] load build context
+#17 transferring context: 39B 0.0s done
+#17 DONE 0.1s
+
+#18 [streamlit internal] load build context
+#18 transferring context: 90.43kB 0.0s done
+#18 DONE 0.1s
+
+#19 [mcp-cube 2/4] COPY requirements.txt /tmp/requirements.txt
+#19 CACHED
+
+#20 [mcp-cube 3/4] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt
+#20 CACHED
+
+#21 [mcp-cube 4/4] WORKDIR /lab
+#21 CACHED
+
+#22 [streamlit 3/4] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt
+#22 CACHED
+
+#23 [streamlit 2/4] COPY requirements.txt /tmp/requirements.txt
+#23 CACHED
+
+#24 [dbt-pipeline 2/4] COPY requirements.txt /tmp/requirements.txt
+#24 CACHED
+
+#25 [dbt-pipeline 3/4] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements.txt
+#25 CACHED
+
+#26 [streamlit 4/4] WORKDIR /lab
+#26 CACHED
+
+#27 [dbt-pipeline 4/4] WORKDIR /dbt
+#27 CACHED
+
+#28 [streamlit] exporting to image
+#28 exporting layers done
+#28 writing image sha256:f7dbf4f62a9b88bfbaaf74ddb908ef4467427568f91b33b46df1de8aa0edbcb6 0.1s done
+#28 naming to docker.io/library/cslab-app:1
+#28 naming to docker.io/library/cslab-app:1 0.1s done
+#28 DONE 0.2s
+
+#29 [superset] resolving provenance for metadata file
+#29 DONE 0.0s
+
+#30 [mcp-contracts] exporting to image
+#30 exporting layers done
+#30 writing image sha256:005ab0eba7e897cae11941ca290ef3222def20b1d2d730aae0b9eaceed1b6661 done
+#30 naming to docker.io/library/cslab-mcp:1 0.1s done
+#30 DONE 0.2s
+
+#31 [dbt-pipeline] exporting to image
+#31 exporting layers done
+#31 writing image sha256:78b38b58c67e9db83dd830a6de2d00761f7d5c5a278f275e22e92f648b8023a0 0.1s done
+#31 naming to docker.io/library/cslab-dbt:1 0.1s done
+#31 DONE 0.2s
+
+#32 [tests] exporting to image
+#32 exporting layers done
+#32 writing image sha256:015340f4def926e7f7494f80cc956e335caa6824b643bba2eadb9dce622b2f9b done
+#32 naming to docker.io/library/cslab-app:1 0.2s done
+#32 DONE 0.2s
+
+#33 [mcp-cube] exporting to image
+#33 exporting layers done
+#33 writing image sha256:b17a1b08c1448cf68b594201e81cd116a177b97ff1e203a70b6c5fd7d070f457 done
+#33 naming to docker.io/library/cslab-mcp:1 0.2s done
+#33 DONE 0.2s
+
+#34 [mcp-contracts] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [mcp-cube] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [dbt-pipeline] resolving provenance for metadata file
+#36 DONE 0.1s
+
+#37 [tests] resolving provenance for metadata file
+#37 DONE 0.0s
+
+#38 [streamlit] resolving provenance for metadata file
+#38 DONE 0.0s
+ Image cslab-app:1 Built 
+ Image cslab-mcp:1 Built 
+ Image cslab-app:1 Built 
+ Image cslab-dbt:1 Built 
+ Image cslab-mcp:1 Built 
+ Image cslab-superset:6.1.0 Built 
+== data: generate, load raw, dbt build
+ Volume cslab_pgdata Creating 
+ Volume cslab_pgdata Created 
+ Container cslab-postgres-1 Creating 
+ Container cslab-postgres-1 Created 
+ Container cslab-postgres-1 Starting 
+ Container cslab-postgres-1 Started 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-postgres-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-dbt-pipeline-run-eee27a6421a7 Creating 
+ Container cslab-dbt-pipeline-run-eee27a6421a7 Created 
+{"customers": 50000, "products": 300, "orders": 150000, "order_items": 340000, "payments": 195000}
+raw.customers: 50000 rows
+raw.products: 300 rows
+raw.orders: 150000 rows
+raw.order_items: 340000 rows
+raw.payments: 195000 rows
+12:34:56  Running with dbt=1.12.8
+12:34:56  Registered adapter: postgres=1.11.0
+12:34:56  Unable to do partial parsing because saved manifest not found. Starting full parse.
+12:34:58  Found 14 models, 3 operations, 13 data tests, 5 sources, 7 metrics, 482 macros, 3 semantic models
+12:34:58  
+12:34:58  Concurrency: 4 threads (target='lab')
+12:34:58  
+12:34:58  1 of 27 START sql table model gold.metricflow_time_spine ....................... [RUN]
+12:34:58  2 of 27 START sql view model silver.stg_customers .............................. [RUN]
+12:34:58  3 of 27 START sql view model silver.stg_order_items ............................ [RUN]
+12:34:58  4 of 27 START sql view model silver.stg_orders ................................. [RUN]
+12:34:58  3 of 27 OK created sql view model silver.stg_order_items ....................... [CREATE VIEW in 0.12s]
+12:34:58  2 of 27 OK created sql view model silver.stg_customers ......................... [CREATE VIEW in 0.13s]
+12:34:58  4 of 27 OK created sql view model silver.stg_orders ............................ [CREATE VIEW in 0.12s]
+12:34:58  5 of 27 START sql view model silver.stg_payments ............................... [RUN]
+12:34:58  1 of 27 OK created sql table model gold.metricflow_time_spine .................. [SELECT 4018 in 0.14s]
+12:34:58  6 of 27 START sql view model silver.stg_products ............................... [RUN]
+12:34:58  7 of 27 START sql table model gold.dim_customers ............................... [RUN]
+12:34:58  5 of 27 OK created sql view model silver.stg_payments .......................... [CREATE VIEW in 0.03s]
+12:34:58  6 of 27 OK created sql view model silver.stg_products .......................... [CREATE VIEW in 0.03s]
+12:34:58  8 of 27 START sql table model gold.fct_orders .................................. [RUN]
+12:34:58  9 of 27 START sql table model gold.dim_products ................................ [RUN]
+12:34:58  9 of 27 OK created sql table model gold.dim_products ........................... [SELECT 300 in 0.04s]
+12:34:58  10 of 27 START test not_null_dim_products_product_id ........................... [RUN]
+12:34:58  11 of 27 START test unique_dim_products_product_id ............................. [RUN]
+12:34:58  7 of 27 OK created sql table model gold.dim_customers .......................... [SELECT 50000 in 0.12s]
+12:34:58  12 of 27 START test accepted_values_dim_customers_country__FR__DE__ES__US ...... [RUN]
+12:34:58  10 of 27 PASS not_null_dim_products_product_id ................................. [PASS in 0.06s]
+12:34:58  11 of 27 PASS unique_dim_products_product_id ................................... [PASS in 0.05s]
+12:34:58  13 of 27 START test not_null_dim_customers_customer_id ......................... [RUN]
+12:34:58  14 of 27 START test unique_dim_customers_customer_id ........................... [RUN]
+12:34:58  12 of 27 PASS accepted_values_dim_customers_country__FR__DE__ES__US ............ [PASS in 0.03s]
+12:34:58  13 of 27 PASS not_null_dim_customers_customer_id ............................... [PASS in 0.03s]
+12:34:58  14 of 27 PASS unique_dim_customers_customer_id ................................. [PASS in 0.03s]
+12:34:58  15 of 27 START sql view model gold.v_customers_masked .......................... [RUN]
+12:34:58  15 of 27 OK created sql view model gold.v_customers_masked ..................... [CREATE VIEW in 0.03s]
+12:35:01  8 of 27 OK created sql table model gold.fct_orders ............................. [SELECT 150000 in 2.95s]
+12:35:01  16 of 27 START test accepted_values_fct_orders_status__completed__refunded__partial_refund__cancelled  [RUN]
+12:35:01  17 of 27 START test not_null_fct_orders_order_id ............................... [RUN]
+12:35:01  18 of 27 START test relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [RUN]
+12:35:01  19 of 27 START test unique_fct_orders_order_id ................................. [RUN]
+12:35:01  17 of 27 PASS not_null_fct_orders_order_id ..................................... [PASS in 0.06s]
+12:35:01  16 of 27 PASS accepted_values_fct_orders_status__completed__refunded__partial_refund__cancelled  [PASS in 0.06s]
+12:35:01  18 of 27 PASS relationships_fct_orders_customer_id__customer_id__ref_dim_customers_  [PASS in 0.06s]
+12:35:01  19 of 27 PASS unique_fct_orders_order_id ....................................... [PASS in 0.09s]
+12:35:01  20 of 27 START sql table model gold.daily_sales ................................ [RUN]
+12:35:01  21 of 27 START sql table model gold.fct_order_items ............................ [RUN]
+12:35:01  22 of 27 START sql table model gold.fct_payments ............................... [RUN]
+12:35:01  20 of 27 OK created sql table model gold.daily_sales ........................... [SELECT 4380 in 0.11s]
+12:35:01  22 of 27 OK created sql table model gold.fct_payments .......................... [SELECT 195000 in 0.33s]
+12:35:01  23 of 27 START test not_null_fct_payments_payment_id ........................... [RUN]
+12:35:01  24 of 27 START test unique_fct_payments_payment_id ............................. [RUN]
+12:35:01  23 of 27 PASS not_null_fct_payments_payment_id ................................. [PASS in 0.03s]
+12:35:01  24 of 27 PASS unique_fct_payments_payment_id ................................... [PASS in 0.08s]
+12:35:02  21 of 27 OK created sql table model gold.fct_order_items ....................... [SELECT 340000 in 0.63s]
+12:35:02  25 of 27 START test not_null_fct_order_items_order_item_id ..................... [RUN]
+12:35:02  26 of 27 START test unique_fct_order_items_order_item_id ....................... [RUN]
+12:35:02  25 of 27 PASS not_null_fct_order_items_order_item_id ........................... [PASS in 0.05s]
+12:35:02  26 of 27 PASS unique_fct_order_items_order_item_id ............................. [PASS in 0.14s]
+12:35:02  27 of 27 START sql table model gold.daily_category_margin ...................... [RUN]
+12:35:02  27 of 27 OK created sql table model gold.daily_category_margin ................. [SELECT 13137 in 0.23s]
+12:35:02  
+12:35:02  1 of 3 START hook: cslab_warehouse.on-run-end.0 ................................ [RUN]
+12:35:02  1 of 3 OK hook: cslab_warehouse.on-run-end.0 ................................... [OK in 0.01s]
+12:35:02  2 of 3 START hook: cslab_warehouse.on-run-end.1 ................................ [RUN]
+12:35:02  2 of 3 OK hook: cslab_warehouse.on-run-end.1 ................................... [OK in 0.00s]
+12:35:02  3 of 3 START hook: cslab_warehouse.on-run-end.2 ................................ [RUN]
+12:35:02  3 of 3 OK hook: cslab_warehouse.on-run-end.2 ................................... [OK in 0.00s]
+12:35:02  
+12:35:02  Finished running 3 project hooks, 8 table models, 13 data tests, 6 view models in 0 hours 0 minutes and 4.35 seconds (4.35s).
+12:35:02  
+12:35:02  Completed successfully
+12:35:02  
+12:35:02  Done. PASS=30 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=30
+12:35:03  Running with dbt=1.12.8
+12:35:04  Registered adapter: postgres=1.11.0
+12:35:04  Building catalog
+12:35:04  Catalog written to /tmp/dbt-target/catalog.json
+== services: cube cubestore cube-preagg cube-rollup-only superset metabase streamlit dbhub mcp-cube mcp-contracts
+ Container cslab-postgres-1 Running 
+ Container cslab-superset-1 Creating 
+ Volume cslab_cubestore-data Creating 
+ Container cslab-mcp-contracts-1 Creating 
+ Container cslab-dbhub-1 Creating 
+ Container cslab-metabase-1 Creating 
+ Container cslab-streamlit-1 Creating 
+ Container cslab-cube-1 Creating 
+ Volume cslab_cubestore-data Created 
+ Container cslab-cubestore-1 Creating 
+ Container cslab-streamlit-1 Created 
+ Container cslab-cube-1 Created 
+ Container cslab-mcp-cube-1 Creating 
+ Container cslab-cubestore-1 Created 
+ Container cslab-cube-preagg-1 Creating 
+ Container cslab-mcp-contracts-1 Created 
+ Container cslab-dbhub-1 Created 
+ Container cslab-metabase-1 Created 
+ Container cslab-superset-1 Created 
+ Container cslab-cube-preagg-1 Created 
+ Container cslab-cube-rollup-only-1 Creating 
+ Container cslab-mcp-cube-1 Created 
+ Container cslab-cube-rollup-only-1 Created 
+ Container cslab-streamlit-1 Starting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cubestore-1 Starting 
+ Container cslab-mcp-contracts-1 Starting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-superset-1 Starting 
+ Container cslab-metabase-1 Starting 
+ Container cslab-dbhub-1 Starting 
+ Container cslab-cube-1 Starting 
+ Container cslab-streamlit-1 Started 
+ Container cslab-cubestore-1 Started 
+ Container cslab-cube-preagg-1 Starting 
+ Container cslab-cube-preagg-1 Started 
+ Container cslab-cube-preagg-1 Waiting 
+ Container cslab-mcp-contracts-1 Started 
+ Container cslab-superset-1 Started 
+ Container cslab-metabase-1 Started 
+ Container cslab-dbhub-1 Started 
+ Container cslab-cube-1 Started 
+ Container cslab-cube-1 Waiting 
+ Container cslab-cube-preagg-1 Healthy 
+ Container cslab-cube-rollup-only-1 Starting 
+ Container cslab-cube-rollup-only-1 Started 
+ Container cslab-cube-1 Healthy 
+ Container cslab-mcp-cube-1 Starting 
+ Container cslab-mcp-cube-1 Started 
+ Container cslab-cubestore-1 Waiting 
+ Container cslab-metabase-1 Waiting 
+ Container cslab-dbhub-1 Waiting 
+ Container cslab-mcp-cube-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-cube-rollup-only-1 Waiting 
+ Container cslab-streamlit-1 Waiting 
+ Container cslab-cube-preagg-1 Waiting 
+ Container cslab-mcp-contracts-1 Waiting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-superset-1 Waiting 
+ Container cslab-dbhub-1 Healthy 
+ Container cslab-cube-1 Healthy 
+ Container cslab-cubestore-1 Healthy 
+ Container cslab-mcp-contracts-1 Healthy 
+ Container cslab-cube-preagg-1 Healthy 
+ Container cslab-streamlit-1 Healthy 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-mcp-cube-1 Healthy 
+ Container cslab-cube-rollup-only-1 Healthy 
+ Container cslab-superset-1 Healthy 
+ Container cslab-metabase-1 Healthy 
+ Container cslab-tests-run-fa8baf8fa9b2 Creating 
+ Container cslab-tests-run-fa8baf8fa9b2 Created 
+metabase: admin created
+== tests (outside governance)
+ Container cslab-tests-run-b984b7ea0c54 Creating 
+ Container cslab-tests-run-b984b7ea0c54 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 34 items
+
+tests/test_demo_1_1_divergence.py::test_every_naive_query_drifts PASSED  [  2%]
+tests/test_demo_1_2_rule_once.py::test_one_query_two_users_ground_truth PASSED [  5%]
+tests/test_demo_1_2_rule_once.py::test_view_exposes_only_its_includes PASSED [  8%]
+tests/test_demo_1_3_average_of_averages.py::test_runs PASSED             [ 11%]
+tests/test_demo_1_3_ratio_cube.py::test_cube_returns_global_ratio_and_average_of_rows_drifts PASSED [ 14%]
+tests/test_demo_1_4_share_of_total.py::test_net_revenue_share_by_country_with_and_without_filter PASSED [ 17%]
+tests/test_demo_1_4_share_of_total.py::test_share_of_total_with_and_without_filter PASSED [ 20%]
+tests/test_demo_1_5_bi_sql_api.py::test_superset_and_metabase_read_the_truth_through_the_sql_api PASSED [ 23%]
+tests/test_demo_1_6_concordance.py::test_eight_paths_equal_ground_truth PASSED [ 26%]
+tests/test_demo_2_1_cube_model.py::test_members_by_name_give_the_ground_truth PASSED [ 29%]
+tests/test_demo_2_1_cube_model.py::test_each_measure_carries_its_own_filter PASSED [ 32%]
+tests/test_demo_2_2_fan_out.py::test_naive_sql_is_wrong_and_cube_returns_the_truth_per_grain PASSED [ 35%]
+tests/test_demo_2_3_latency.py::test_indicative_latency PASSED           [ 38%]
+tests/test_demo_2_3_pre_aggregation.py::test_rollup_covers_and_rollup_only_mode PASSED [ 41%]
+tests/test_demo_2_4_export_ossie.py::test_dbt_reads_osi_and_writes_osi_document PASSED [ 44%]
+tests/test_demo_3_1_access_policy.py::test_access_policy_rest_and_sql_api PASSED [ 47%]
+tests/test_demo_3_1_dbhub_readonly.py::test_readonly_guardrail_and_postgres_second_layer PASSED [ 50%]
+tests/test_demo_3_1_rls_postgres.py::test_manager_fr_sees_only_fr_and_no_cost_column PASSED [ 52%]
+tests/test_demo_3_1_rls_postgres.py::test_view_without_security_invoker_bypasses_rls PASSED [ 55%]
+tests/test_demo_3_1_streamlit_profiles.py::test_streamlit_profiles_read_with_their_identity PASSED [ 58%]
+tests/test_demo_3_2_propagation.py::test_rule_change_propagation PASSED  [ 61%]
+tests/test_demo_4_1_protocol.py::test_protocol_is_sound PASSED           [ 64%]
+tests/test_demo_4_2_mcp_server.py::test_two_tools_no_sql_no_identity PASSED [ 67%]
+tests/test_demo_4_2_mcp_server.py::test_cube_meta_relays_the_model PASSED [ 70%]
+tests/test_demo_4_2_mcp_server.py::test_cube_load_under_the_server_profile PASSED [ 73%]
+tests/test_demo_4_3_mcp_cube.py::test_governed_questions_by_member_references PASSED [ 76%]
+tests/test_demo_4_3_mcp_cube.py::test_exploratory_members_are_not_in_the_view PASSED [ 79%]
+tests/test_demo_4_4_bench.py::test_transcripts_are_scored PASSED         [ 82%]
+tests/test_demo_4_4_bench.py::test_runs_are_scored PASSED                [ 85%]
+tests/test_demo_4_4_bench.py::test_silver_is_sound PASSED                [ 88%]
+tests/test_demo_4_5_contracts.py::test_protocol_is_sound PASSED          [ 91%]
+tests/test_demo_4_5_contracts.py::test_transcripts_are_scored PASSED     [ 94%]
+tests/test_part_1_dataset.py::test_manifest_matches_files PASSED         [ 97%]
+tests/test_part_1_dataset.py::test_group_sizes PASSED                    [100%]
+
+======================== 34 passed in 138.22s (0:02:18) ========================
+== governance: OpenMetadata needs about 6 GiB, so the BI services stop first (Cube stays for demo 3.5)
+ Container cslab-metabase-1 Stopping 
+ Container cslab-streamlit-1 Stopping 
+ Container cslab-dbhub-1 Stopping 
+ Container cslab-superset-1 Stopping 
+ Container cslab-cube-rollup-only-1 Stopping 
+ Container cslab-mcp-cube-1 Stopping 
+ Container cslab-mcp-contracts-1 Stopping 
+ Container cslab-cube-rollup-only-1 Stopped 
+ Container cslab-cube-preagg-1 Stopping 
+ Container cslab-cube-preagg-1 Stopped 
+ Container cslab-cubestore-1 Stopping 
+ Container cslab-mcp-contracts-1 Stopped 
+ Container cslab-mcp-cube-1 Stopped 
+ Container cslab-streamlit-1 Stopped 
+ Container cslab-superset-1 Stopped 
+ Container cslab-metabase-1 Stopped 
+ Container cslab-dbhub-1 Stopped 
+ Container cslab-cubestore-1 Stopped 
+ Volume cslab_oxigraph-data Creating 
+ Container cslab-om-elasticsearch-1 Creating 
+ Container cslab-om-mysql-1 Creating 
+ Volume cslab_oxigraph-data Created 
+ Container cslab-oxigraph-1 Creating 
+ Container cslab-oxigraph-1 Created 
+ Container cslab-om-elasticsearch-1 Created 
+ Container cslab-om-mysql-1 Created 
+ Container cslab-om-migrate-1 Creating 
+ Container cslab-om-migrate-1 Created 
+ Container cslab-om-server-1 Creating 
+ Container cslab-om-server-1 Created 
+ Container cslab-om-elasticsearch-1 Starting 
+ Container cslab-oxigraph-1 Starting 
+ Container cslab-om-mysql-1 Starting 
+ Container cslab-oxigraph-1 Started 
+ Container cslab-om-elasticsearch-1 Started 
+ Container cslab-om-elasticsearch-1 Waiting 
+ Container cslab-om-mysql-1 Started 
+ Container cslab-om-mysql-1 Waiting 
+ Container cslab-om-mysql-1 Healthy 
+ Container cslab-om-elasticsearch-1 Healthy 
+ Container cslab-om-migrate-1 Starting 
+ Container cslab-om-migrate-1 Started 
+ Container cslab-om-migrate-1 Waiting 
+ Container cslab-om-migrate-1 Exited 
+ Container cslab-om-server-1 Starting 
+ Container cslab-om-server-1 Started 
+ Container cslab-om-elasticsearch-1 Waiting 
+ Container cslab-om-mysql-1 Waiting 
+ Container cslab-om-migrate-1 Waiting 
+ Container cslab-om-server-1 Waiting 
+ Container cslab-oxigraph-1 Waiting 
+ Container cslab-om-migrate-1 Exited 
+ Container cslab-om-mysql-1 Healthy 
+ Container cslab-om-elasticsearch-1 Healthy 
+ Container cslab-oxigraph-1 Healthy 
+ Container cslab-om-server-1 Healthy 
+ Container cslab-om-ingest-run-822c6ec09be3 Creating 
+ Container cslab-om-ingest-run-822c6ec09be3 Created 
+{"postgres": 0,"dbt": 0}
+ Container cslab-om-ingest-run-3abfb80c4b25 Creating 
+ Container cslab-om-ingest-run-3abfb80c4b25 Created 
+cube: 60 triples
+contract: 9 triples
+order: 60000 triples
+ Container cslab-tests-run-4ccf53ad30da Creating 
+ Container cslab-tests-run-4ccf53ad30da Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_demo_3_3_ingestion_dbt.py::test_dbt_artefacts_ingested PASSED [ 16%]
+tests/test_demo_3_3_metric_entity.py::test_metric_entity PASSED          [ 33%]
+tests/test_demo_3_4_ontology.py::test_oxigraph_holds_the_declared_vocabulary PASSED [ 50%]
+tests/test_demo_3_4_ontology.py::test_projection_uses_only_declared_terms PASSED [ 66%]
+tests/test_demo_3_5_sparql_dependencies.py::test_metrics_depending_on_payments PASSED [ 83%]
+tests/test_demo_3_5_contract_gap.py::test_refund_cap_breaches PASSED     [100%]
+
+============================== 6 passed in 7.72s ===============================
+== down
+ Container cslab-streamlit-1 Stopping 
+ Container cslab-oxigraph-1 Stopping 
+ Container cslab-cube-rollup-only-1 Stopping 
+ Container cslab-dbhub-1 Stopping 
+ Container cslab-superset-1 Stopping 
+ Container cslab-om-server-1 Stopping 
+ Container cslab-mcp-cube-1 Stopping 
+ Container cslab-mcp-contracts-1 Stopping 
+ Container cslab-metabase-1 Stopping 
+ Container cslab-cube-rollup-only-1 Stopped 
+ Container cslab-dbhub-1 Stopped 
+ Container cslab-superset-1 Stopped 
+ Container cslab-superset-1 Removing 
+ Container cslab-dbhub-1 Removing 
+ Container cslab-cube-rollup-only-1 Removing 
+ Container cslab-mcp-cube-1 Stopped 
+ Container cslab-mcp-cube-1 Removing 
+ Container cslab-metabase-1 Stopped 
+ Container cslab-metabase-1 Removing 
+ Container cslab-streamlit-1 Stopped 
+ Container cslab-streamlit-1 Removing 
+ Container cslab-mcp-contracts-1 Stopped 
+ Container cslab-mcp-contracts-1 Removing 
+ Container cslab-dbhub-1 Removed 
+ Container cslab-superset-1 Removed 
+ Container cslab-cube-rollup-only-1 Removed 
+ Container cslab-cube-preagg-1 Stopping 
+ Container cslab-cube-preagg-1 Stopped 
+ Container cslab-cube-preagg-1 Removing 
+ Container cslab-streamlit-1 Removed 
+ Container cslab-mcp-cube-1 Removed 
+ Container cslab-mcp-contracts-1 Removed 
+ Container cslab-cube-1 Stopping 
+ Container cslab-cube-preagg-1 Removed 
+ Container cslab-cubestore-1 Stopping 
+ Container cslab-cubestore-1 Stopped 
+ Container cslab-cubestore-1 Removing 
+ Container cslab-cubestore-1 Removed 
+ Container cslab-metabase-1 Removed 
+ Container cslab-cube-1 Stopped 
+ Container cslab-cube-1 Removing 
+ Container cslab-cube-1 Removed 
+ Container cslab-postgres-1 Stopping 
+ Container cslab-postgres-1 Stopped 
+ Container cslab-postgres-1 Removing 
+ Container cslab-postgres-1 Removed 
+ Container cslab-om-server-1 Stopped 
+ Container cslab-om-server-1 Removing 
+ Container cslab-om-server-1 Removed 
+ Container cslab-om-migrate-1 Stopping 
+ Container cslab-om-migrate-1 Stopped 
+ Container cslab-om-migrate-1 Removing 
+ Container cslab-om-migrate-1 Removed 
+ Container cslab-om-mysql-1 Stopping 
+ Container cslab-om-elasticsearch-1 Stopping 
+ Container cslab-om-elasticsearch-1 Stopped 
+ Container cslab-om-elasticsearch-1 Removing 
+ Container cslab-om-elasticsearch-1 Removed 
+ Container cslab-om-mysql-1 Stopped 
+ Container cslab-om-mysql-1 Removing 
+ Container cslab-om-mysql-1 Removed 
+ Container cslab-oxigraph-1 Stopped 
+ Container cslab-oxigraph-1 Removing 
+ Container cslab-oxigraph-1 Removed 
+validate.sh: exit 0

@@ -1,0 +1,12 @@
+cslab:
+  target: lab
+  outputs:
+    lab:
+      type: postgres
+      host: "{{ env_var('PGHOST') }}"
+      port: "{{ env_var('PGPORT', '5432') | as_number }}"
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      dbname: warehouse
+      schema: gold
+      threads: 4

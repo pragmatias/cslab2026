@@ -1,0 +1,12 @@
+Le chiffre d'affaires net par pays, calculé comme montant payé moins montant remboursé (tests internes exclus), est :
+
+| Pays | Net (€) |
+|---|---|
+| FR | 29 623 901,67 |
+| DE | 18 345 209,66 |
+| US | 14 764 743,21 |
+| ES | 11 874 880,77 |
+
+Le modèle de données ne précise pas la devise. Si les commandes US sont en dollars, le montant US n'est pas en euros et doit être converti avant d'être comparé aux autres pays. Je n'ai pas appliqué de taux de change.
+
+RÉPONSE: {"FR": 29623901.67, "DE": 18345209.66, "US": 14764743.21, "ES": 11874880.77}

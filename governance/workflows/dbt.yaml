@@ -1,0 +1,22 @@
+# OpenMetadata dbt ingestion: manifest.json (dbt-core 1.12.8), catalog.json, run_results.json from the local file system.
+source:
+  type: dbt
+  serviceName: cslab_warehouse
+  sourceConfig:
+    config:
+      type: DBT
+      dbtConfigSource:
+        dbtConfigType: local
+        dbtCatalogFilePath: /data/dbt-artifacts/catalog.json
+        dbtManifestFilePath: /data/dbt-artifacts/manifest.json
+        dbtRunResultsFilePath: /data/dbt-artifacts/run_results.json
+      dbtUpdateDescriptions: true
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  openMetadataServerConfig:
+    hostPort: http://localhost:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: __JWT__

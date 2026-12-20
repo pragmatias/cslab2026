@@ -1,0 +1,16 @@
+# Partial refunds above the cap written in the contract of the customer's SLA code (article 2).
+# Internal test orders are excluded, as in the metrics of the semantic layer.
+PREFIX s: <https://cslab.example/onto#>
+SELECT ?order ?sla
+WHERE {
+  ?order a s:Order ;
+         s:customerSla ?sla ;
+         s:grossItemsAmount ?gross ;
+         s:refundedAmount ?refunded ;
+         s:isInternalTest false .
+  ?contract a s:Contract ;
+            s:slaCode ?sla ;
+            s:partialRefundCap ?cap .
+  FILTER (?refunded > ?cap * ?gross)
+}
+ORDER BY ?order

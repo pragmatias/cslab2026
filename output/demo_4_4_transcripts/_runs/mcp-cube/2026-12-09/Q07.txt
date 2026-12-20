@@ -1,0 +1,9 @@
+Le taux de marge brute (somme de (revenu − coût) / somme du revenu) par catégorie :
+
+- **apparel** : 53,49 %
+- **home** : 41,94 %
+- **electronics** : 17,30 %
+
+Les valeurs sont arrondies à deux décimales. Les commandes annulées et les commandes de test interne sont exclues par la définition de la mesure.
+
+RÉPONSE: {"apparel": 53.49, "home": 41.94, "electronics": 17.30}

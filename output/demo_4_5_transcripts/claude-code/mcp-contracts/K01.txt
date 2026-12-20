@@ -1,0 +1,3 @@
+Le contrat SLA-72H fixe le plafond du remboursement partiel à **2 %** du revenu brut articles de la commande (somme des quantités × prix unitaire des lignes, hors frais de port). Cela figure à l'article 2. Le remboursement total, lui, n'est pas soumis à ce plafond (article 3).
+
+RÉPONSE: 2

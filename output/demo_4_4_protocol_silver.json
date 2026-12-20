@@ -1,0 +1,23 @@
+{
+  "reference_sql": {
+    "Q03": {
+      "exact": true
+    },
+    "Q09": {
+      "exact": true
+    },
+    "Q15": {
+      "exact": true
+    }
+  },
+  "naive_join_Q09": {
+    "net_revenue": 58851953.36,
+    "truth": 21139920.17,
+    "exact": false
+  },
+  "denied": {
+    "gold.fct_orders": true,
+    "gold.daily_sales": true,
+    "raw.orders": true
+  }
+}

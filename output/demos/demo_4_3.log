@@ -1,0 +1,45 @@
+# ./demo.sh 4.3 --run, 2026-12-16T10:04:32Z
+
+# 1. Démarrer Cube et le serveur MCP
+$ docker compose --profile semantic --profile mcp-cube up -d --wait cube mcp-cube
+ Container cslab-postgres-1 Running 
+ Container cslab-mcp-cube-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Waiting 
+ Container cslab-cube-1 Healthy 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-mcp-cube-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Healthy 
+ Container cslab-mcp-cube-1 Healthy 
+
+# 2. Le test de la démo : les dix requêtes envoyées par cube_load, puis les membres que la vue n'expose pas
+$ docker compose --profile semantic --profile mcp-cube run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_4_3_mcp_cube.py
+ Container cslab-tests-run-ec6260e4f10f Creating 
+ Container cslab-tests-run-ec6260e4f10f Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_4_3_mcp_cube.py::test_governed_questions_by_member_references PASSED [ 50%]
+tests/test_demo_4_3_mcp_cube.py::test_exploratory_members_are_not_in_the_view PASSED [100%]
+
+============================== 2 passed in 8.83s ===============================
+
+# 3. Chaque réponse, exacte ou non, telle que le test l'a écrite
+$ jq -c 'to_entries[] | {question: .key, exact: .value.exact, answer: .value.answer}' output/demo_4_3_answers.json
+{"question":"Q01","exact":true,"answer":98911.4}
+{"question":"Q02","exact":true,"answer":{"organic":71131,"paid_search":43460,"referral":26472}}
+{"question":"Q03","exact":true,"answer":74608735.31}
+{"question":"Q04","exact":true,"answer":528.903648086316}
+{"question":"Q05","exact":true,"answer":{"FR":29623901.67,"DE":18345209.66,"US":14764743.21,"ES":11874880.77}}
+{"question":"Q06","exact":true,"answer":29.034201063632434}
+{"question":"Q07","exact":true,"answer":{"apparel":53.48744464295711,"home":41.94454353004136,"electronics":17.300736478216795}}
+{"question":"Q08","exact":true,"answer":9650.0}
+{"question":"Q09","exact":true,"answer":{"net_revenue":21139920.17,"gross_margin_pct":29.11796839106846}}
+{"question":"Q10","exact":true,"answer":39.70567460621388}

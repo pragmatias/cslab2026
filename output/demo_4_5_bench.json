@@ -1,0 +1,29 @@
+{
+  "claude-code": {
+    "K01": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "K02": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "K03": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "K04": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "K05": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    }
+  }
+}

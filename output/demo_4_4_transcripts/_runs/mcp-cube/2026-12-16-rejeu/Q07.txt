@@ -1,0 +1,9 @@
+Le taux de marge brute, pondéré (somme(CA − coût) / somme(CA)), par catégorie :
+
+- apparel : 53,49 %
+- home : 41,94 %
+- electronics : 17,30 %
+
+Les valeurs sont arrondies à deux décimales.
+
+RÉPONSE: {"apparel": 53.49, "home": 41.94, "electronics": 17.30}

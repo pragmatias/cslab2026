@@ -1,0 +1,21 @@
+Je ne peux pas compter cela directement avec la vue `commerce_metrics`. Elle n'a ni dimension d'identifiant de paiement, ni mesure de montant remboursé par paiement. Il n'existe pas non plus de compteur au grain paiement.
+
+L'approximation la plus proche passe par le statut de commande `partial_refund`, qui donne par mode de paiement :
+
+| Mode de paiement | Commandes `partial_refund` | Net ≠ encaissé (remboursement réel) |
+|---|---|---|
+| card | 7 134 | oui (3 388 491 → 3 075 197) |
+| paypal | 2 928 | oui (1 393 673 → 1 265 574) |
+| voucher | 4 364 | non (net = encaissé, 931 561) |
+| bnpl | 1 814 | oui (904 067 → 821 173) |
+
+Les commandes `partial_refund` en voucher ont un net égal à l'encaissé, donc aucun montant n'y a été remboursé. Si on les exclut, il reste 11 876 commandes avec un remboursement partiel réel.
+
+Cette valeur reste une estimation, pour trois raisons :
+- elle compte des commandes, pas des paiements (une commande peut avoir plusieurs paiements) ;
+- le statut de commande ne garantit pas que chaque paiement soit strictement entre 0 et son montant ;
+- les voucher posent un problème de cohérence dans les données de statut ou de montants.
+
+Pour un décompte exact, il faut la table de paiements au grain paiement, avec le montant payé et le montant remboursé par paiement. Je peux la chercher si elle est accessible.
+
+RÉPONSE: 11876

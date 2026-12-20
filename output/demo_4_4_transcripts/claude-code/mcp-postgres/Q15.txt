@@ -1,0 +1,5 @@
+**11 876 paiements** portent un remboursement partiel.
+
+Je n'ai retenu que les paiements dont `refunded_amount` est strictement entre 0 et `paid_amount`, et j'ai exclu les commandes annulées et les commandes de test interne, comme le veut la règle générale de la boutique. Sans ce filtre, le total serait de 12 000. Les indicateurs d'annulation et de test sont identiques entre `fct_payments` et `fct_orders` (aucun écart), et aucun montant n'est nul.
+
+RÉPONSE: 11876

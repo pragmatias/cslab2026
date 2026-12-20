@@ -1,0 +1,59 @@
+{
+  "cells": 12,
+  "wrong_cells": {
+    "naive_sql": {
+      "items_gross_revenue": 0,
+      "shipping_revenue": 12,
+      "collected_amount": 12
+    },
+    "cube": {
+      "items_gross_revenue": 0,
+      "shipping_revenue": 0,
+      "collected_amount": 0
+    }
+  },
+  "sum_of_cells": {
+    "items_gross_revenue": {
+      "truth": "115000264.67",
+      "naive_sql": "115000264.67",
+      "cube": "115000264.67"
+    },
+    "shipping_revenue": {
+      "truth": "119753.40",
+      "naive_sql": "130753.30",
+      "cube": "119753.40"
+    },
+    "collected_amount": {
+      "truth": "151907794.50",
+      "naive_sql": "218332045.40",
+      "cube": "151907794.50"
+    }
+  },
+  "naive_sql_gap_pct": {
+    "items_gross_revenue": "0.00",
+    "shipping_revenue": "9.19",
+    "collected_amount": "43.73"
+  },
+  "total_without_dimension": {
+    "truth": {
+      "items_gross_revenue": "78344348.55",
+      "shipping_revenue": "98911.40",
+      "collected_amount": "78443259.95"
+    },
+    "naive_sql": {
+      "items_gross_revenue": "115000264.67",
+      "shipping_revenue": "130753.30",
+      "collected_amount": "218332045.40"
+    },
+    "cube": {
+      "items_gross_revenue": "78344348.55",
+      "shipping_revenue": "98911.40",
+      "collected_amount": "78443259.95"
+    }
+  },
+  "naive_sql_total_gap_pct": {
+    "items_gross_revenue": "46.79",
+    "shipping_revenue": "32.19",
+    "collected_amount": "178.33"
+  }
+}

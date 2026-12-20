@@ -1,0 +1,5 @@
+Pour le canal `paid_search`, le chiffre d'affaires net est d'environ 21 139 920,17 €, et le taux de marge brute est d'environ 29,12 %.
+
+Le taux de marge brute est calculé comme la somme (revenu − coût) / la somme du revenu, sur les commandes non annulées et hors tests internes. La valeur brute renvoyée est 0,29118, exprimée ici en pourcentage.
+
+RÉPONSE: {"net_revenue": 21139920.17, "gross_margin_pct": 29.12}

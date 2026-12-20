@@ -1,0 +1,5 @@
+Le jour qui compte le plus de commandes nettes est le lundi, avec 20 616 commandes sur la période du 1er décembre 2025 au 30 novembre 2026. Le mardi est le plus bas des sept jours, à 19 942 commandes.
+
+J'ai compté les commandes nettes à partir de `gold.daily_sales` et je l'ai recoupé avec `gold.fct_orders` (commandes non annulées et hors tests internes) : les deux sources donnent les mêmes totaux par jour.
+
+RÉPONSE: "lundi"

@@ -1,0 +1,5 @@
+Il y a **12 000 paiements** avec un remboursement partiel strict, c'est-à-dire un remboursement supérieur à 0 et inférieur au montant payé.
+
+Je l'ai compté directement dans `silver.stg_payments` (195 000 lignes) avec `refunded_amount > 0 AND refunded_amount < paid_amount`. Aucune valeur `refunded_amount` n'est nulle, aucun `paid_amount` n'est nul, et tous les remboursements tombent entre 0 et le montant payé. 8 212 paiements sont remboursés en totalité, ce qui les exclut du décompte.
+
+RÉPONSE: 12000

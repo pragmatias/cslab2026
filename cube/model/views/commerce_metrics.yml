@@ -1,0 +1,29 @@
+# The one entry point of the consumers (BI, Streamlit, agents): the members they may use.
+views:
+  - name: commerce_metrics
+    cubes:
+      - join_path: orders
+        includes: [order_ts, country, acquisition_channel, status, net_order_count, aov_net, shipping_revenue]
+      - join_path: orders.payments
+        includes: [payment_method, collected_amount, net_revenue, net_revenue_share, net_revenue_share_all_countries]
+      - join_path: orders.order_items
+        includes: [category, unit_cost, items_gross_revenue, gross_margin_pct, revenue_share, revenue_share_all_categories]
+      - join_path: orders.customers
+        includes: [customer_email, active_customers]
+
+    # region: access_policy
+    access_policy:
+      - group: global
+        member_level:
+          includes: "*"
+      - group: manager_fr
+        member_level:
+          excludes: [unit_cost, customer_email]
+        member_masking:
+          includes: [customer_email]
+        row_level:
+          filters:
+            - member: country
+              operator: equals
+              values: ["{ securityContext.country }"]
+    # endregion: access_policy

@@ -1,0 +1,10 @@
+# ./demo.sh reset --run, 2026-12-15T22:41:38Z
+
+# 1. Arrêter les services et supprimer les volumes
+$ docker compose --profile data --profile semantic --profile semantic-preagg --profile bi-superset --profile bi-metabase --profile bi-streamlit --profile mcp-postgres --profile mcp-cube --profile mcp-contracts --profile governance --profile governance-run down -v
+ Volume cslab_pgdata Removing 
+ Volume cslab_cubestore-data Removing 
+ Volume cslab_oxigraph-data Removing 
+ Volume cslab_cubestore-data Removed 
+ Volume cslab_pgdata Removed 
+ Volume cslab_oxigraph-data Removed 

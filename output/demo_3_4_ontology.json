@@ -1,0 +1,66 @@
+{
+  "declared_in_file": {
+    "classes": [
+      "Contract",
+      "Cube",
+      "Metric",
+      "Order",
+      "Table"
+    ],
+    "object_properties": [
+      "definedIn",
+      "dependsOn",
+      "readsTable"
+    ],
+    "datatype_properties": [
+      "customerSla",
+      "grossItemsAmount",
+      "isInternalTest",
+      "partialRefundCap",
+      "refundedAmount",
+      "slaCode"
+    ]
+  },
+  "declared_in_oxigraph": {
+    "classes": [
+      "Contract",
+      "Cube",
+      "Metric",
+      "Order",
+      "Table"
+    ],
+    "object_properties": [
+      "definedIn",
+      "dependsOn",
+      "readsTable"
+    ],
+    "datatype_properties": [
+      "customerSla",
+      "grossItemsAmount",
+      "isInternalTest",
+      "partialRefundCap",
+      "refundedAmount",
+      "slaCode"
+    ]
+  },
+  "nodes_by_class": {
+    "Contract": 3,
+    "Cube": 4,
+    "Metric": 17,
+    "Order": 12000
+  },
+  "triples_by_property": {
+    "customerSla": 12000,
+    "definedIn": 17,
+    "dependsOn": 16,
+    "grossItemsAmount": 12000,
+    "isInternalTest": 12000,
+    "partialRefundCap": 3,
+    "readsTable": 5,
+    "refundedAmount": 12000,
+    "slaCode": 3
+  },
+  "objects_without_range_type": {
+    "readsTable": 4
+  }
+}

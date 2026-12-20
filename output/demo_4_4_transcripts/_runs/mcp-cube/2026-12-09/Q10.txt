@@ -1,0 +1,3 @@
+La France représente environ **39,71 %** du chiffre d'affaires net, soit 29,62 M€ sur un total d'environ 74,6 M€. Les quatre pays renvoyés par la requête (FR, DE, US, ES) totalisent 100 %, donc le total est complet.
+
+RÉPONSE: 39.71

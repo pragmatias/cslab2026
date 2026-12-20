@@ -1,0 +1,3 @@
+Le panier moyen net est d'environ 528,90 €. Il s'agit du mesure `commerce_metrics.aov_net`, définie comme le revenu net divisé par le nombre de commandes nettes (hors commandes annulées et tests internes), sans moyenne de moyennes.
+
+RÉPONSE: 528.90

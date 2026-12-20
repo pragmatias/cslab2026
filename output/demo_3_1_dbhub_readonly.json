@@ -1,0 +1,73 @@
+{
+  "dbhub_version": "2.1.0",
+  "role_global_privileges": {
+    "insert": false,
+    "delete": false,
+    "select": true
+  },
+  "read": {
+    "gold_ro": "150000",
+    "gold_open": "150000"
+  },
+  "writes": {
+    "insert": {
+      "gold_ro": {
+        "code": "READONLY_VIOLATION",
+        "error": "Read-only mode is enabled. Only the following SQL operations are allowed: select, with, values, table, explain, show"
+      },
+      "gold_open": {
+        "code": "EXECUTION_ERROR",
+        "error": "permission denied for table dim_customers"
+      }
+    },
+    "delete": {
+      "gold_ro": {
+        "code": "READONLY_VIOLATION",
+        "error": "Read-only mode is enabled. Only the following SQL operations are allowed: select, with, values, table, explain, show"
+      },
+      "gold_open": {
+        "code": "EXECUTION_ERROR",
+        "error": "permission denied for table fct_orders"
+      }
+    },
+    "drop": {
+      "gold_ro": {
+        "code": "READONLY_VIOLATION",
+        "error": "Read-only mode is enabled. Only the following SQL operations are allowed: select, with, values, table, explain, show"
+      },
+      "gold_open": {
+        "code": "EXECUTION_ERROR",
+        "error": "must be owner of table fct_orders"
+      }
+    },
+    "multi_statement": {
+      "gold_ro": {
+        "code": "READONLY_VIOLATION",
+        "error": "Read-only mode is enabled. Only the following SQL operations are allowed: select, with, values, table, explain, show"
+      },
+      "gold_open": {
+        "code": "EXECUTION_ERROR",
+        "error": "permission denied for table fct_orders"
+      }
+    },
+    "cte_write": {
+      "gold_ro": {
+        "code": "READONLY_VIOLATION",
+        "error": "Read-only mode is enabled. Only the following SQL operations are allowed: select, with, values, table, explain, show"
+      },
+      "gold_open": {
+        "code": "EXECUTION_ERROR",
+        "error": "permission denied for table fct_orders"
+      }
+    }
+  },
+  "select_with_side_effect": {
+    "pg_notify": true,
+    "pg_advisory_lock": true
+  },
+  "function_write": {
+    "code": "EXECUTION_ERROR",
+    "error": "cannot execute lo_create() in a read-only transaction"
+  },
+  "http_auth_token_sent": false
+}

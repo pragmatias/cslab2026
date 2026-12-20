@@ -1,0 +1,127 @@
+# ./demo.sh 2.1 --run, 2026-12-16T07:20:43Z
+
+# 1. Démarrer Cube (sans effet s'il tourne déjà)
+$ docker compose --profile semantic up -d --wait cube
+ Container cslab-postgres-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Healthy 
+
+# 2. Lister les membres de la vue commerce_metrics et leur description (API REST, /meta)
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token())") && curl -s -H "Authorization: $TOKEN" http://localhost:4000/cubejs-api/v1/meta | jq -c '.cubes[] | select(.name == "commerce_metrics") | (.measures + .dimensions)[] | {name, description}'
+ Container cslab-tests-run-61053a2b3eec Creating 
+ Container cslab-tests-run-61053a2b3eec Created 
+{"name":"commerce_metrics.net_order_count","description":"Orders neither cancelled nor internal tests."}
+{"name":"commerce_metrics.aov_net","description":"Net average order value = net revenue / net orders (ratio of sums, never an average of averages)."}
+{"name":"commerce_metrics.shipping_revenue","description":"Shipping charged, summed at the order grain; cancelled and internal test orders excluded."}
+{"name":"commerce_metrics.collected_amount","description":"Amount paid, before refunds, summed at the payment grain; internal test orders excluded."}
+{"name":"commerce_metrics.net_revenue","description":"Amount paid minus amount refunded, internal test orders excluded."}
+{"name":"commerce_metrics.net_revenue_share","description":null}
+{"name":"commerce_metrics.net_revenue_share_all_countries","description":null}
+{"name":"commerce_metrics.items_gross_revenue","description":"Quantity x unit price, cancelled and internal test orders excluded."}
+{"name":"commerce_metrics.gross_margin_pct","description":"Weighted gross margin = sum(revenue - cost) / sum(revenue)."}
+{"name":"commerce_metrics.revenue_share","description":null}
+{"name":"commerce_metrics.revenue_share_all_categories","description":null}
+{"name":"commerce_metrics.active_customers","description":"Active customers, v1: at least 1 non-cancelled order in the last 30 days."}
+{"name":"commerce_metrics.order_ts","description":null}
+{"name":"commerce_metrics.country","description":null}
+{"name":"commerce_metrics.acquisition_channel","description":null}
+{"name":"commerce_metrics.status","description":null}
+{"name":"commerce_metrics.payment_method","description":null}
+{"name":"commerce_metrics.category","description":null}
+{"name":"commerce_metrics.unit_cost","description":"Cost price of one unit; hidden from the manager_fr group by the access policy of the view."}
+{"name":"commerce_metrics.customer_email","description":"E-mail address; masked for the manager_fr group by the access policy of the view."}
+
+# 3. Demander par leur nom le CA net par pays et quatre mesures de deux grains, face à la vérité terrain
+$ docker compose --profile semantic run --rm -T tests python examples/demo_2_1_cube_model.py
+ Container cslab-tests-run-d9826c2ff094 Creating 
+ Container cslab-tests-run-d9826c2ff094 Created 
+{
+  "by_country": {
+    "query": {
+      "measures": [
+        "commerce_metrics.net_revenue"
+      ],
+      "dimensions": [
+        "commerce_metrics.country"
+      ]
+    },
+    "cube": {
+      "DE": "18345209.66",
+      "ES": "11874880.77",
+      "FR": "29623901.67",
+      "US": "14764743.21"
+    },
+    "truth": {
+      "DE": "18345209.66",
+      "ES": "11874880.77",
+      "FR": "29623901.67",
+      "US": "14764743.21"
+    }
+  },
+  "measures": {
+    "shipping_revenue": {
+      "grain": "orders",
+      "cube": "98911.40",
+      "truth": "98911.40",
+      "sql_filters": {
+        "is_cancelled": true,
+        "is_internal_test": true
+      }
+    },
+    "net_order_count": {
+      "grain": "orders",
+      "cube": "141063",
+      "truth": "141063",
+      "sql_filters": {
+        "is_cancelled": true,
+        "is_internal_test": true
+      }
+    },
+    "collected_amount": {
+      "grain": "payments",
+      "cube": "78443259.95",
+      "truth": "78443259.95",
+      "sql_filters": {
+        "is_cancelled": false,
+        "is_internal_test": true
+      }
+    },
+    "net_revenue": {
+      "grain": "payments",
+      "cube": "74608735.31",
+      "truth": "74608735.31",
+      "sql_filters": {
+        "is_cancelled": false,
+        "is_internal_test": true
+      }
+    }
+  }
+}
+
+# 4. Le SQL que Cube écrit pour shipping_revenue (grain commande) : le filtre de la mesure y figure
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token())") && curl -s -G -H "Authorization: $TOKEN" http://localhost:4000/cubejs-api/v1/sql --data-urlencode 'query={"measures": ["commerce_metrics.shipping_revenue"]}' | jq -r '.sql.sql[0]'
+ Container cslab-tests-run-faa3ea9d33d6 Creating 
+ Container cslab-tests-run-faa3ea9d33d6 Created 
+SELECT sum(CASE WHEN (NOT "orders".is_cancelled AND NOT "orders".is_internal_test) THEN "orders".shipping_amount END) "commerce_metrics__shipping_revenue" 
+FROM  gold.fct_orders  AS "orders"
+LIMIT 10000
+
+# 5. Le test de la démo
+$ docker compose --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_2_1_cube_model.py
+ Container cslab-tests-run-76daba922fe5 Creating 
+ Container cslab-tests-run-76daba922fe5 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_2_1_cube_model.py::test_members_by_name_give_the_ground_truth PASSED [ 50%]
+tests/test_demo_2_1_cube_model.py::test_each_measure_carries_its_own_filter PASSED [100%]
+
+============================== 2 passed in 4.75s ===============================

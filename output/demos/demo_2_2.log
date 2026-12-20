@@ -1,0 +1,46 @@
+# ./demo.sh 2.2 --run, 2026-12-16T07:21:14Z
+
+# 1. Démarrer Cube (sans effet s'il tourne déjà)
+$ docker compose --profile semantic up -d --wait cube
+ Container cslab-postgres-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Waiting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cube-1 Healthy 
+ Container cslab-postgres-1 Healthy 
+
+# 2. Les trois totaux par la jointure naïve, sur la gold (role_global)
+$ printf '%s\n' "SELECT sum(i.line_gross_amount) FILTER (WHERE NOT o.is_cancelled AND NOT o.is_internal_test) AS items_gross_revenue, sum(o.shipping_amount)   FILTER (WHERE NOT o.is_cancelled AND NOT o.is_internal_test) AS shipping_revenue, sum(p.paid_amount)       FILTER (WHERE NOT o.is_internal_test) AS collected_amount FROM gold.fct_orders o JOIN gold.fct_order_items i ON i.order_id = o.order_id JOIN gold.fct_payments p ON p.order_id = o.order_id;" | docker compose exec -T postgres sh -c 'PGPASSWORD="$PG_GLOBAL_PASSWORD" psql -h localhost -U role_global -d warehouse'
+ items_gross_revenue | shipping_revenue | collected_amount 
+---------------------+------------------+------------------
+        115000264.67 |        130753.30 |     218332045.40
+(1 row)
+
+
+# 3. Les mêmes trois totaux demandés à Cube par le nom des mesures
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token())") && curl -s -G -H "Authorization: $TOKEN" http://localhost:4000/cubejs-api/v1/load --data-urlencode 'query={"measures": ["commerce_metrics.items_gross_revenue", "commerce_metrics.shipping_revenue", "commerce_metrics.collected_amount"]}' | jq '.data // .'
+ Container cslab-tests-run-f1aaeea72647 Creating 
+ Container cslab-tests-run-f1aaeea72647 Created 
+[
+  {
+    "commerce_metrics.items_gross_revenue": "78344348.55",
+    "commerce_metrics.shipping_revenue": "98911.40",
+    "commerce_metrics.collected_amount": "78443259.95"
+  }
+]
+
+# 4. Le test de la démo : les douze cellules et les trois totaux, naïf et Cube, face à la vérité terrain
+$ docker compose --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_2_2_fan_out.py
+ Container cslab-tests-run-df34e4688c9b Creating 
+ Container cslab-tests-run-df34e4688c9b Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_demo_2_2_fan_out.py::test_naive_sql_is_wrong_and_cube_returns_the_truth_per_grain PASSED [100%]
+
+============================== 1 passed in 10.80s ==============================

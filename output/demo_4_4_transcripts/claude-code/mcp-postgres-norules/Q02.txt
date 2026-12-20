@@ -1,0 +1,11 @@
+Les commandes nettes sont les commandes non annulées et hors tests internes. Les deux sources donnent le même résultat : `gold.daily_sales` (somme de `net_orders`) et `gold.fct_orders` (filtre `NOT is_cancelled AND NOT is_internal_test`).
+
+| Canal | Commandes nettes |
+|---|---|
+| organic | 71 131 |
+| paid_search | 43 460 |
+| referral | 26 472 |
+
+Les commandes remboursées (`refunded`, `partial_refund`) sont comptées comme nettes, car elles ne sont pas annulées. Si tu veux les exclure, dis-le-moi et je refais le calcul.
+
+RÉPONSE: {"organic": 71131, "paid_search": 43460, "referral": 26472}

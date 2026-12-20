@@ -1,0 +1,12 @@
+Sur les commandes hors tests internes, le taux d'annulation est d'environ 5 % dans chaque pays. Il se calcule comme le nombre de commandes annulées divisé par le nombre total de commandes du pays.
+
+| Pays | Commandes | Annulées | Taux d'annulation |
+|---|---|---|---|
+| DE | 39 407 | 1 989 | 5,0473 % |
+| ES | 29 257 | 1 483 | 5,0689 % |
+| FR | 58 940 | 2 918 | 4,9508 % |
+| US | 20 896 | 1 047 | 5,0105 % |
+
+Le calcul s'appuie sur `gold.fct_orders` avec le filtre `NOT is_internal_test`, et le pays provient de la colonne `country` de cette table. Aucune commande n'a de pays nul.
+
+RÉPONSE: {"DE": 5.0473, "ES": 5.0689, "FR": 4.9508, "US": 5.0105}

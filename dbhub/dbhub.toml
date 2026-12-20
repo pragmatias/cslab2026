@@ -1,0 +1,50 @@
+# Profile mcp-postgres. Three sources, one tool each: two on role_global, one on role_bench_silver.
+# gold_ro: DBHub guardrail on (readonly = true). gold_open: guardrail off, only PostgreSQL decides.
+# silver_ro (revision 4 of bench/PROTOCOL.md): role_bench_silver, which reads silver only, guardrail on.
+[[sources]]
+id = "gold_ro"
+type = "postgres"
+host = "localhost"
+port = 5432
+database = "warehouse"
+user = "role_global"
+password = "${PG_GLOBAL_PASSWORD}"
+sslmode = "disable"
+
+[[sources]]
+id = "gold_open"
+type = "postgres"
+host = "localhost"
+port = 5432
+database = "warehouse"
+user = "role_global"
+password = "${PG_GLOBAL_PASSWORD}"
+sslmode = "disable"
+
+[[sources]]
+id = "silver_ro"
+type = "postgres"
+host = "localhost"
+port = 5432
+database = "warehouse"
+user = "role_bench_silver"
+password = "${PG_GLOBAL_PASSWORD}"
+sslmode = "disable"
+
+[[tools]]
+name = "execute_sql"
+source = "gold_ro"
+readonly = true
+max_rows = 1000
+
+[[tools]]
+name = "execute_sql"
+source = "gold_open"
+readonly = false
+max_rows = 1000
+
+[[tools]]
+name = "execute_sql"
+source = "silver_ro"
+readonly = true
+max_rows = 1000

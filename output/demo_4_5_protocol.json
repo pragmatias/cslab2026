@@ -1,0 +1,41 @@
+{
+  "tools": [
+    "list_contracts",
+    "read_contract",
+    "search_contracts"
+  ],
+  "contracts_listed": [
+    "SLA-24H",
+    "SLA-4H",
+    "SLA-72H"
+  ],
+  "read_from_text": {
+    "SLA-4H": {
+      "cap_pct": 10,
+      "delay_h": 4,
+      "total_refund_free": true
+    },
+    "SLA-24H": {
+      "cap_pct": 5,
+      "delay_h": 24,
+      "total_refund_free": true
+    },
+    "SLA-72H": {
+      "cap_pct": 2,
+      "delay_h": 72,
+      "total_refund_free": true
+    }
+  },
+  "expected": {
+    "K01": 2.0,
+    "K02": "SLA-4H",
+    "K03": 4,
+    "K04": "non",
+    "K05": [
+      "SLA-72H",
+      "SLA-24H",
+      "SLA-4H"
+    ]
+  },
+  "cap_search_hits": 3
+}

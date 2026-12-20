@@ -1,0 +1,205 @@
+{
+  "catalogue_documentation": {
+    "daily_category_margin": {
+      "columns_with_description": 0,
+      "description": true,
+      "owners": [
+        "admin"
+      ],
+      "test_cases": {}
+    },
+    "daily_sales": {
+      "columns_with_description": 0,
+      "description": true,
+      "owners": [
+        "admin"
+      ],
+      "test_cases": {}
+    },
+    "dim_customers": {
+      "columns_with_description": 4,
+      "description": true,
+      "owners": [
+        "admin"
+      ],
+      "test_cases": {
+        "accepted_values_dim_customers_country__FR__DE__ES__US": "Success",
+        "not_null_dim_customers_customer_id": "Success",
+        "unique_dim_customers_customer_id": "Success"
+      }
+    },
+    "dim_products": {
+      "columns_with_description": 1,
+      "description": true,
+      "owners": [
+        "admin"
+      ],
+      "test_cases": {
+        "not_null_dim_products_product_id": "Success",
+        "unique_dim_products_product_id": "Success"
+      }
+    },
+    "fct_order_items": {
+      "columns_with_description": 2,
+      "description": true,
+      "owners": [
+        "admin"
+      ],
+      "test_cases": {
+        "not_null_fct_order_items_order_item_id": "Success",
+        "unique_fct_order_items_order_item_id": "Success"
+      }
+    },
+    "fct_orders": {
+      "columns_with_description": 10,
+      "description": true,
+      "owners": [
+        "admin"
+      ],
+      "test_cases": {
+        "accepted_values_fct_orders_status__completed__refunded__partial_refund__cancelled": "Success",
+        "not_null_fct_orders_order_id": "Success",
+        "relationships_fct_orders_customer_id__customer_id__ref_dim_customers_": "Success",
+        "unique_fct_orders_order_id": "Success"
+      }
+    },
+    "fct_payments": {
+      "columns_with_description": 2,
+      "description": true,
+      "owners": [
+        "admin"
+      ],
+      "test_cases": {
+        "not_null_fct_payments_payment_id": "Success",
+        "unique_fct_payments_payment_id": "Success"
+      }
+    },
+    "metricflow_time_spine": {
+      "columns_with_description": 0,
+      "description": true,
+      "owners": [],
+      "test_cases": {}
+    },
+    "v_customers_masked": {
+      "columns_with_description": 0,
+      "description": true,
+      "owners": [
+        "admin"
+      ],
+      "test_cases": {}
+    }
+  },
+  "dbt_core_version": "1.12.8",
+  "dbt_warnings_unresolved_tables": [
+    "cslab_warehouse.warehouse.gold.cslab_warehouse-on-run-end-0",
+    "cslab_warehouse.warehouse.gold.cslab_warehouse-on-run-end-1",
+    "cslab_warehouse.warehouse.gold.cslab_warehouse-on-run-end-2",
+    "cslab_warehouse.warehouse.raw.customers",
+    "cslab_warehouse.warehouse.raw.order_items",
+    "cslab_warehouse.warehouse.raw.orders",
+    "cslab_warehouse.warehouse.raw.payments",
+    "cslab_warehouse.warehouse.raw.products",
+    "cslab_warehouse.warehouse.silver.stg_customers",
+    "cslab_warehouse.warehouse.silver.stg_order_items",
+    "cslab_warehouse.warehouse.silver.stg_orders",
+    "cslab_warehouse.warehouse.silver.stg_payments",
+    "cslab_warehouse.warehouse.silver.stg_products"
+  ],
+  "dbt_workflow_errors_line": [
+    "0",
+    "0"
+  ],
+  "exit_codes": {
+    "dbt": 0,
+    "postgres": 0
+  },
+  "gold_models_in_manifest": [
+    "daily_category_margin",
+    "daily_sales",
+    "dim_customers",
+    "dim_products",
+    "fct_order_items",
+    "fct_orders",
+    "fct_payments",
+    "metricflow_time_spine",
+    "v_customers_masked"
+  ],
+  "gold_tables_in_catalogue": [
+    "daily_category_margin",
+    "daily_sales",
+    "dim_customers",
+    "dim_products",
+    "fct_order_items",
+    "fct_orders",
+    "fct_payments",
+    "metricflow_time_spine",
+    "v_customers_masked"
+  ],
+  "manifest_schema": "v12.json",
+  "models_documented_in_manifest": [
+    "daily_category_margin",
+    "daily_sales",
+    "dim_customers",
+    "dim_products",
+    "fct_order_items",
+    "fct_orders",
+    "fct_payments",
+    "metricflow_time_spine",
+    "v_customers_masked"
+  ],
+  "models_missing_from_catalogue": [],
+  "owners_in_manifest": {
+    "daily_category_margin": [
+      "admin@cslab.org"
+    ],
+    "daily_sales": [
+      "admin@cslab.org"
+    ],
+    "dim_customers": [
+      "admin@cslab.org"
+    ],
+    "dim_products": [
+      "admin@cslab.org"
+    ],
+    "fct_order_items": [
+      "admin@cslab.org"
+    ],
+    "fct_orders": [
+      "admin@cslab.org"
+    ],
+    "fct_payments": [
+      "admin@cslab.org"
+    ],
+    "metricflow_time_spine": null,
+    "v_customers_masked": [
+      "admin@cslab.org"
+    ]
+  },
+  "tags_in_catalogue": {
+    "daily_category_margin": [
+      "PostgresPolicyTags.all_countries",
+      "PostgresPolicyTags.manager_fr"
+    ],
+    "daily_sales": [
+      "PostgresPolicyTags.all_countries",
+      "PostgresPolicyTags.manager_fr"
+    ],
+    "dim_customers": [
+      "PostgresPolicyTags.all_countries",
+      "PostgresPolicyTags.manager_fr"
+    ],
+    "fct_order_items": [
+      "PostgresPolicyTags.all_countries",
+      "PostgresPolicyTags.manager_fr"
+    ],
+    "fct_orders": [
+      "PostgresPolicyTags.all_countries",
+      "PostgresPolicyTags.manager_fr"
+    ],
+    "fct_payments": [
+      "PostgresPolicyTags.all_countries",
+      "PostgresPolicyTags.manager_fr"
+    ]
+  },
+  "upstream_lineage_edges_into_gold": 6
+}

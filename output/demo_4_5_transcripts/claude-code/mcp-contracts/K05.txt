@@ -1,0 +1,9 @@
+Du plus bas au plus élevé, les plafonds de remboursement partiel (article 2 de chaque contrat, en % du revenu brut articles de la commande) sont :
+
+1. **SLA-72H** (formule Essentiel) : 2 %
+2. **SLA-24H** (formule Standard) : 5 %
+3. **SLA-4H** (formule Premium) : 10 %
+
+Les trois contrats excluent le remboursement total du plafond (article 3), ce qui ne change pas le classement.
+
+RÉPONSE: ["SLA-72H", "SLA-24H", "SLA-4H"]

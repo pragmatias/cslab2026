@@ -1,0 +1,7 @@
+Le taux de marge brute global est d'environ **29,03 %**.
+
+- **Périmètre :** lignes de commande dont la commande n'est ni annulée ni de test interne (17 789 lignes exclues sur 340 000).
+- **Calcul :** marge brute (revenu brut − coût) / revenu brut, avec revenu brut = `quantity` × `unit_price` et coût = `quantity` × `unit_cost`. Le résultat est de 22 746 655,68 € de marge pour 78 344 348,55 € de revenu brut.
+- **Contrôles :** les drapeaux d'annulation et de test sont identiques entre `fct_order_items` et `fct_orders`, et les montants `line_gross_amount` / `line_cost_amount` coïncident avec le calcul par quantité × prix. Les trois méthodes donnent donc le même taux.
+
+RÉPONSE: 29.03

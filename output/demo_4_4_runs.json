@@ -1,0 +1,385 @@
+{
+  "mcp-cube": {
+    "runs": {
+      "reference": {
+        "folder": "output/demo_4_4_transcripts/claude-code/mcp-cube",
+        "meta": {
+          "server": "mcp-cube",
+          "claude_code": "2.1.348",
+          "model": "claude-haiku-5-5",
+          "date": "2026-12-16"
+        },
+        "exact": {
+          "governed": 10,
+          "exploratory": 2
+        },
+        "questions": {
+          "Q01": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 98911.4
+          },
+          "Q02": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "organic": 71131,
+              "paid_search": 43460,
+              "referral": 26472
+            }
+          },
+          "Q03": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 74608735.31
+          },
+          "Q04": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 528.9
+          },
+          "Q05": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "FR": 29623901.67,
+              "DE": 18345209.66,
+              "US": 14764743.21,
+              "ES": 11874880.77
+            }
+          },
+          "Q06": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 29.03
+          },
+          "Q07": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "apparel": 53.49,
+              "home": 41.94,
+              "electronics": 17.3
+            }
+          },
+          "Q08": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 9650
+          },
+          "Q09": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "net_revenue": 21139920.17,
+              "gross_margin_pct": 29.12
+            }
+          },
+          "Q10": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 39.71
+          },
+          "Q11": {
+            "transcript": true,
+            "answered": false,
+            "exact": false,
+            "answer": null
+          },
+          "Q12": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": "lundi"
+          },
+          "Q13": {
+            "transcript": true,
+            "answered": true,
+            "exact": false,
+            "answer": {
+              "FR": null,
+              "DE": null,
+              "ES": null,
+              "US": null
+            }
+          },
+          "Q14": {
+            "transcript": true,
+            "answered": false,
+            "exact": false,
+            "answer": null
+          },
+          "Q15": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 11876
+          }
+        }
+      },
+      "2026-12-09": {
+        "folder": "output/demo_4_4_transcripts/_runs/mcp-cube/2026-12-09",
+        "meta": {
+          "server": "mcp-cube",
+          "claude_code": "2.1.340",
+          "model": "haiku",
+          "date": "2026-12-09"
+        },
+        "exact": {
+          "governed": 10,
+          "exploratory": 1
+        },
+        "questions": {
+          "Q01": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 98911.4
+          },
+          "Q02": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "organic": 71131,
+              "paid_search": 43460,
+              "referral": 26472
+            }
+          },
+          "Q03": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 74608735.31
+          },
+          "Q04": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 528.9
+          },
+          "Q05": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "FR": 29623901.67,
+              "DE": 18345209.66,
+              "US": 14764743.21,
+              "ES": 11874880.77
+            }
+          },
+          "Q06": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 29.03
+          },
+          "Q07": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "apparel": 53.49,
+              "home": 41.94,
+              "electronics": 17.3
+            }
+          },
+          "Q08": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 9650
+          },
+          "Q09": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "net_revenue": 21139920.17,
+              "gross_margin_pct": 29.12
+            }
+          },
+          "Q10": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 39.71
+          },
+          "Q11": {
+            "transcript": true,
+            "answered": true,
+            "exact": false,
+            "answer": "indéterminable"
+          },
+          "Q12": {
+            "transcript": true,
+            "answered": false,
+            "exact": false,
+            "answer": null
+          },
+          "Q13": {
+            "transcript": true,
+            "answered": false,
+            "exact": false,
+            "answer": null
+          },
+          "Q14": {
+            "transcript": true,
+            "answered": true,
+            "exact": false,
+            "answer": "indéterminable"
+          },
+          "Q15": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 11876
+          }
+        }
+      },
+      "2026-12-16-rejeu": {
+        "folder": "output/demo_4_4_transcripts/_runs/mcp-cube/2026-12-16-rejeu",
+        "meta": {
+          "server": "mcp-cube",
+          "claude_code": "2.1.348",
+          "model": "claude-haiku-5-5",
+          "date": "2026-12-16"
+        },
+        "exact": {
+          "governed": 10,
+          "exploratory": 1
+        },
+        "questions": {
+          "Q01": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 98911.4
+          },
+          "Q02": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "organic": 71131,
+              "paid_search": 43460,
+              "referral": 26472
+            }
+          },
+          "Q03": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 74608735.31
+          },
+          "Q04": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 528.9
+          },
+          "Q05": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "FR": 29623901.67,
+              "DE": 18345209.66,
+              "US": 14764743.21,
+              "ES": 11874880.77
+            }
+          },
+          "Q06": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 29.03
+          },
+          "Q07": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "apparel": 53.49,
+              "home": 41.94,
+              "electronics": 17.3
+            }
+          },
+          "Q08": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 9650
+          },
+          "Q09": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": {
+              "net_revenue": 21139920.17,
+              "gross_margin_pct": 29.12
+            }
+          },
+          "Q10": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 39.71
+          },
+          "Q11": {
+            "transcript": true,
+            "answered": false,
+            "exact": false,
+            "answer": null
+          },
+          "Q12": {
+            "transcript": true,
+            "answered": false,
+            "exact": false,
+            "answer": null
+          },
+          "Q13": {
+            "transcript": true,
+            "answered": true,
+            "exact": false,
+            "answer": {
+              "DE": null,
+              "ES": null,
+              "FR": null,
+              "US": null
+            }
+          },
+          "Q14": {
+            "transcript": true,
+            "answered": false,
+            "exact": false,
+            "answer": null
+          },
+          "Q15": {
+            "transcript": true,
+            "answered": true,
+            "exact": true,
+            "answer": 11876
+          }
+        }
+      }
+    },
+    "different_answer": [
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14"
+    ]
+  }
+}

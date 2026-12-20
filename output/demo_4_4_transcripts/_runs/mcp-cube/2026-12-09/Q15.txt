@@ -1,0 +1,9 @@
+Je ne peux pas compter cela directement au niveau paiement. La vue n'expose ni identifiant de paiement ni montant remboursé par paiement. Je m'appuie donc sur le statut de commande `partial_refund`, qui est le seul indicateur disponible.
+
+- **Commandes en `partial_refund` : 11 876** (`net_order_count`)
+- Pour comparaison : `completed` 123 249, `refunded` (remboursement total, net 0) 5 938.
+- Sur ces commandes partiellement remboursées, le montant encaissé est de 6 617 792,02 € et le net de 6 093 505,48 €, soit 524 286,54 € remboursés.
+
+Ce chiffre suppose qu'il y a un paiement par commande et que le statut reflète fidèlement un remboursement strictement entre 0 et le montant payé. Si une commande peut avoir plusieurs paiements, ou si le statut n'est pas calculé à partir des montants, le nombre de paiements concernés peut différer. Une requête au niveau paiement (par exemple sur la table source avec `amount_paid` et `amount_refunded`) permettrait de le confirmer.
+
+RÉPONSE: 11876

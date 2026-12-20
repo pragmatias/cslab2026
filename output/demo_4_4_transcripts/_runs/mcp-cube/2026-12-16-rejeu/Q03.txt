@@ -1,0 +1,5 @@
+Le chiffre d'affaires net total s'élève à **74 608 735,31 €**.
+
+Il correspond à la mesure `net_revenue` de Cube : montant payé moins montant remboursé, hors commandes de test internes. Je n'ai appliqué aucun filtre de pays ni de date, donc c'est le total sur toute la période et tous les pays. Je n'ai pas vérifié la devise dans les métadonnées : je suppose que les montants sont en euros, comme demandé.
+
+RÉPONSE: 74608735.31

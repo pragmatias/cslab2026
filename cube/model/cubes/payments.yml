@@ -1,0 +1,63 @@
+# Grain: one row per payment (gold.fct_payments); an order has 0, 1 or 2 payments.
+cubes:
+  - name: payments
+    sql_table: gold.fct_payments
+
+    dimensions:
+      - name: payment_id
+        sql: payment_id
+        type: string
+        primary_key: true
+      - name: order_id
+        sql: order_id
+        type: string
+      - name: payment_method
+        sql: payment_method
+        type: string
+
+    measures:
+      # region: collected_amount
+      - name: collected_amount
+        description: Amount paid, before refunds, summed at the payment grain; internal test orders excluded.
+        type: sum
+        sql: paid_amount
+        filters:
+          - sql: "NOT {CUBE}.is_internal_test"
+      # endregion: collected_amount
+      # region: net_revenue
+      - name: net_revenue
+        description: Amount paid minus amount refunded, internal test orders excluded.
+        type: sum
+        sql: "{CUBE}.paid_amount - {CUBE}.refunded_amount"
+        filters:
+          - sql: "NOT {CUBE}.is_internal_test"
+      # endregion: net_revenue
+      # The share measures carry no description on purpose: the bench (C64) ran on this model,
+      # and tests/test_demo_4_2_mcp_server.py checks it.
+      # region: net_revenue_share
+      - name: net_revenue_total
+        description: Net revenue of the query's scope, computed once (inner stage grouped by nothing).
+        multi_stage: true
+        type: sum
+        sql: "{net_revenue}"
+        grain:
+          keep_only: []
+      - name: net_revenue_share
+        multi_stage: true
+        type: number
+        sql: "1.0 * {net_revenue} / NULLIF({net_revenue_total}, 0)"
+      - name: net_revenue_total_all_countries
+        description: Same total, but a filter on country does not reach the inner stage.
+        multi_stage: true
+        type: sum
+        sql: "{net_revenue}"
+        grain:
+          keep_only: []
+        filter:
+          exclude:
+            - orders.country
+      - name: net_revenue_share_all_countries
+        multi_stage: true
+        type: number
+        sql: "1.0 * {net_revenue} / NULLIF({net_revenue_total_all_countries}, 0)"
+      # endregion: net_revenue_share

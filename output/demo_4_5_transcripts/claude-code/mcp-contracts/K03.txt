@@ -1,0 +1,3 @@
+Le délai de traitement des demandes du contrat SLA-4H (formule Premium) est de **4 heures**, selon l'article 1 du contrat.
+
+RÉPONSE: 4

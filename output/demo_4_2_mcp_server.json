@@ -1,0 +1,41 @@
+{
+  "tools": {
+    "cube_meta": [],
+    "cube_load": [
+      "dimensions",
+      "filters",
+      "limit",
+      "measures",
+      "order"
+    ]
+  },
+  "cube_meta": {
+    "members": 20,
+    "measures": [
+      "active_customers",
+      "aov_net",
+      "collected_amount",
+      "gross_margin_pct",
+      "items_gross_revenue",
+      "net_order_count",
+      "net_revenue",
+      "net_revenue_share",
+      "net_revenue_share_all_countries",
+      "revenue_share",
+      "revenue_share_all_categories",
+      "shipping_revenue"
+    ],
+    "measures_without_description": [
+      "commerce_metrics.net_revenue_share",
+      "commerce_metrics.net_revenue_share_all_countries",
+      "commerce_metrics.revenue_share",
+      "commerce_metrics.revenue_share_all_categories"
+    ],
+    "same_members_as_cube": true,
+    "same_descriptions_as_cube": true
+  },
+  "cube_load_net_revenue": {
+    "answer": "74608735.31",
+    "truth_global": "74608735.31"
+  }
+}

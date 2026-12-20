@@ -1,0 +1,5 @@
+Le chiffre d'affaires net total est de **74 608 735,31 €**.
+
+Il s'agit de la mesure `commerce_metrics.net_revenue`, définie comme le montant payé moins le montant remboursé, hors commandes de test internes. Aucun filtre n'a été appliqué, donc le total couvre toutes les périodes et tous les pays.
+
+RÉPONSE: 74608735.31

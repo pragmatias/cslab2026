@@ -1,0 +1,10 @@
+Le taux de marge brute global est d'environ **29,03 %**.
+
+Calcul : (revenu brut des articles − coût des articles) / revenu brut des articles, sur `gold.fct_order_items` hors commandes annulées et tests internes :
+- Revenu brut : 78 344 348,55
+- Coût : 55 597 692,87
+- Marge brute : 22 746 655,68, soit 29,0342 %
+
+Les tables `gold.daily_sales` et `gold.daily_category_margin` donnent le même résultat après filtrage. Si l'on inclut les commandes annulées et les tests internes, le taux est de 29,0283 %, soit un écart négligeable.
+
+RÉPONSE: 29.03

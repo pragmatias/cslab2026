@@ -1,0 +1,21 @@
+name: cslab_warehouse
+version: "1.0.0"
+profile: cslab
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  cslab_warehouse:
+    staging:
+      +schema: silver
+      +materialized: view
+    marts:
+      +schema: gold
+      +materialized: table
+
+# The consumer roles read gold only: raw stays private to dbt_owner. Silver is read by one role only,
+# role_bench_silver, for the bench arm without gold (revision 4 of bench/PROTOCOL.md); it has no grant on gold.
+on-run-end:
+  - "GRANT USAGE ON SCHEMA gold TO role_global, role_manager_fr, cube_reader"
+  - "GRANT USAGE ON SCHEMA silver TO role_bench_silver"
+  - "GRANT SELECT ON ALL TABLES IN SCHEMA silver TO role_bench_silver"

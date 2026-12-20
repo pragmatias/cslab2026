@@ -1,0 +1,5 @@
+Il y a **9 650 clients actifs** selon la règle v1 : au moins une commande non annulée entre le 1er et le 30 novembre 2026, commandes de test internes incluses.
+
+Le calcul porte sur `gold.fct_orders`, avec `order_ts` dans les 30 jours se terminant le 2026-11-30 23:59:59. J'ai pris la fenêtre du 1er au 30 novembre inclus, et une fenêtre stricte du 31 octobre 23:59:59 au 30 novembre 23:59:59 donne le même résultat.
+
+RÉPONSE: 9650

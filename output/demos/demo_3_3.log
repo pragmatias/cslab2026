@@ -1,0 +1,32 @@
+# ./demo.sh 3.3 --run, 2026-12-16T07:58:39Z
+
+# 1. Le code de sortie des deux ingestions (0 : réussie)
+$ cat output/demo_3_3_ingestion_runs.json
+{"postgres": 0,"dbt": 0}
+
+# 2. Les tables de la gold dans le catalogue et leurs étiquettes, qui sont les politiques RLS de PostgreSQL (API REST, mot de passe admin encodé en base64)
+$ TOKEN=$(curl -s http://localhost:8585/api/v1/users/login -H 'Content-Type: application/json' --data '{"email": "admin@cslab.org", "password": "YWRtaW4="}' | jq -r .accessToken) && curl -s -H "Authorization: Bearer $TOKEN" 'http://localhost:8585/api/v1/tables?limit=100&fields=tags' | jq -c '.data[] | select(.fullyQualifiedName | contains(".gold.")) | {table: .fullyQualifiedName, tags: [.tags[]?.tagFQN]}'
+{"table":"cslab_warehouse.warehouse.gold.daily_category_margin","tags":["PostgresPolicyTags.all_countries","PostgresPolicyTags.manager_fr"]}
+{"table":"cslab_warehouse.warehouse.gold.daily_sales","tags":["PostgresPolicyTags.all_countries","PostgresPolicyTags.manager_fr"]}
+{"table":"cslab_warehouse.warehouse.gold.dim_customers","tags":["PostgresPolicyTags.all_countries","PostgresPolicyTags.manager_fr"]}
+{"table":"cslab_warehouse.warehouse.gold.dim_products","tags":[]}
+{"table":"cslab_warehouse.warehouse.gold.fct_order_items","tags":["PostgresPolicyTags.all_countries","PostgresPolicyTags.manager_fr"]}
+{"table":"cslab_warehouse.warehouse.gold.fct_orders","tags":["PostgresPolicyTags.all_countries","PostgresPolicyTags.manager_fr"]}
+{"table":"cslab_warehouse.warehouse.gold.fct_payments","tags":["PostgresPolicyTags.all_countries","PostgresPolicyTags.manager_fr"]}
+{"table":"cslab_warehouse.warehouse.gold.metricflow_time_spine","tags":[]}
+{"table":"cslab_warehouse.warehouse.gold.v_customers_masked","tags":[]}
+
+# 3. Les deux tests de la démo : l'ingestion de dbt relue dans le catalogue, puis une entité Metric créée, lue et supprimée
+$ docker compose --profile governance run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_3_3_ingestion_dbt.py tests/test_demo_3_3_metric_entity.py
+ Container cslab-tests-run-bdd7f4cf50ff Creating 
+ Container cslab-tests-run-bdd7f4cf50ff Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_3_3_ingestion_dbt.py::test_dbt_artefacts_ingested PASSED [ 50%]
+tests/test_demo_3_3_metric_entity.py::test_metric_entity PASSED          [100%]
+
+============================== 2 passed in 1.38s ===============================

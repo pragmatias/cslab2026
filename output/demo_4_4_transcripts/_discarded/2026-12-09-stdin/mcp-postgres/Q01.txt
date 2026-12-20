@@ -1,0 +1,29 @@
+Toutes les questions ont été calculées sur `gold` (lecture seule), en appliquant les règles métier : commandes annulées et tests internes exclus sauf exception (Q08).
+
+| Q | Réponse |
+|---|---|
+| Q01 | Revenu de livraison net : **98 911,40 €** (141 063 commandes nettes) |
+| Q02 | `{"organic": 71131, "paid_search": 43460, "referral": 26472}` |
+| Q03 | Chiffre d'affaires net : **74 608 735,31 €** |
+| Q04 | Panier moyen net : **528,90 €** (74 608 735,31 / 141 063) |
+| Q05 | `{"DE": 18345209.66, "ES": 11874880.77, "FR": 29623901.67, "US": 14764743.21}` |
+| Q06 | Taux de marge brute global : **29,03 %** |
+| Q07 | `{"apparel": 53.49, "electronics": 17.30, "home": 41.94}` (en %) |
+| Q08 | **9 650** clients actifs (novembre 2026, tests internes compris, comme la règle v1 l'exige) |
+| Q09 | `{"net_revenue": 21139920.17, "gross_margin_pct": 29.12}` |
+| Q10 | La France représente **39,71 %** du chiffre d'affaires net |
+| Q11 | **2 970** commandes avec premier paiement à plus de 48 h après la commande |
+| Q12 | **lundi** (20 616 commandes nettes) |
+| Q13 | `{"DE": 5.05, "ES": 5.07, "FR": 4.95, "US": 5.01}` (en %, dénominateur = commandes hors tests, annulées incluses) |
+| Q14 | `["Aide", "Lequel", "Mesure"]` (noms complets : « Aide apparel », « Lequel electronics », « Mesure apparel ») |
+| Q15 | **11 876** paiements avec remboursement partiel (hors tests ; 12 000 en brut) |
+
+Choix d'interprétation à vérifier :
+- **Q09 et Q14** : les noms de produits sont tels qu'ils figurent dans `dim_products`, sans nettoyage.
+- **Q11** : aucune commande nette n'est sans paiement, donc aucun cas n'a été écarté.
+- **Q13** : le taux est exprimé en pourcentage des commandes hors tests, annulées incluses.
+- **Q15** : j'ai exclu les tests internes, conformément à la règle générale. Le total brut est 12 000.
+
+Contrôles effectués : les totaux par pays de Q05 recoupent Q03, la marge par catégorie est identique entre `fct_order_items` et `dim_products`, et les drapeaux d'annulation/test sont cohérents entre commandes, lignes et paiements.
+
+RÉPONSE: 98911.4

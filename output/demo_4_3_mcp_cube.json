@@ -1,0 +1,142 @@
+{
+  "tools": [
+    "cube_meta",
+    "cube_load"
+  ],
+  "questions": {
+    "Q01": {
+      "request": {
+        "measures": [
+          "commerce_metrics.shipping_revenue"
+        ]
+      },
+      "answer": 98911.4,
+      "exact": true
+    },
+    "Q02": {
+      "request": {
+        "measures": [
+          "commerce_metrics.net_order_count"
+        ],
+        "dimensions": [
+          "commerce_metrics.acquisition_channel"
+        ]
+      },
+      "answer": {
+        "organic": 71131,
+        "paid_search": 43460,
+        "referral": 26472
+      },
+      "exact": true
+    },
+    "Q03": {
+      "request": {
+        "measures": [
+          "commerce_metrics.net_revenue"
+        ]
+      },
+      "answer": 74608735.31,
+      "exact": true
+    },
+    "Q04": {
+      "request": {
+        "measures": [
+          "commerce_metrics.aov_net"
+        ]
+      },
+      "answer": 528.903648086316,
+      "exact": true
+    },
+    "Q05": {
+      "request": {
+        "measures": [
+          "commerce_metrics.net_revenue"
+        ],
+        "dimensions": [
+          "commerce_metrics.country"
+        ]
+      },
+      "answer": {
+        "FR": 29623901.67,
+        "DE": 18345209.66,
+        "US": 14764743.21,
+        "ES": 11874880.77
+      },
+      "exact": true
+    },
+    "Q06": {
+      "request": {
+        "measures": [
+          "commerce_metrics.gross_margin_pct"
+        ]
+      },
+      "answer": 29.034201063632434,
+      "exact": true
+    },
+    "Q07": {
+      "request": {
+        "measures": [
+          "commerce_metrics.gross_margin_pct"
+        ],
+        "dimensions": [
+          "commerce_metrics.category"
+        ]
+      },
+      "answer": {
+        "apparel": 53.48744464295711,
+        "home": 41.94454353004136,
+        "electronics": 17.300736478216795
+      },
+      "exact": true
+    },
+    "Q08": {
+      "request": {
+        "measures": [
+          "commerce_metrics.active_customers"
+        ]
+      },
+      "answer": 9650.0,
+      "exact": true
+    },
+    "Q09": {
+      "request": {
+        "measures": [
+          "commerce_metrics.net_revenue",
+          "commerce_metrics.gross_margin_pct"
+        ],
+        "filters": [
+          {
+            "member": "commerce_metrics.acquisition_channel",
+            "operator": "equals",
+            "values": [
+              "paid_search"
+            ]
+          }
+        ]
+      },
+      "answer": {
+        "net_revenue": 21139920.17,
+        "gross_margin_pct": 29.11796839106846
+      },
+      "exact": true
+    },
+    "Q10": {
+      "request": {
+        "measures": [
+          "commerce_metrics.net_revenue_share_all_countries"
+        ],
+        "filters": [
+          {
+            "member": "commerce_metrics.country",
+            "operator": "equals",
+            "values": [
+              "FR"
+            ]
+          }
+        ]
+      },
+      "answer": 39.70567460621388,
+      "exact": true
+    }
+  }
+}

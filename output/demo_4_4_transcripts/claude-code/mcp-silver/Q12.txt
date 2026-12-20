@@ -1,0 +1,5 @@
+Le jour qui compte le plus de commandes nettes est le lundi, avec 20 616 commandes. Le vendredi et le samedi suivent à égalité (20 234 chacun).
+
+Commandes nettes : `is_cancelled` et `is_internal_test` à faux, jour pris sur `order_ts` tel quel (pas de conversion de fuseau, la colonne est en `timestamp without time zone`).
+
+RÉPONSE: "lundi"

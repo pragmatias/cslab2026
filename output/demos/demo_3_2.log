@@ -1,0 +1,75 @@
+# ./demo.sh 3.2 --run, 2026-12-16T07:52:56Z
+
+# 1. Démarrer Cube et les outils de BI, puis déclarer les bases dans Metabase (sans effet si c'est déjà fait)
+$ docker compose --profile semantic --profile bi-superset --profile bi-metabase --profile bi-streamlit up -d --wait cube superset metabase streamlit
+ Container cslab-postgres-1 Running 
+ Container cslab-superset-1 Running 
+ Container cslab-metabase-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-streamlit-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Waiting 
+ Container cslab-streamlit-1 Waiting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-superset-1 Waiting 
+ Container cslab-metabase-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-streamlit-1 Healthy 
+ Container cslab-superset-1 Healthy 
+ Container cslab-metabase-1 Healthy 
+ Container cslab-cube-1 Healthy 
+$ docker compose --profile semantic run --rm -T tests python /lab/metabase/init_metabase.py
+ Container cslab-tests-run-fb30256505b5 Creating 
+ Container cslab-tests-run-fb30256505b5 Created 
+metabase: already set up
+
+# 2. La mesure active_customers dans le modèle en place (v1) et dans la version 2
+$ grep -n -A10 'name: active_customers' cube/model/cubes/customers.yml cube/versions/customers.v2.yml
+cube/model/cubes/customers.yml:19:      - name: active_customers
+cube/model/cubes/customers.yml-20-        description: "Active customers, v1: at least 1 non-cancelled order in the last 30 days."
+cube/model/cubes/customers.yml-21-        type: count_distinct
+cube/model/cubes/customers.yml-22-        sql: >
+cube/model/cubes/customers.yml-23-          CASE WHEN {CUBE}.customer_id IN (
+cube/model/cubes/customers.yml-24-            SELECT customer_id FROM gold.fct_orders
+cube/model/cubes/customers.yml-25-            WHERE NOT is_cancelled
+cube/model/cubes/customers.yml-26-              AND order_ts > TIMESTAMP '2026-11-30 23:59:59' - INTERVAL '30 days' AND order_ts <= TIMESTAMP '2026-11-30 23:59:59'
+cube/model/cubes/customers.yml-27-            GROUP BY customer_id
+cube/model/cubes/customers.yml-28-            HAVING count(*) >= 1
+cube/model/cubes/customers.yml-29-          ) THEN {CUBE}.customer_id END
+--
+cube/versions/customers.v2.yml:19:      - name: active_customers
+cube/versions/customers.v2.yml-20-        description: "Active customers, v2: at least 2 distinct non-cancelled orders in the last 90 days, net paid − refunded > 0, excluding internal test orders."
+cube/versions/customers.v2.yml-21-        type: count_distinct
+cube/versions/customers.v2.yml-22-        sql: >
+cube/versions/customers.v2.yml-23-          CASE WHEN {CUBE}.customer_id IN (
+cube/versions/customers.v2.yml-24-            SELECT customer_id FROM gold.fct_orders
+cube/versions/customers.v2.yml-25-            WHERE NOT is_cancelled AND NOT is_internal_test
+cube/versions/customers.v2.yml-26-              AND order_ts > TIMESTAMP '2026-11-30 23:59:59' - INTERVAL '90 days' AND order_ts <= TIMESTAMP '2026-11-30 23:59:59'
+cube/versions/customers.v2.yml-27-            GROUP BY customer_id
+cube/versions/customers.v2.yml-28-            HAVING count(*) >= 2 AND sum(paid_amount - refunded_amount) > 0
+cube/versions/customers.v2.yml-29-          ) THEN {CUBE}.customer_id END
+
+# 3. Le nombre de clients actifs que Cube rend avant le changement (règle v1)
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token())") && curl -s -G -H "Authorization: $TOKEN" http://localhost:4000/cubejs-api/v1/load --data-urlencode 'query={"measures": ["commerce_metrics.active_customers"]}' | jq '.data // .'
+ Container cslab-tests-run-49067ddec514 Creating 
+ Container cslab-tests-run-49067ddec514 Created 
+[
+  {
+    "commerce_metrics.active_customers": "9650"
+  }
+]
+
+# 4. Le test de la démo : passe à v2, mesure la propagation dans A et dans B, puis remet v1 quel que soit le résultat
+$ docker compose --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_3_2_propagation.py
+ Container cslab-tests-run-30f04f3a461a Creating 
+ Container cslab-tests-run-30f04f3a461a Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_demo_3_2_propagation.py::test_rule_change_propagation PASSED  [100%]
+
+========================= 1 passed in 60.25s (0:01:00) =========================

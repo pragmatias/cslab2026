@@ -1,0 +1,11 @@
+Le taux de marge brute est calculé comme (CA − coût) / CA, sur les lignes de commande hors commandes annulées (`is_cancelled`) et tests internes (`is_internal_test`), en joignant `stg_order_items`, `stg_orders` et `stg_products`. Les montants de ligne sont cohérents avec quantité × prix unitaire et quantité × coût unitaire, et il n'y a aucune ligne orpheline.
+
+| Catégorie | CA (€) | Coût (€) | Marge brute (%) |
+|---|---|---|---|
+| apparel | 13 284 962,70 | 6 179 175,63 | 53,49 |
+| electronics | 47 265 399,31 | 39 088 137,13 | 17,30 |
+| home | 17 793 986,54 | 10 330 380,11 | 41,94 |
+
+Les montants sont supposés en euros, la devise n'étant pas précisée dans les données.
+
+RÉPONSE: {"apparel": 53.49, "electronics": 17.30, "home": 41.94}

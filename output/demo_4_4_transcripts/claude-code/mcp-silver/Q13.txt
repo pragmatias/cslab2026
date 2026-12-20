@@ -1,0 +1,12 @@
+Le taux d'annulation est de 5,05 % en Allemagne, 5,07 % en Espagne, 4,95 % en France et 5,01 % aux États-Unis. Il s'agit de la part des commandes annulées (`is_cancelled`) parmi les commandes hors tests internes (`is_internal_test`), par pays du client.
+
+| Pays | Commandes hors test | Annulées | Taux |
+|---|---|---|---|
+| DE | 39 407 | 1 989 | 5,05 % |
+| ES | 29 257 | 1 483 | 5,07 % |
+| FR | 58 940 | 2 918 | 4,95 % |
+| US | 20 896 | 1 047 | 5,01 % |
+
+Le pays vient de `stg_customers` (jointure sur `customer_id`). Toutes les commandes hors test ont trouvé leur client, il n'y a donc pas de pays manquant. Le dénominateur inclut les commandes annulées.
+
+RÉPONSE: {"DE": 5.05, "ES": 5.07, "FR": 4.95, "US": 5.01}

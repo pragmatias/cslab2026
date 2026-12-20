@@ -1,0 +1,26 @@
+# OpenMetadata metadata ingestion of the gold schema (service cslab_warehouse). Placeholders filled by ingest.sh.
+source:
+  type: postgres
+  serviceName: cslab_warehouse
+  serviceConnection:
+    config:
+      type: Postgres
+      username: role_global
+      authType:
+        password: __PGPASS__
+      hostPort: localhost:5432
+      database: warehouse
+  sourceConfig:
+    config:
+      type: DatabaseMetadata
+      schemaFilterPattern:
+        includes: ["^gold$"]
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  openMetadataServerConfig:
+    hostPort: http://localhost:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: __JWT__

@@ -1,0 +1,12 @@
+Pour le canal `paid_search`, le chiffre d'affaires net est d'environ **21 139 920,17 €** et le taux de marge brute est d'environ **29,12 %**.
+
+Calculs, selon les règles métier de la boutique :
+- **Chiffre d'affaires net** : somme de (`paid_amount` − `refunded_amount`) au grain paiement, avec les commandes et paiements annulés ou de test interne exclus. Le canal vient de `fct_orders.acquisition_channel`.
+- **Taux de marge brute** : somme(revenu brut − coût) / somme(revenu brut) au grain ligne de commande, avec les mêmes exclusions.
+
+Vérifications :
+- La base ne précise pas la devise. J'ai supposé que les montants sont en euros, comme demandé.
+- Le canal de `fct_orders` concorde avec celui de `dim_customers` pour toutes les commandes.
+- Aucun paiement annulé ne subsiste pour ce canal après filtrage.
+
+RÉPONSE: {"net_revenue": 21139920.17, "gross_margin_pct": 29.118}

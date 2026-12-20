@@ -1,0 +1,72 @@
+{
+  "none": {
+    "aov_net": {
+      "truth": "528.90",
+      "cube": "528.90",
+      "average_of_rows": "562.99",
+      "gap_pct": "6.44"
+    },
+    "gross_margin_pct": {
+      "truth": "0.2903",
+      "cube": "0.2903",
+      "average_of_rows": "0.3756",
+      "gap_points": "8.52"
+    }
+  },
+  "country=FR": {
+    "aov_net": {
+      "truth": "528.79",
+      "cube": "528.79",
+      "average_of_rows": "543.94",
+      "gap_pct": "2.87"
+    },
+    "gross_margin_pct": {
+      "truth": "0.2890",
+      "cube": "0.2890",
+      "average_of_rows": "0.3756",
+      "gap_points": "8.66"
+    }
+  },
+  "category=electronics": {
+    "aov_net": {
+      "truth": "760.34",
+      "cube": "760.34",
+      "average_of_rows": "non applicable",
+      "gap_pct": null
+    },
+    "gross_margin_pct": {
+      "truth": "0.1730",
+      "cube": "0.1730",
+      "average_of_rows": "0.1729",
+      "gap_points": "-0.01"
+    }
+  },
+  "acquisition_channel=paid_search": {
+    "aov_net": {
+      "truth": "486.42",
+      "cube": "486.42",
+      "average_of_rows": "501.98",
+      "gap_pct": "3.20"
+    },
+    "gross_margin_pct": {
+      "truth": "0.2912",
+      "cube": "0.2912",
+      "average_of_rows": "0.3755",
+      "gap_points": "8.43"
+    }
+  },
+  "period=2026-11": {
+    "aov_net": {
+      "truth": "483.01",
+      "cube": "483.01",
+      "average_of_rows": "518.35",
+      "gap_pct": "7.32"
+    },
+    "gross_margin_pct": {
+      "truth": "0.2900",
+      "cube": "0.2900",
+      "average_of_rows": "0.3762",
+      "gap_points": "8.62"
+    }
+  }
+}

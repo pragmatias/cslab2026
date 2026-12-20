@@ -1,0 +1,81 @@
+# ./demo.sh 2.3 --run, 2026-12-16T07:22:01Z
+
+# 1. Démarrer Cube, Cube Store et les deux instances qui le lisent
+$ docker compose --profile semantic --profile semantic-preagg up -d --wait cube cubestore cube-preagg cube-rollup-only
+ Container cslab-postgres-1 Running 
+ Container cslab-cube-1 Running 
+ Volume cslab_cubestore-data Creating 
+ Volume cslab_cubestore-data Created 
+ Container cslab-cubestore-1 Creating 
+ Container cslab-cubestore-1 Created 
+ Container cslab-cube-preagg-1 Creating 
+ Container cslab-cube-preagg-1 Created 
+ Container cslab-cube-rollup-only-1 Creating 
+ Container cslab-cube-rollup-only-1 Created 
+ Container cslab-cubestore-1 Starting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cubestore-1 Started 
+ Container cslab-cube-preagg-1 Starting 
+ Container cslab-cube-preagg-1 Started 
+ Container cslab-cube-preagg-1 Waiting 
+ Container cslab-cube-preagg-1 Healthy 
+ Container cslab-cube-rollup-only-1 Starting 
+ Container cslab-cube-rollup-only-1 Started 
+ Container cslab-cube-preagg-1 Waiting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-cubestore-1 Waiting 
+ Container cslab-cube-rollup-only-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cubestore-1 Healthy 
+ Container cslab-cube-1 Healthy 
+ Container cslab-cube-preagg-1 Healthy 
+ Container cslab-cube-rollup-only-1 Healthy 
+
+# 2. La requête couverte (CA net par pays et par mois) sur cube-preagg, qui construit le rollup dans Cube Store (« Continue wait » pendant la construction) puis le sert
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token())") && for i in $(seq 60); do R=$(curl -s -G -H "Authorization: $TOKEN" http://localhost:4001/cubejs-api/v1/load --data-urlencode 'query={"measures": ["commerce_metrics.net_revenue"], "dimensions": ["commerce_metrics.country"], "timeDimensions": [{"dimension": "commerce_metrics.order_ts", "granularity": "month", "dateRange": ["2020-01-01", "2030-12-31"]}]}'); [ "$(printf '%s' "$R" | jq -r '.error // empty')" = "Continue wait" ] || break; sleep 2; done; printf '%s' "$R" | jq '{usedPreAggregations: ((.usedPreAggregations // {}) | keys), rows: (.data | length), error}'
+ Container cslab-tests-run-8a8f35d33408 Creating 
+ Container cslab-tests-run-8a8f35d33408 Created 
+{
+  "usedPreAggregations": [
+    "prod_pre_aggregations.orders_net_by_month_country"
+  ],
+  "rows": 48,
+  "error": null
+}
+
+# 3. La même requête sur cube-rollup-only, qui ne construit rien et n'interroge jamais PostgreSQL : servie par Cube Store
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token())") && curl -s -G -H "Authorization: $TOKEN" http://localhost:4002/cubejs-api/v1/load --data-urlencode 'query={"measures": ["commerce_metrics.net_revenue"], "dimensions": ["commerce_metrics.country"], "timeDimensions": [{"dimension": "commerce_metrics.order_ts", "granularity": "month", "dateRange": ["2020-01-01", "2030-12-31"]}]}' | jq '{usedPreAggregations: ((.usedPreAggregations // {}) | keys), rows: (.data | length), error}'
+ Container cslab-tests-run-934dace2f6a7 Creating 
+ Container cslab-tests-run-934dace2f6a7 Created 
+{
+  "usedPreAggregations": [
+    "prod_pre_aggregations.orders_net_by_month_country"
+  ],
+  "rows": 48,
+  "error": null
+}
+
+# 4. La requête non couverte (CA net par canal d'acquisition) sur cube-rollup-only : refusée
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token())") && curl -s -G -H "Authorization: $TOKEN" http://localhost:4002/cubejs-api/v1/load --data-urlencode 'query={"measures": ["commerce_metrics.net_revenue"], "dimensions": ["commerce_metrics.acquisition_channel"]}' | jq '{error}'
+ Container cslab-tests-run-6561ee0228f0 Creating 
+ Container cslab-tests-run-6561ee0228f0 Created 
+{
+  "error": "Error: No pre-aggregation table has been built for this query yet. Please check your refresh worker configuration if it persists."
+}
+
+# 5. Les tests de la démo : rollup et mode rollup-only (C59), puis latence indicative des trois chemins (C08)
+$ docker compose --profile semantic-preagg run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_2_3_pre_aggregation.py tests/test_demo_2_3_latency.py
+ Container cslab-tests-run-8f19c99b7bf1 Creating 
+ Container cslab-tests-run-8f19c99b7bf1 Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_2_3_pre_aggregation.py::test_rollup_covers_and_rollup_only_mode PASSED [ 50%]
+tests/test_demo_2_3_latency.py::test_indicative_latency PASSED           [100%]
+
+============================== 2 passed in 7.97s ===============================

@@ -1,0 +1,387 @@
+{
+  "mcp-postgres": {
+    "Q01": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q02": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q03": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q04": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q05": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q06": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q07": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q08": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q09": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q10": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q11": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q12": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q13": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q14": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q15": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    }
+  },
+  "mcp-cube": {
+    "Q01": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q02": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q03": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q04": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q05": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q06": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q07": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q08": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q09": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q10": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q11": {
+      "transcript": true,
+      "answered": false,
+      "exact": false
+    },
+    "Q12": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q13": {
+      "transcript": true,
+      "answered": true,
+      "exact": false
+    },
+    "Q14": {
+      "transcript": true,
+      "answered": false,
+      "exact": false
+    },
+    "Q15": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    }
+  },
+  "mcp-postgres-norules": {
+    "Q01": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q02": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q03": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q04": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q05": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q06": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q07": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q08": {
+      "transcript": true,
+      "answered": true,
+      "exact": false
+    },
+    "Q09": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q10": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q11": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q12": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q13": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q14": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q15": {
+      "transcript": true,
+      "answered": true,
+      "exact": false
+    }
+  },
+  "mcp-silver": {
+    "Q01": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q02": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q03": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q04": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q05": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q06": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q07": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q08": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q09": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q10": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q11": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q12": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q13": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q14": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q15": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    }
+  },
+  "mcp-silver-norules": {
+    "Q01": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q02": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q03": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q04": {
+      "transcript": true,
+      "answered": true,
+      "exact": false
+    },
+    "Q05": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q06": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q07": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q08": {
+      "transcript": true,
+      "answered": true,
+      "exact": false
+    },
+    "Q09": {
+      "transcript": true,
+      "answered": true,
+      "exact": false
+    },
+    "Q10": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q11": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q12": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q13": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q14": {
+      "transcript": true,
+      "answered": true,
+      "exact": true
+    },
+    "Q15": {
+      "transcript": true,
+      "answered": true,
+      "exact": false
+    }
+  }
+}

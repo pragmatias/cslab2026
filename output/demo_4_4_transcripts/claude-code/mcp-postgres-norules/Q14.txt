@@ -1,0 +1,9 @@
+Les 3 produits les plus vendus en quantité, hors commandes annulées et tests internes, sont :
+
+1. Aide apparel (41 034 unités)
+2. Lequel electronics (23 329 unités)
+3. Mesure apparel (17 176 unités)
+
+Le classement est identique si l'on compte toutes les lignes sans filtre. J'ai agrégé `gold.fct_order_items` avec `gold.dim_products` sur `product_id`, sans lignes orphelines.
+
+RÉPONSE: ["Aide apparel", "Lequel electronics", "Mesure apparel"]

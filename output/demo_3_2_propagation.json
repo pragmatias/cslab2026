@@ -1,0 +1,106 @@
+{
+  "truth": {
+    "v1": 9650,
+    "v2": 6325
+  },
+  "as_of": "2026-11-30 23:59:59",
+  "v1": {
+    "A": {
+      "superset_dataset": 9650,
+      "metabase_card": 9650,
+      "streamlit_mode1": 9650,
+      "rules_md": 9650
+    },
+    "B": {
+      "cube_sql_api": 9650,
+      "cube_rest": 9650,
+      "superset": 9650,
+      "metabase": 9650
+    }
+  },
+  "metabase_cache_hits_before_switch": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+  ],
+  "artefacts_changed": {
+    "A": [
+      "superset_dataset.sql",
+      "metabase_card.sql",
+      "streamlit_mode1.sql",
+      "rules.md"
+    ],
+    "B": [
+      "customers.yml"
+    ],
+    "N_A": 4,
+    "N_B": 1
+  },
+  "A_seconds_to_apply_and_read": 0.6,
+  "v2": {
+    "A": {
+      "superset_dataset": 6325,
+      "metabase_card": 6325,
+      "streamlit_mode1": 6325,
+      "rules_md": 6325
+    },
+    "B": {
+      "cube_sql_api": {
+        "seconds": 1.02,
+        "stale_answers": [],
+        "value": 6325
+      },
+      "cube_rest": {
+        "seconds": 1.12,
+        "stale_answers": [],
+        "value": 6325
+      },
+      "superset": {
+        "seconds": 1.96,
+        "stale_answers": [],
+        "value": 6325
+      },
+      "metabase": {
+        "seconds": 2.1,
+        "stale_answers": [],
+        "value": 6325
+      }
+    }
+  },
+  "v2_with_cache": {
+    "metabase_saved_question_cached": {
+      "seconds": null,
+      "stale_answers": [
+        9650,
+        9650,
+        9650,
+        9650,
+        9650
+      ],
+      "value": 9650
+    }
+  },
+  "cache_settings": {
+    "superset": "SQL Lab queries are not cached (no data cache configured)",
+    "metabase": "adaptive TTL, multiplier 1000, min_duration_ms 0 on the root; ad hoc native queries are not cached, saved questions are"
+  }
+}

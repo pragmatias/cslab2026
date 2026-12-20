@@ -1,0 +1,11 @@
+Sur les commandes nettes (ni annulées ni de test interne), il y a trois canaux d'acquisition. Le canal est lu sur `stg_customers.acquisition_channel`, via `customer_id`. Toutes les commandes nettes ont un client correspondant, sans doublon d'`order_id`.
+
+| Canal | Commandes nettes |
+|---|---|
+| organic | 71 131 |
+| paid_search | 43 460 |
+| referral | 26 472 |
+
+Total : 141 063 commandes nettes.
+
+RÉPONSE: {"organic": 71131, "paid_search": 43460, "referral": 26472}

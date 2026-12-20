@@ -1,0 +1,413 @@
+# Lab cslab - semantic layer for BI, analytics and AI.
+# One profile per stage; validate.sh runs them one after the other. Relative paths only
+# (Windows 11 host, paths with spaces).
+# Network: every service shares the host network (network_mode: host) and reaches the others
+# through localhost. On the author's Docker daemon the bridge network drops container-to-container
+# traffic ("Host is unreachable", checked again on 2026-12-08), so service names are not used.
+# Ports: postgres 5432, cube 4000 (REST) and 15432 (SQL API), superset 8088, metabase 3000,
+# streamlit 8501, cube-preagg 4001, cube-rollup-only 4002, cubestore 3030 and 13306 (MySQL protocol, not used;
+# moved off 3306, which om-mysql needs), dbhub 8080, mcp-cube 8081, mcp-contracts 8082, om-server 8585 (admin 8586),
+# om-mysql 3306, Elasticsearch 9200, oxigraph 7878.
+name: cslab
+
+x-app: &app
+  build: {context: ./streamlit}
+  image: cslab-app:1
+  network_mode: host
+  environment: &app_env
+    PGHOST: localhost
+    PGPORT: "5432"
+    PG_GLOBAL_PASSWORD: ${PG_GLOBAL_PASSWORD}
+    PG_MANAGER_FR_PASSWORD: ${PG_MANAGER_FR_PASSWORD}
+    DBT_PASSWORD: ${DBT_PASSWORD}
+    CUBE_API_URL: http://localhost:4000
+    CUBE_SQL_PORT: "15432"
+    CUBEJS_API_SECRET: ${CUBEJS_API_SECRET}
+    CUBE_SQL_GLOBAL_PASSWORD: ${CUBE_SQL_GLOBAL_PASSWORD}
+    CUBE_SQL_MANAGER_FR_PASSWORD: ${CUBE_SQL_MANAGER_FR_PASSWORD}
+    SUPERSET_URL: http://localhost:8088
+    SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+    METABASE_URL: http://localhost:3000
+    METABASE_ADMIN_EMAIL: ${METABASE_ADMIN_EMAIL}
+    METABASE_ADMIN_PASSWORD: ${METABASE_ADMIN_PASSWORD}
+    CSLAB_RAW_DIR: /data/raw
+    PYTHONPATH: /lab/tests
+
+services:
+  # No profile: started with every profile. Holds warehouse, superset_meta and metabase_meta.
+  postgres:
+    image: postgres:19.0-alpine
+    network_mode: host
+    mem_limit: 512m
+    shm_size: 128m   # parallel queries use /dev/shm; Docker's default 64 MB is too small for the fan-out join (C57)
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DBT_PASSWORD: ${DBT_PASSWORD}
+      PG_GLOBAL_PASSWORD: ${PG_GLOBAL_PASSWORD}
+      PG_MANAGER_FR_PASSWORD: ${PG_MANAGER_FR_PASSWORD}
+      CUBE_DB_PASSWORD: ${CUBE_DB_PASSWORD}
+      SUPERSET_DB_PASSWORD: ${SUPERSET_DB_PASSWORD}
+      METABASE_DB_PASSWORD: ${METABASE_DB_PASSWORD}
+    volumes:
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  # Profile data, one-shot: Faker dataset -> raw (COPY) -> silver and gold (dbt build).
+  dbt-pipeline:
+    build: {context: ./dbt}
+    image: cslab-dbt:1
+    profiles: ["data"]
+    network_mode: host
+    environment:
+      PGHOST: localhost
+      PGPORT: "5432"
+      DBT_USER: dbt_owner
+      DBT_PASSWORD: ${DBT_PASSWORD}
+      CSLAB_RAW_DIR: /data/raw
+    volumes:
+      - ./dbt/scripts:/dbt/scripts:ro
+      - ./dbt/project:/dbt/project:ro
+      - ./data:/data
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  # Cube Core without Cube Store (profile semantic): reads gold as cube_reader.
+  cube:
+    image: cubejs/cube:v1.8.37
+    profiles: ["semantic"]
+    network_mode: host
+    mem_limit: 1g
+    environment:
+      CUBEJS_DEV_MODE: "false"
+      CUBEJS_DB_TYPE: postgres
+      CUBEJS_DB_HOST: localhost
+      CUBEJS_DB_PORT: "5432"
+      CUBEJS_DB_NAME: warehouse
+      CUBEJS_DB_USER: cube_reader
+      CUBEJS_DB_PASS: ${CUBE_DB_PASSWORD}
+      CUBEJS_API_SECRET: ${CUBEJS_API_SECRET}
+      CUBEJS_PG_SQL_PORT: "15432"
+      CUBEJS_CACHE_AND_QUEUE_DRIVER: memory
+      CUBE_SQL_GLOBAL_PASSWORD: ${CUBE_SQL_GLOBAL_PASSWORD}
+      CUBE_SQL_MANAGER_FR_PASSWORD: ${CUBE_SQL_MANAGER_FR_PASSWORD}
+    volumes:
+      - ./cube/cube.js:/cube/conf/cube.js:ro
+      - ./cube/model:/cube/conf/model:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:4000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  # Profile semantic-preagg: Cube Store (pre-aggregation storage), then two Cube instances on the same model
+  # with CSLAB_PREAGG=on. cube-preagg answers on 4001 and builds the rollups (refresh worker);
+  # cube-rollup-only answers on 4002 and never queries PostgreSQL (CUBEJS_ROLLUP_ONLY).
+  cubestore:
+    image: cubejs/cubestore:v1.8.37
+    profiles: ["semantic-preagg"]
+    network_mode: host
+    mem_limit: 1g
+    environment:
+      # MySQL-protocol port, unused by the lab; moved off 3306, which om-mysql (OpenMetadata) needs
+      CUBESTORE_PORT: "13306"
+    volumes:
+      - cubestore-data:/cube/.cubestore
+
+  cube-preagg:
+    image: cubejs/cube:v1.8.37
+    profiles: ["semantic-preagg"]
+    network_mode: host
+    mem_limit: 1g
+    environment: &cube_preagg_env
+      PORT: "4001"
+      CUBEJS_DEV_MODE: "false"
+      CUBEJS_DB_TYPE: postgres
+      CUBEJS_DB_HOST: localhost
+      CUBEJS_DB_PORT: "5432"
+      CUBEJS_DB_NAME: warehouse
+      CUBEJS_DB_USER: cube_reader
+      CUBEJS_DB_PASS: ${CUBE_DB_PASSWORD}
+      CUBEJS_API_SECRET: ${CUBEJS_API_SECRET}
+      CUBEJS_CUBESTORE_HOST: localhost
+      CUBEJS_CACHE_AND_QUEUE_DRIVER: cubestore
+      CSLAB_PREAGG: "on"
+      CUBEJS_REFRESH_WORKER: "true"
+      CUBE_SQL_GLOBAL_PASSWORD: ${CUBE_SQL_GLOBAL_PASSWORD}
+      CUBE_SQL_MANAGER_FR_PASSWORD: ${CUBE_SQL_MANAGER_FR_PASSWORD}
+    volumes:
+      - ./cube/cube.js:/cube/conf/cube.js:ro
+      - ./cube/model:/cube/conf/model:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+      cubestore: {condition: service_started}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:4001/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  cube-rollup-only:
+    image: cubejs/cube:v1.8.37
+    profiles: ["semantic-preagg"]
+    network_mode: host
+    mem_limit: 1g
+    environment:
+      <<: *cube_preagg_env
+      PORT: "4002"
+      CUBEJS_REFRESH_WORKER: "false"
+      CUBEJS_ROLLUP_ONLY: "true"
+    volumes:
+      - ./cube/cube.js:/cube/conf/cube.js:ro
+      - ./cube/model:/cube/conf/model:ro
+    depends_on:
+      cube-preagg: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:4002/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  # Apache Superset (profile bi-superset), metadata in postgres superset_meta.
+  superset:
+    build: {context: ./superset}
+    image: cslab-superset:6.1.0
+    profiles: ["bi-superset"]
+    network_mode: host
+    mem_limit: 2g
+    environment:
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY}
+      SUPERSET_DB_PASSWORD: ${SUPERSET_DB_PASSWORD}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD}
+    volumes:
+      - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./superset/start.sh:/app/start.sh:ro
+    command: ["sh", "/app/start.sh"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8088/health').status==200 else 1)\""]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  # Metabase OSS (profile bi-metabase), application database in postgres metabase_meta.
+  metabase:
+    image: metabase/metabase:v0.65.8
+    profiles: ["bi-metabase"]
+    network_mode: host
+    mem_limit: 2g
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: localhost
+      MB_DB_PORT: "5432"
+      MB_DB_DBNAME: metabase_meta
+      MB_DB_USER: metabase_app
+      MB_DB_PASS: ${METABASE_DB_PASSWORD}
+      MB_JETTY_PORT: "3000"
+      MB_ANON_TRACKING_ENABLED: "false"
+      MB_CHECK_FOR_UPDATES: "false"
+      # Lab password "admin": 5 characters, no digit. Metabase's default rule (normal, 6 characters,
+      # at least one digit) would refuse it at setup.
+      MB_PASSWORD_COMPLEXITY: weak
+      MB_PASSWORD_LENGTH: "5"
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:3000/api/health | grep -q ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  # Streamlit (profile bi-streamlit): one app, three data paths (gold SQL, Cube SQL API, Cube REST).
+  streamlit:
+    <<: *app
+    profiles: ["bi-streamlit"]
+    command: ["streamlit", "run", "/lab/streamlit/app.py", "--server.port", "8501",
+              "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    volumes:
+      - ./streamlit:/lab/streamlit:ro
+
+  # DBHub (profile mcp-postgres): MCP server over PostgreSQL, HTTP transport, scenario A.
+  dbhub:
+    image: bytebase/dbhub:2.1.0
+    profiles: ["mcp-postgres"]
+    network_mode: host
+    command: ["--config", "/config/dbhub.toml", "--transport", "http", "--port", "8080"]
+    environment:
+      PG_GLOBAL_PASSWORD: ${PG_GLOBAL_PASSWORD}
+    volumes:
+      - ./dbhub/dbhub.toml:/config/dbhub.toml:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  # MCP Cube (profile mcp-cube): FastMCP server over Cube's REST API, HTTP transport, scenario B.
+  # Two tools (cube_meta, cube_load), no SQL tool. The security context comes from CUBE_PROFILE.
+  mcp-cube:
+    build: ./mcp_cube
+    image: cslab-mcp:1
+    profiles: ["mcp-cube"]
+    network_mode: host
+    command: ["python", "/lab/mcp_cube/server.py"]
+    environment:
+      CUBE_API_URL: http://localhost:4000
+      CUBEJS_API_SECRET: ${CUBEJS_API_SECRET}
+      CUBE_PROFILE: global
+      MCP_CUBE_PORT: "8081"
+    volumes:
+      - ./mcp_cube:/lab/mcp_cube:ro
+    depends_on:
+      cube: {condition: service_healthy}
+    healthcheck:
+      # no curl or wget in python:slim; without a healthcheck, up --wait returns before FastMCP listens
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8081), 2)"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # MCP contracts (profile mcp-contracts): FastMCP server over the three fictional SLA contracts,
+  # read-only, for the contract arm of part 04 (claim C75). Needs no database.
+  mcp-contracts:
+    build: ./mcp_cube
+    image: cslab-mcp:1
+    profiles: ["mcp-contracts"]
+    network_mode: host
+    command: ["python", "/lab/mcp_cube/contracts_server.py"]
+    environment:
+      CONTRACTS_DIR: /data/unstructured_docs
+      MCP_CONTRACTS_PORT: "8082"
+    volumes:
+      - ./mcp_cube:/lab/mcp_cube:ro
+      - ./data/unstructured_docs:/data/unstructured_docs:ro
+    healthcheck:
+      # no curl or wget in python:slim; without a healthcheck, up --wait returns before FastMCP listens
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8082), 2)"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # ---- Profile governance: OpenMetadata 2.1.1 (MySQL, Elasticsearch, migration, server) and Oxigraph.
+  # Lab-only credentials, never for production: every login password is "admin", the admin is admin@cslab.org.
+  # Exception: openmetadata_user keeps the password the om-mysql image creates it with (openmetadata_password).
+  # Needs about 6 GiB: stop the BI profiles first.
+  om-mysql:
+    image: docker.getcollate.io/openmetadata/db:2.1.1
+    profiles: ["governance"]
+    network_mode: host
+    command: "--sort_buffer_size=10M"
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+    healthcheck:
+      test: mysql --user=root --password=$$MYSQL_ROOT_PASSWORD --silent --execute "use openmetadata_db"
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  om-elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.3.0
+    profiles: ["governance"]
+    network_mode: host
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms1024m -Xmx1024m
+      - xpack.security.enabled=false
+    healthcheck:
+      test: "curl -s http://localhost:9200/_cluster/health?pretty | grep status | grep -qE 'green|yellow' || exit 1"
+      interval: 10s
+      timeout: 10s
+      retries: 30
+
+  om-migrate:
+    image: docker.getcollate.io/openmetadata/server:2.1.1
+    profiles: ["governance"]
+    network_mode: host
+    command: "./bootstrap/openmetadata-ops.sh migrate"
+    environment: &om-env
+      SERVER_PORT: "8585"
+      SERVER_ADMIN_PORT: "8586"
+      DB_HOST: localhost
+      DB_PORT: "3306"
+      DB_USER: openmetadata_user
+      DB_USER_PASSWORD: openmetadata_password
+      OM_DATABASE: openmetadata_db
+      DB_DRIVER_CLASS: com.mysql.cj.jdbc.Driver
+      DB_SCHEME: mysql
+      DB_PARAMS: allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      ELASTICSEARCH_HOST: localhost
+      ELASTICSEARCH_PORT: "9200"
+      SEARCH_TYPE: elasticsearch
+      SERVER_HOST_API_URL: http://localhost:8585/api
+      OPENMETADATA_HEAP_OPTS: -Xmx1G -Xms1G
+      # The bootstrap admin is <admin principal>@<principal domain>: admin@cslab.org, password admin
+      # (basic auth without SMTP). Deprecated in 2.1 but still read (OpenMetadata docs, basic auth, v2.1.x).
+      AUTHORIZER_ADMIN_PRINCIPALS: "[admin]"
+      AUTHORIZER_PRINCIPAL_DOMAIN: cslab.org
+    depends_on:
+      om-elasticsearch: {condition: service_healthy}
+      om-mysql: {condition: service_healthy}
+
+  om-server:
+    image: docker.getcollate.io/openmetadata/server:2.1.1
+    profiles: ["governance"]
+    network_mode: host
+    environment: *om-env
+    depends_on:
+      om-migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8586/healthcheck"]
+      interval: 10s
+      timeout: 10s
+      retries: 40
+
+  # One-shot ingestion (no Airflow): docker compose --profile governance-run run --rm om-ingest
+  om-ingest:
+    image: docker.getcollate.io/openmetadata/ingestion:2.1.1
+    profiles: ["governance-run"]
+    network_mode: host
+    entrypoint: ["sh", "/lab/governance/ingest.sh"]
+    environment:
+      PG_GLOBAL_PASSWORD: ${PG_GLOBAL_PASSWORD}
+    volumes:
+      - ./governance:/lab/governance:ro
+      - ./cube/model:/lab/cube/model:ro
+      - ./data:/data:ro
+      - ./output:/lab/output
+
+  oxigraph:
+    image: ghcr.io/oxigraph/oxigraph:0.5.13
+    profiles: ["governance"]
+    network_mode: host
+    command: ["serve", "--location", "/data", "--bind", "0.0.0.0:7878"]
+    volumes:
+      - oxigraph-data:/data
+
+  # Test runner: same image as the Streamlit app (pytest, requests, pyjwt, psycopg2, pandas).
+  tests:
+    <<: *app
+    profiles: ["data", "semantic", "semantic-preagg", "bi-superset", "bi-metabase", "bi-streamlit", "mcp-postgres", "mcp-cube", "mcp-contracts", "governance"]
+    working_dir: /lab
+    volumes:
+      - ./data:/data:ro
+      - ./streamlit:/lab/streamlit:ro
+      - ./examples:/lab/examples:ro
+      - ./tests:/lab/tests:ro
+      - ./metabase:/lab/metabase:ro
+      - ./dbt/project/osi:/lab/osi:ro
+      - ./scenario_a:/lab/scenario_a:ro
+      - ./cube/versions:/lab/cube/versions:ro
+      - ./cube/model:/lab/cube/model
+      - ./governance:/lab/governance:ro
+      - ./bench:/lab/bench:ro
+      - ./output:/lab/output
+
+volumes:
+  oxigraph-data:
+  pgdata:
+  cubestore-data:

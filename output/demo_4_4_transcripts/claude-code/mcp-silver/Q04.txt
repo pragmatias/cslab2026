@@ -1,0 +1,7 @@
+Le panier moyen net est d'environ **528,90 €**.
+
+Calcul : chiffre d'affaires net de 74 608 735,31 € (somme de `paid_amount` − `refunded_amount` au grain paiement, commandes annulées et de test interne exclues) divisé par 141 063 commandes nettes (ni annulées ni de test interne). C'est un ratio de sommes, conformément à la définition.
+
+Ma première requête combinée a dépassé le délai, j'ai donc lancé les deux agrégats séparément. Je n'ai pas vérifié les paiements orphelins.
+
+RÉPONSE: 528.90

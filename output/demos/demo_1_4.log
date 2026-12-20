@@ -1,0 +1,102 @@
+# ./demo.sh 1.4 --run, 2026-12-15T22:13:21Z
+
+# 1. Démarrer Cube (sans effet s'il tourne déjà)
+$ docker compose --profile semantic up -d --wait cube
+ Container cslab-postgres-1 Running 
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Waiting 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Healthy 
+
+# 2. Les parts des catégories et des pays, sans filtre puis sous filtre, face à truth.py
+$ docker compose --profile semantic run --rm -T tests python examples/demo_1_4_share_of_total.py
+ Container cslab-tests-run-7a35866d291d Creating 
+ Container cslab-tests-run-7a35866d291d Created 
+{
+  "categories": {
+    "truth": {
+      "apparel": "0.1695714234131569659979003042",
+      "electronics": "0.6033032399246365295100791287",
+      "home": "0.2271253366622065044920205671"
+    },
+    "unfiltered": {
+      "apparel": {
+        "items_gross_revenue": "13284962.70",
+        "revenue_share": "0.16957142341315696600",
+        "revenue_share_all_categories": "0.16957142341315696600"
+      },
+      "electronics": {
+        "items_gross_revenue": "47265399.31",
+        "revenue_share": "0.60330323992463652951",
+        "revenue_share_all_categories": "0.60330323992463652951"
+      },
+      "home": {
+        "items_gross_revenue": "17793986.54",
+        "revenue_share": "0.22712533666220650449",
+        "revenue_share_all_categories": "0.22712533666220650449"
+      }
+    },
+    "filter_category_electronics": {
+      "electronics": {
+        "items_gross_revenue": "47265399.31",
+        "revenue_share": "1.00000000000000000000",
+        "revenue_share_all_categories": "0.60330323992463652951"
+      }
+    }
+  },
+  "countries": {
+    "truth": {
+      "DE": "0.2458855465620142274999782462",
+      "ES": "0.1591620702409678736048796322",
+      "FR": "0.3970567460621388195462229180",
+      "US": "0.1978956371348790793489192037"
+    },
+    "unfiltered": {
+      "DE": {
+        "net_revenue": "18345209.66",
+        "net_revenue_share": "0.24588554656201422750",
+        "net_revenue_share_all_countries": "0.24588554656201422750"
+      },
+      "ES": {
+        "net_revenue": "11874880.77",
+        "net_revenue_share": "0.15916207024096787360",
+        "net_revenue_share_all_countries": "0.15916207024096787360"
+      },
+      "FR": {
+        "net_revenue": "29623901.67",
+        "net_revenue_share": "0.39705674606213881955",
+        "net_revenue_share_all_countries": "0.39705674606213881955"
+      },
+      "US": {
+        "net_revenue": "14764743.21",
+        "net_revenue_share": "0.19789563713487907935",
+        "net_revenue_share_all_countries": "0.19789563713487907935"
+      }
+    },
+    "filter_country_FR": {
+      "FR": {
+        "net_revenue": "29623901.67",
+        "net_revenue_share": "1.00000000000000000000",
+        "net_revenue_share_all_countries": "0.39705674606213881955"
+      }
+    }
+  }
+}
+
+# 3. Les tests de la démo (C73) : la part sous filtre, face à truth.py
+$ docker compose --profile semantic run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_1_4_share_of_total.py
+ Container cslab-tests-run-f9d1f373f77d Creating 
+ Container cslab-tests-run-f9d1f373f77d Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_demo_1_4_share_of_total.py::test_net_revenue_share_by_country_with_and_without_filter PASSED [ 50%]
+tests/test_demo_1_4_share_of_total.py::test_share_of_total_with_and_without_filter PASSED [100%]
+
+============================== 2 passed in 3.57s ===============================

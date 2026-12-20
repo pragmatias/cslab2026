@@ -1,0 +1,8 @@
+-- active_customers v2
+SELECT count(*) AS active_customers FROM (
+  SELECT customer_id FROM gold.fct_orders
+  WHERE NOT is_cancelled AND NOT is_internal_test
+    AND order_ts > TIMESTAMP '2026-11-30 23:59:59' - INTERVAL '90 days' AND order_ts <= TIMESTAMP '2026-11-30 23:59:59'
+  GROUP BY customer_id
+  HAVING count(*) >= 2 AND sum(paid_amount - refunded_amount) > 0
+) t

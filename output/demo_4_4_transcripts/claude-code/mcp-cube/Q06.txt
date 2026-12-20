@@ -1,0 +1,3 @@
+Le taux de marge brute global est d'environ **29,03 %**. Cube calcule la mesure `gross_margin_pct` comme la marge pondérée, soit sum(revenu − coût) / sum(revenu), sur l'ensemble des données, sans filtre.
+
+RÉPONSE: 29.03

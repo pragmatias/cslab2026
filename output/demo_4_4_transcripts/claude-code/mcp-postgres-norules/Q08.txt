@@ -1,0 +1,11 @@
+Il n'existe pas de statut « actif » dans la base. J'ai donc retenu cette définition : **un client est actif s'il a passé au moins une commande valide dans les 12 derniers mois**, à la date du 9 décembre 2026. Une commande valide n'est ni annulée ni une commande de test interne.
+
+Avec ce critère, on compte **39 344 clients actifs**, sur 50 000 clients dans `gold.dim_customers`.
+
+Autres lectures possibles :
+- **Clients ayant déjà passé une commande valide** (sans limite de temps) : 39 647.
+- **Actifs sur les 90 derniers jours** : 18 481.
+
+Si votre définition officielle diffère (par exemple une fenêtre de 6 mois ou la prise en compte des commandes annulées), je peux relancer le calcul.
+
+RÉPONSE: 39344

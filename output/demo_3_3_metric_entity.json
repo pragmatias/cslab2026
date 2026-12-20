@@ -1,0 +1,33 @@
+{
+  "create_status": 201,
+  "fields": [
+    "createdAt",
+    "createdBy",
+    "deleted",
+    "description",
+    "entityStatus",
+    "fullyQualifiedName",
+    "href",
+    "id",
+    "metricExpression",
+    "metricType",
+    "name",
+    "owners",
+    "provider",
+    "relatedMetrics",
+    "tags",
+    "unitOfMeasurement",
+    "updatedAt",
+    "updatedBy",
+    "version"
+  ],
+  "lineage_table_to_metric_body": "",
+  "lineage_table_to_metric_status": 200,
+  "metric_expression": {
+    "code": "count_distinct(customer_id) over non-cancelled orders",
+    "language": "SQL"
+  },
+  "upstream_nodes_read_back": [
+    "cslab_warehouse.warehouse.gold.fct_orders"
+  ]
+}

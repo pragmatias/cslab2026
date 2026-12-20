@@ -1,0 +1,16 @@
+{
+  "breaches_sparql": 8380,
+  "breaches_truth": 8380,
+  "by_sla_sparql": {
+    "SLA-24H": 4276,
+    "SLA-4H": 823,
+    "SLA-72H": 3281
+  },
+  "by_sla_truth": {
+    "SLA-24H": 4276,
+    "SLA-4H": 823,
+    "SLA-72H": 3281
+  },
+  "checked_by_truth": 11876,
+  "same_orders": true
+}

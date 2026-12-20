@@ -1,0 +1,5 @@
+Le revenu de livraison total (frais de port facturés, hors commandes annulées et tests internes) est de **98 911,40 €**.
+
+Je me suis appuyé sur la mesure `commerce_metrics.shipping_revenue` du cube, sans filtre supplémentaire ni vérification croisée.
+
+RÉPONSE: 98911.40

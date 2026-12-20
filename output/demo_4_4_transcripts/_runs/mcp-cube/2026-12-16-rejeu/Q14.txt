@@ -1,0 +1,8 @@
+Je ne peux pas répondre à cette question avec la vue `commerce_metrics` telle qu'elle est exposée.
+
+- **Pas de dimension produit** : la vue n'a ni nom de produit ni identifiant produit. Les dimensions disponibles sont la date de commande, le pays, le canal d'acquisition, le statut, le mode de paiement, la catégorie, le coût unitaire et l'e-mail client.
+- **Pas de mesure de quantité** : la seule mesure liée aux articles est `items_gross_revenue` (quantité × prix unitaire), qui est un chiffre d'affaires et non un nombre d'unités vendues.
+
+Pour obtenir ce classement, il faudrait une vue qui expose les lignes de commande avec le nom du produit et la quantité. Si vous me indiquez une autre vue ou un autre jeu de données, je peux refaire la requête.
+
+RÉPONSE: null

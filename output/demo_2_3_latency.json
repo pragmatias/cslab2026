@@ -1,0 +1,43 @@
+{
+  "query": "net_revenue by country and month over a variable month range",
+  "volume": {
+    "orders": 150000,
+    "payments": 195000,
+    "period": [
+      "2025-12-01",
+      "2026-11-30"
+    ]
+  },
+  "iterations": 20,
+  "warmup_excluded": 1,
+  "machine": {
+    "cpu": 16,
+    "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41"
+  },
+  "pre_aggregations_used": {
+    "cube_without_preagg": [],
+    "cube_with_rollup": [
+      "prod_pre_aggregations.orders_net_by_month_country"
+    ]
+  },
+  "results": {
+    "sql_gold": {
+      "median_ms": 37.6,
+      "min_ms": 18.3,
+      "p95_ms": 54.5,
+      "max_ms": 60.4
+    },
+    "cube_without_preagg": {
+      "median_ms": 73.3,
+      "min_ms": 45.9,
+      "p95_ms": 96.0,
+      "max_ms": 101.4
+    },
+    "cube_with_rollup": {
+      "median_ms": 36.0,
+      "min_ms": 33.1,
+      "p95_ms": 61.2,
+      "max_ms": 73.9
+    }
+  }
+}

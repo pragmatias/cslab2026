@@ -1,0 +1,7 @@
+Le jour qui compte le plus de commandes nettes est le lundi, avec 20 616 commandes nettes sur la période du 1er décembre 2025 au 30 novembre 2026.
+
+Les totaux par jour sont : lundi 20 616, mercredi 20 072, vendredi 20 234, samedi 20 234, dimanche 20 208, mardi 19 942, jeudi 19 757. L'écart avec le mercredi est faible (544 commandes).
+
+Cet écart tient à la fin novembre 2026, où les volumes passent d'environ 380 à plus de 600 commandes par jour (du 20 au 30 novembre). Hors de cette fenêtre, le mercredi devient en tête (19 447 contre 19 313 pour le lundi). Les totaux sont des sommes faites à la main à partir des comptages journaliers, car je n'ai pas d'outil de calcul ici. Le jour le plus fort est donc le lundi, mais la réponse dépend de la prise en compte de cette hausse.
+
+RÉPONSE: "lundi"

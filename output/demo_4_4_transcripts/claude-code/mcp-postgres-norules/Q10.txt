@@ -1,0 +1,5 @@
+La France représente **39,71 %** du chiffre d'affaires net, soit environ 29,62 M€ sur un total d'environ 74,6 M€.
+
+Source : `gold.daily_sales`, somme de `net_revenue` par `country` sur toutes les dates et tous les canaux. La table étant déjà agrégée, je n'ai pas pu écarter les commandes annulées ou de test, qui sont signalées dans `fct_orders`. Les autres pays sont l'Allemagne (24,59 %), les États-Unis (19,79 %) et l'Espagne (15,92 %).
+
+RÉPONSE: 39.71

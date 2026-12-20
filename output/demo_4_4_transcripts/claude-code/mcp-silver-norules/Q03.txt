@@ -1,0 +1,11 @@
+Le chiffre d'affaires net total est d'environ **74 608 735,31 €**.
+
+**Calcul :** somme des montants payés moins les montants remboursés, sur les commandes non annulées et hors tests internes (`silver.stg_payments` joint à `silver.stg_orders`).
+
+- Montant payé : 78 443 259,95 €
+- Montant remboursé : − 3 834 524,64 €
+- Total net : 74 608 735,31 €
+
+**Choix à confirmer :** le montant payé inclut les frais de livraison (98 911,40 € sur ce périmètre). Hors livraison, le net est de **74 509 823,91 €** (lignes de commande 78 344 348,55 € moins remboursements). J'ai retenu la version incluant la livraison car elle correspond aux encaissements nets. Les données ne mentionnent pas de TVA, donc je n'ai pas pu vérifier si les montants sont HT ou TTC. La base ne contient pas de colonne de devise ; je suppose des euros, comme indiqué dans la question.
+
+RÉPONSE: 74608735.31

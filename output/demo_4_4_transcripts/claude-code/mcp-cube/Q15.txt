@@ -1,0 +1,9 @@
+Je ne peux pas calculer le nombre exact de paiements en remboursement partiel avec cette vue.
+
+- **Il manque une mesure au grain paiement.** `commerce_metrics` n'expose ni identifiant de paiement ni mesure de comptage de paiements. `net_order_count` compte des commandes, pas des paiements. `collected_amount` et `net_revenue` sont agrégés et ne permettent pas de comparer le montant remboursé de chaque paiement à son montant payé.
+- **Ce que j'ai pu vérifier :** les montants agrégés par statut et moyen de paiement. Les lignes `partial_refund` ont un `net_revenue` inférieur au `collected_amount` (par exemple carte : 3 388 491,41 payé pour 3 075 197,47 net). Les lignes `completed` ont l'égalité des deux. Cela confirme que des remboursements partiels existent, sans donner leur nombre.
+- **Proxy disponible :** 11 876 commandes ont le statut `partial_refund`. Ce n'est pas la réponse demandée : une commande peut avoir plusieurs paiements, et le statut de commande ne garantit pas que chaque paiement soit partiellement remboursé.
+
+Pour obtenir le chiffre exact, il faut une requête sur la table de paiements source (ou une vue au grain paiement) avec le montant payé et le montant remboursé par paiement, puis le compte des lignes où `0 < remboursé < payé`.
+
+RÉPONSE: 11876

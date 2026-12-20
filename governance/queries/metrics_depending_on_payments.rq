@@ -1,0 +1,9 @@
+# C63 - which metrics depend on the payments cube, directly or through another metric?
+PREFIX s: <https://cslab.example/onto#>
+PREFIX cube: <https://cslab.example/data/cube/>
+SELECT DISTINCT ?metric
+WHERE {
+  ?metric s:dependsOn* ?base .
+  ?base s:definedIn cube:payments .
+}
+ORDER BY ?metric

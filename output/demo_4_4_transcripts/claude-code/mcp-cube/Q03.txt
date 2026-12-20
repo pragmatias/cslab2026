@@ -1,0 +1,5 @@
+Le chiffre d'affaires net total est d'environ **74 608 735,31 €**.
+
+Il s'agit du montant payé moins les remboursements, hors commandes de test internes, sans aucun filtre sur le pays ni sur la période. La description de la mesure ne précise pas la devise ; je considère qu'il s'agit d'euros, comme demandé.
+
+RÉPONSE: 74608735.31

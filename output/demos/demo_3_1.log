@@ -1,0 +1,78 @@
+# ./demo.sh 3.1 --run, 2026-12-16T07:52:22Z
+
+# 1. Démarrer Cube, Streamlit et DBHub (sans effet s'ils tournent déjà)
+$ docker compose --profile semantic --profile bi-streamlit --profile mcp-postgres up -d --wait cube streamlit dbhub
+ Container cslab-cube-1 Running 
+ Container cslab-postgres-1 Running 
+ Container cslab-streamlit-1 Running 
+ Container cslab-dbhub-1 Creating 
+ Container cslab-dbhub-1 Created 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-dbhub-1 Starting 
+ Container cslab-dbhub-1 Started 
+ Container cslab-postgres-1 Waiting 
+ Container cslab-streamlit-1 Waiting 
+ Container cslab-cube-1 Waiting 
+ Container cslab-dbhub-1 Waiting 
+ Container cslab-dbhub-1 Healthy 
+ Container cslab-postgres-1 Healthy 
+ Container cslab-cube-1 Healthy 
+ Container cslab-streamlit-1 Healthy 
+
+# 2. Scénario A : la gold lue en role_manager_fr, sans filtre dans la requête ; le coût unitaire ; la vue masquée
+$ printf '%s\n' "SELECT country, count(*) FROM gold.fct_orders GROUP BY country;" "SELECT unit_cost FROM gold.fct_order_items LIMIT 1;" "SELECT customer_email, count(*) FROM gold.v_customers_masked GROUP BY 1;" | docker compose exec -T postgres sh -c 'PGPASSWORD="$PG_MANAGER_FR_PASSWORD" psql -h localhost -U role_manager_fr -d warehouse -e'
+SELECT country, count(*) FROM gold.fct_orders GROUP BY country;
+ country | count 
+---------+-------
+ FR      | 59522
+(1 row)
+
+SELECT unit_cost FROM gold.fct_order_items LIMIT 1;
+ERROR:  permission denied for table fct_order_items
+SELECT customer_email, count(*) FROM gold.v_customers_masked GROUP BY 1;
+ customer_email | count 
+----------------+-------
+ ***@redacted   | 19965
+(1 row)
+
+
+# 3. Scénario B : les commandes nettes par pays, demandées à Cube avec le jeton manager_fr, puis le coût unitaire
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token('manager_fr'))") && curl -s -G -H "Authorization: $TOKEN" http://localhost:4000/cubejs-api/v1/load --data-urlencode 'query={"measures": ["commerce_metrics.net_order_count"], "dimensions": ["commerce_metrics.country"]}' | jq '.data // .'
+ Container cslab-tests-run-4df00c4196d6 Creating 
+ Container cslab-tests-run-4df00c4196d6 Created 
+[
+  {
+    "commerce_metrics.country": "FR",
+    "commerce_metrics.net_order_count": "56022"
+  }
+]
+$ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import clients; print(clients.cube_token('manager_fr'))") && curl -s -G -H "Authorization: $TOKEN" http://localhost:4000/cubejs-api/v1/load --data-urlencode 'query={"dimensions": ["commerce_metrics.unit_cost"], "limit": 1}' | jq '{error}'
+ Container cslab-tests-run-1786eaddd209 Creating 
+ Container cslab-tests-run-1786eaddd209 Created 
+{
+  "error": "Error: You requested hidden member: 'commerce_metrics.unit_cost'. Please make it visible using `public: true`. Please note primaryKey fields are `public: false` by default: https://docs.cube.dev/reference/data-modeling/joins#setting-a-primary-key."
+}
+
+# 4. Un DELETE envoyé à DBHub par le protocole MCP : garde-fou actif, puis garde-fou coupé (PostgreSQL refuse)
+$ for tool in execute_sql_gold_ro execute_sql_gold_open; do curl -s http://localhost:8080/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' --data "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"$tool\", \"arguments\": {\"sql\": \"delete from gold.fct_orders\"}}}" | sed -n 's/^data: //p' | jq -r '.result.content[0].text' | jq -c "{tool: \"$tool\", success, code, error}"; done
+{"tool":"execute_sql_gold_ro","success":false,"code":"READONLY_VIOLATION","error":"Read-only mode is enabled. Only the following SQL operations are allowed: select, with, values, table, explain, show"}
+{"tool":"execute_sql_gold_open","success":false,"code":"EXECUTION_ERROR","error":"permission denied for table fct_orders"}
+
+# 5. Les quatre tests de la démo : sécurité par ligne de PostgreSQL, politique d'accès de Cube, DBHub, profils Streamlit
+$ docker compose --profile semantic --profile mcp-postgres run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_3_1_rls_postgres.py tests/test_demo_3_1_access_policy.py tests/test_demo_3_1_dbhub_readonly.py tests/test_demo_3_1_streamlit_profiles.py
+ Container cslab-tests-run-cda3d773d03d Creating 
+ Container cslab-tests-run-cda3d773d03d Created 
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /lab
+plugins: anyio-4.16.0
+collecting ... collected 5 items
+
+tests/test_demo_3_1_rls_postgres.py::test_manager_fr_sees_only_fr_and_no_cost_column PASSED [ 20%]
+tests/test_demo_3_1_rls_postgres.py::test_view_without_security_invoker_bypasses_rls PASSED [ 40%]
+tests/test_demo_3_1_access_policy.py::test_access_policy_rest_and_sql_api PASSED [ 60%]
+tests/test_demo_3_1_dbhub_readonly.py::test_readonly_guardrail_and_postgres_second_layer PASSED [ 80%]
+tests/test_demo_3_1_streamlit_profiles.py::test_streamlit_profiles_read_with_their_identity PASSED [100%]
+
+============================== 5 passed in 10.22s ==============================

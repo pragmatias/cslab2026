@@ -1,0 +1,10 @@
+La France représente **39,71 %** du chiffre d'affaires net.
+
+- **Périmètre :** paiements hors annulés et hors commandes de test internes, au grain paiement comme le prévoit la définition de la mesure.
+- **Numérateur :** CA net France = 29 623 901,67 €.
+- **Dénominateur :** CA net tous pays = 74 608 735,31 €.
+- **Pays :** `fct_payments.country` ne contient que FR, DE, US et ES, sans valeur nulle.
+
+Je n'ai pas recoupé le pays de `fct_orders` avec celui des paiements. Si les deux pouvaient diverger, le résultat pourrait changer légèrement.
+
+RÉPONSE: 39.71

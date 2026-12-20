@@ -1,0 +1,5 @@
+Le panier moyen net est d'environ **528,90 €** : 74 608 735,31 € de chiffre d'affaires net divisés par 141 063 commandes nettes.
+
+Le chiffre d'affaires net est la somme de (`paid_amount` − `refunded_amount`) au grain paiement, avec les commandes de test internes exclues. Le nombre de commandes nettes compte les commandes ni annulées ni de test. Le filtre sur les commandes annulées ne change rien au total : il donne le même chiffre avec ou sans lui.
+
+RÉPONSE: 528.90

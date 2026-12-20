@@ -1,0 +1,70 @@
+# Grain: one row per order (gold.fct_orders). Every rule on orders is written here, once.
+cubes:
+  - name: orders
+    sql_table: gold.fct_orders
+
+    joins:
+      - name: customers
+        sql: "{CUBE}.customer_id = {customers.customer_id}"
+        relationship: many_to_one
+      - name: payments
+        sql: "{CUBE}.order_id = {payments.order_id}"
+        relationship: one_to_many
+      - name: order_items
+        sql: "{CUBE}.order_id = {order_items.order_id}"
+        relationship: one_to_many
+
+    dimensions:
+      - name: order_id
+        sql: order_id
+        type: string
+        primary_key: true
+      - name: country
+        sql: country
+        type: string
+      - name: acquisition_channel
+        sql: acquisition_channel
+        type: string
+      - name: status
+        sql: status
+        type: string
+      - name: order_ts
+        sql: order_ts
+        type: time
+
+    measures:
+      # region: shipping_revenue
+      - name: shipping_revenue
+        description: Shipping charged, summed at the order grain; cancelled and internal test orders excluded.
+        type: sum
+        sql: shipping_amount
+        filters:
+          - sql: "NOT {CUBE}.is_cancelled AND NOT {CUBE}.is_internal_test"
+      # endregion: shipping_revenue
+      # region: net_order_count
+      - name: net_order_count
+        description: Orders neither cancelled nor internal tests.
+        type: count
+        filters:
+          - sql: "NOT {CUBE}.is_cancelled AND NOT {CUBE}.is_internal_test"
+      # endregion: net_order_count
+      # region: aov_net
+      - name: aov_net
+        description: Net average order value = net revenue / net orders (ratio of sums, never an average of averages).
+        type: number
+        sql: "1.0 * {payments.net_revenue} / NULLIF({net_order_count}, 0)"
+      # endregion: aov_net
+
+{% if env_var('CSLAB_PREAGG', 'off') == 'on' %}
+    # region: pre_aggregation
+    # Only with the semantic-preagg profile (CSLAB_PREAGG=on): the same model, plus one rollup.
+    pre_aggregations:
+      - name: net_by_month_country
+        measures: [net_order_count, shipping_revenue, payments.net_revenue]
+        dimensions: [country]
+        time_dimension: order_ts
+        granularity: month
+        refresh_key:
+          every: 1 hour
+    # endregion: pre_aggregation
+{% endif %}

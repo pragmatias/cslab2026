@@ -1,0 +1,5 @@
+Le lundi compte le plus de commandes nettes, avec 20 616 commandes sur l'ensemble de l'historique. Le vendredi et le samedi suivent avec 20 234 chacun.
+
+Le calcul porte sur `gold.fct_orders` à partir de `order_date`, en excluant les commandes annulées et les commandes de test internes. Je n'ai appliqué aucun filtre de période.
+
+RÉPONSE: "lundi"

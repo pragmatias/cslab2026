@@ -1,0 +1,9 @@
+Le taux de marge brute pondéré (somme(revenu − coût) / somme(revenu)) par catégorie, en pourcentage :
+
+| Catégorie | Taux de marge brute |
+|---|---|
+| apparel | 53,49 % |
+| home | 41,94 % |
+| electronics | 17,30 % |
+
+RÉPONSE: {"apparel": 53.49, "home": 41.94, "electronics": 17.30}

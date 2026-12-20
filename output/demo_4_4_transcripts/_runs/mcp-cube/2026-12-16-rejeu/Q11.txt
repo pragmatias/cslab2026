@@ -1,0 +1,8 @@
+Je ne peux pas répondre à cette question avec la vue `commerce_metrics`, car elle n'expose pas la date du premier paiement.
+
+- **Ce que la vue contient :** `order_ts` (date de commande), `status`, `payment_method`, `country`, `category`, `acquisition_channel`, et les mesures `net_order_count` et `collected_amount`. `collected_amount` est au grain du paiement, mais sans horodatage de paiement.
+- **Vérification :** une requête sur `commerce_metrics.payment_ts` renvoie `'payment_ts' not found`. Aucun autre champ de la vue ne porte cette information.
+
+Il faudrait une colonne d'horodatage de paiement (par exemple `payment_ts` ou `paid_at`) dans la vue, ou accès à la table source des paiements. Avec cette colonne, le calcul serait : commandes non annulées et non test, dont la date du premier paiement dépasse la date de commande de plus de 48 heures.
+
+RÉPONSE: null

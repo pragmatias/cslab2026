@@ -1,0 +1,3 @@
+Nous avons **9 650 clients actifs**. Cette métrique suit la définition v1 : au moins une commande non annulée sur les 30 derniers jours.
+
+RÉPONSE: 9650

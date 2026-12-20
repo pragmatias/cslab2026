@@ -1,0 +1,9 @@
+{
+  "truth": "74608735.31",
+  "superset": "74608735.31",
+  "metabase": "74608735.31",
+  "rejected": {
+    "cube_global": "connection to server at \"localhost\" (127.0.0.1), port 15432 failed: FATAL:  password authentication failed for user \"cube_global\"",
+    "unknown_user": "connection to server at \"localhost\" (127.0.0.1), port 15432 failed: FATAL:  password authentication failed for user \"unknown_user\""
+  }
+}
