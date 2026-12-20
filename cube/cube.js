@@ -10,7 +10,7 @@ const SQL_USERS = {
 const fs = require('fs');
 const path = require('path');
 // A version string that changes when a model file changes: Cube recompiles the model on the next
-// request instead of at the next restart (used by the propagation test, C72).
+// request instead of at the next restart (used by the propagation test, demo 3.2).
 // region: schema_version
 const modelVersion = () => {
   const dir = '/cube/conf/model';

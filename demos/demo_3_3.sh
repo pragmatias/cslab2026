@@ -1,6 +1,5 @@
 #@ titre: Démo 3.3 - Le catalogue OpenMetadata
 #@ question: OpenMetadata 2.1.1 ingère-t-il les artefacts de dbt-core 1.12.8 (tables, lignage, descriptions, propriétaire, tests) ? Peut-il porter les métriques de la couche ?
-#@ claims: C61, C62
 #@ prérequis: ./demo.sh governance (OpenMetadata, Oxigraph, ingestion et projection) ; curl et jq sur l'hôte
 #@ services: postgres, cube, om-server (avec om-mysql et om-elasticsearch), oxigraph
 #@ en-service: om-server oxigraph cube

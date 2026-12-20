@@ -1,4 +1,4 @@
-"""C25 - A non-additive ratio averaged over a daily gold table drifts from the global ratio;
+"""Demo 1.3 - A non-additive ratio averaged over a daily gold table drifts from the global ratio;
 Cube returns the global ratio under each filter (none, country, category, channel, period).
 
 The average of the daily rows is what a dashboard does with AVG() on gold.daily_sales

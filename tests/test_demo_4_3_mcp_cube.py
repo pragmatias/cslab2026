@@ -1,4 +1,4 @@
-"""C07: an agent reaches the governed metrics through Cube's REST API (MCP Cube) without writing or
+"""Demo 4.3 - an agent reaches the governed metrics through Cube's REST API (MCP Cube) without writing or
 rewriting any SQL. The server exposes two tools and no SQL tool; the ten governed questions of the
 bench (bench/questions.py) are answered by queries made only of member references; each answer equals
 the ground truth; and the members the five exploratory questions need are not in the view."""

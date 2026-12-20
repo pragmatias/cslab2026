@@ -1,4 +1,4 @@
-"""C61 - Does OpenMetadata 2.1.1 (documented for dbt 1.2 to 1.9) ingest the artefacts of dbt-core 1.12.8?
+"""Demo 3.3 - Does OpenMetadata 2.1.1 (documented for dbt 1.2 to 1.9) ingest the artefacts of dbt-core 1.12.8?
 
 The ingestion itself is run before the tests (docker compose --profile governance-run run --rm om-ingest,
 see validate.sh). The test reads its exit codes, then queries the catalogue: the gold tables found, the

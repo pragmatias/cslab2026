@@ -1,4 +1,4 @@
-"""C62 - Can the semantic layer's metrics be registered in OpenMetadata, and linked to the tables they read?
+"""Demo 3.3 - Can the semantic layer's metrics be registered in OpenMetadata, and linked to the tables they read?
 
 A Metric entity is created through the REST API (POST /api/v1/metrics) and read back. The test records
 the fields the entity carries, and whether the API accepts a lineage edge from a gold table to the metric.

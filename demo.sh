@@ -2,7 +2,7 @@
 # The demos of the cslab lab, run from its root. Each demo is a file in demos/: a card (#@ lines)
 # and the commands the article shows, in "# region:" blocks.
 #   ./demo.sh                  the demos, then the validation commands
-#   ./demo.sh 1.1              the card of one demo: question, claims, services, access, output, commands, validation
+#   ./demo.sh 1.1              the card of one demo: question, services, access, output, commands, validation
 #   ./demo.sh 1.1 --run        runs the commands of the card one after the other and keeps what they print
 #                              in output/demos/demo_1_1.log ("$ command", then its output)
 #   ./demo.sh setup | stop | reset   prepare the warehouse and the tools of part 1 | stop | stop and drop the volumes
@@ -41,9 +41,9 @@ steps() {
 card() {
   f=$1
   echo "== $(field "$f" titre)"
-  for k in question claims prérequis services accès sortie; do
+  for k in question prérequis services accès sortie; do
     case "$k" in
-      question) label="Question  " ;; claims) label="Claims    " ;; prérequis) label="Prérequis " ;;
+      question) label="Question  " ;; prérequis) label="Prérequis " ;;
       services) label="Services  " ;; accès) label="Accès     " ;; sortie) label="Sortie    " ;;
     esac
     field "$f" "$k" | while IFS= read -r v; do echo "   $label $v"; done

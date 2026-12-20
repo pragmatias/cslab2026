@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Human arm of the contract bench (C75): the 5 questions of bench/contracts.py, one session per question,
+# Human arm of the contract bench (demo 4.5): the 5 questions of bench/contracts.py, one session per question,
 # in an empty working directory, against the MCP contracts server (profile mcp-contracts, port 8082).
 # Usage (from the lab root, the server up):  [MODEL=<model>] bench/run_contracts.sh claude-code
 #   MODEL is a Claude Code model name, claude-haiku-5-5 by default. Claude Code is the only client (2026-12-16).

@@ -1,6 +1,5 @@
 #@ titre: Démo 3.1 - Où écrire la règle d'accès
 #@ question: le profil manager FR ne voit-il que la France, sans le coût unitaire et avec l'e-mail masqué, quand la règle est dans PostgreSQL (scénario A) puis dans Cube (scénario B) ? Le garde-fou readonly de DBHub suffit-il à empêcher une écriture ?
-#@ claims: C69, C70, C71
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt) ; curl et jq sur l'hôte
 #@ services: postgres, cube, streamlit, dbhub
 #@ accès: PostgreSQL - localhost:5432, base warehouse - role_manager_fr ou role_global, mots de passe dans .env

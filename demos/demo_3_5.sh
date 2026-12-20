@@ -1,6 +1,5 @@
 #@ titre: Démo 3.5 - Projeter la couche dans RDF
 #@ question: une requête SPARQL sur le modèle Cube projeté dit-elle quelles métriques dépendent des paiements, comme Cube lui-même ? Trouve-t-elle les remboursements partiels qui dépassent le plafond écrit dans le contrat ?
-#@ claims: C63, C68
 #@ prérequis: ./demo.sh governance (Cube, Oxigraph et la projection) ; curl et jq sur l'hôte
 #@ services: postgres, cube, oxigraph
 #@ en-service: cube oxigraph

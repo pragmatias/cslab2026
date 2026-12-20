@@ -1,4 +1,4 @@
-"""Demo 1.1: replays the illustrative example examples/demo_1_1_divergence.py (no claim).
+"""Demo 1.1: replays the illustrative example examples/demo_1_1_divergence.py.
 It must run, write its output, and every naive query must miss the reference pair."""
 import demo_1_1_divergence
 

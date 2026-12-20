@@ -1,6 +1,5 @@
 #@ titre: Démo 1.5 - Superset et Metabase lisent Cube comme une base
 #@ question: deux outils de BI branchés sur la SQL API de Cube, comme sur une base PostgreSQL, rendent-ils la vérité terrain ? Que répond Cube à une connexion refusée ?
-#@ claims: C56
 #@ prérequis: ./demo.sh setup (entrepôt, Cube, Superset, Metabase)
 #@ services: postgres, cube, superset, metabase
 #@ accès: Superset - http://localhost:8088 - admin / admin

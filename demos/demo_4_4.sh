@@ -1,6 +1,5 @@
 #@ titre: Démo 4.4 - Le banc de quinze questions
 #@ question: Claude Code, piloté par l'humain, répond-il juste aux quinze questions du banc par DBHub (SQL sur la gold ou la silver) et par le serveur MCP Cube ?
-#@ claims: C64, C76, C77
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt) ; jq sur l'hôte ; pour rejouer une session : Claude Code sur l'hôte, un modèle, le serveur du bras démarré
 #@ services: postgres (notation) ; dbhub ou cube et mcp-cube (sessions)
 #@ accès: transcriptions déposées par l'humain - output/demo_4_4_transcripts/claude-code/<bras>/Qnn.txt ; autres exécutions d'un bras - output/demo_4_4_transcripts/_runs/<bras>/<exécution>/Qnn.txt ; sessions rejouées - output/replay/demo_4_4/<bras>/Qnn.txt ; protocole - bench/PROTOCOL.md

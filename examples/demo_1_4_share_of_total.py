@@ -5,7 +5,7 @@ total is computed once over the query's scope. A filter on the split dimension f
 too, and the share becomes 1.0, unless the measure excludes the filter from the total
 (filter: exclude). Two shares: the categories' share of items_gross_revenue (line grain) and the
 countries' share of net_revenue (payment grain). Each is read without filter, then with a filter on
-its dimension, and set next to tests/truth.py. Replayed by tests/test_demo_1_4_share_of_total.py (C73).
+its dimension, and set next to tests/truth.py. Replayed by tests/test_demo_1_4_share_of_total.py.
 """
 import json
 from decimal import Decimal

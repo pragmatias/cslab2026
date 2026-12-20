@@ -1,6 +1,5 @@
 #@ titre: Démo 1.2 - La règle écrite une fois dans Cube
 #@ question: une même requête SQL, envoyée par deux utilisateurs de la SQL API, rend-elle la vérité terrain de son périmètre ?
-#@ claims: aucun en propre (la concordance des huit chemins est C06, la politique d'accès C70)
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt)
 #@ services: postgres, cube
 #@ accès: Cube, SQL API - localhost:15432, base cube - cube_global ou cube_manager_fr, mots de passe dans .env

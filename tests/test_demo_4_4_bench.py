@@ -1,4 +1,4 @@
-"""C64: the bench of part 04 (15 questions, MCP servers, one pilot: the human drives Claude Code).
+"""Demo 4.4 - the bench of part 04 (15 questions, MCP servers, one pilot: the human drives Claude Code).
 
 The protocol itself (questions, ground truth, reference SQL, naive join) is checked by demo 4.1,
 tests/test_demo_4_1_protocol.py. Three tests here. The first scores the transcripts the human deposits in
@@ -50,7 +50,7 @@ NAIVE_Q09_SILVER = """select sum(p.paid_amount - p.refunded_amount)
 
 def test_transcripts_are_scored(output_dir):
     if not TRANSCRIPTS.exists():
-        pytest.skip("no transcript deposited yet: C64 stays 'à prouver'")
+        pytest.skip("no transcript deposited yet")
     record = {s: score.score(TRANSCRIPTS / s) for s in SERVERS if (TRANSCRIPTS / s).exists()}
     assert record, "output/demo_4_4_transcripts/claude-code/ exists but holds no server folder"
     missing = [(s, q) for s, r in record.items() for q, v in r.items() if not v["transcript"]]

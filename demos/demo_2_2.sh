@@ -1,6 +1,5 @@
 #@ titre: Démo 2.2 - Pièges de jointure : trois grains, une question
 #@ question: trois montants de trois grains (lignes, commandes, paiements), croisés par catégorie et moyen de paiement : la jointure naïve et Cube rendent-ils la vérité terrain ?
-#@ claims: C57
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt) ; curl et jq sur l'hôte
 #@ services: postgres, cube
 #@ accès: PostgreSQL - localhost:5432, base warehouse, rôle role_global (mot de passe dans .env)

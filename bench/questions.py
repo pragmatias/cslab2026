@@ -1,4 +1,4 @@
-"""The 15 questions of the bench (claim C64), fixed before any execution.
+"""The 15 questions of the bench (demo 4.4), fixed before any execution.
 
 Q01-Q10 are governed (the model carries the business rule); Q11-Q15 are exploratory (outside the
 model exposed by Cube). Two of the governed ones (SIMPLE) are single-table, join-free questions:

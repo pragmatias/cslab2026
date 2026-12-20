@@ -12,7 +12,7 @@ Nothing here aims at a given metric value, but the baskets are not homogeneous, 
 shop: the quantity per line depends on the country (QTY_WEIGHTS), the acquisition channel
 (referral +1 unit, paid_search single unit) and the end-of-November promotion (small impulse
 baskets). Those three assumptions are the generator's, chosen before any measure: the size of the
-drift of an average of ratios (examples/demo_1_3_average_of_averages.py, C25) is a consequence of them, not a finding about
+drift of an average of ratios (examples/demo_1_3_average_of_averages.py) is a consequence of them, not a finding about
 real shops. Prices and refunds are drawn from fixed laws, and the tests read whatever comes out.
 """
 import csv

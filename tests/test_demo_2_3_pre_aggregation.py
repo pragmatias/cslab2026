@@ -1,4 +1,4 @@
-"""C59 - A query covered by a `rollup` pre-aggregation is served by it; in rollup-only mode an uncovered query fails.
+"""Demo 2.3 - A query covered by a `rollup` pre-aggregation is served by it; in rollup-only mode an uncovered query fails.
 
 Three Cube instances on the same model are involved (profile semantic-preagg):
   cube-preagg       :4001  API + refresh worker, builds the rollups, falls back to PostgreSQL when a query is not covered

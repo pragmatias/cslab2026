@@ -1,11 +1,11 @@
-"""C69, C70 - the Streamlit app reads with the identity of its profile, on all three paths.
+"""Demo 3.1 - the Streamlit app reads with the identity of its profile, on all three paths.
 
 2 profiles (global, manager_fr) x 3 paths (SQL on gold, Cube SQL API, Cube REST) x 3 country choices
 ((tous), FR, DE) = 18 cells, run headless with streamlit.testing. Each cell is compared with
 tests/truth.py (the raw files), never with another query:
   - global: the chosen country, or every country;
-  - manager_fr: FR whatever is chosen, except DE, which must come back empty ("-"): PostgreSQL RLS (C69)
-    in mode 1, Cube's access_policy (C70) in modes 2 and 3, combined with the user's own filter.
+  - manager_fr: FR whatever is chosen, except DE, which must come back empty ("-"): PostgreSQL RLS
+    in mode 1, Cube's access_policy in modes 2 and 3, combined with the user's own filter.
 The identity shown under the metrics must be the profile's (role, Cube SQL user, JWT payload).
 Every cell is written to output/demo_3_1_streamlit_profiles.json; the assertions come after the record.
 """

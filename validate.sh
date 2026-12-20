@@ -1,13 +1,13 @@
 #!/bin/sh
 # The one validation command of the cslab lab, run from its root.
-#   ./validate.sh            every claim (default, same as ./validate.sh all)
+#   ./validate.sh            every demo (default, same as ./validate.sh all)
 #   ./validate.sh 2          the demos of one part (1 to 4)
 #   ./validate.sh 1.3        one demo (1.1 to 4.5)
 #   ./validate.sh --list     the demos and the tests each one runs
 #   add --keep after the target to leave the services up at the end and open the tools by hand.
 # From scratch every time: the Postgres volume is dropped, the dataset regenerated, gold rebuilt.
 # A part or a demo starts only the services its tests need.
-# Exit code 0 only if every selected test passes, i.e. every selected claim is in its expected state.
+# Exit code 0 only if every selected test passes.
 set -eu
 cd "$(dirname "$0")"
 P="--profile data --profile semantic --profile semantic-preagg --profile bi-superset --profile bi-metabase --profile bi-streamlit --profile mcp-postgres --profile mcp-cube --profile mcp-contracts --profile governance --profile governance-run"
@@ -118,7 +118,7 @@ else
     SERVICES="$SERVICES $(services_for "$t")"
   done
   SERVICES="$(uniq_words $SERVICES)"
-  # Before governance, everything but Cube stops (C63 asks Cube).
+  # Before governance, everything but Cube stops (demo 3.5 asks Cube).
   STOP="$(printf '%s\n' $SERVICES | awk 'NF && $0 != "cube"' | tr '\n' ' ')"
   echo "== target $TARGET: postgres $SERVICES"
   echo "   tests: $NONGOV $GOVSEL"

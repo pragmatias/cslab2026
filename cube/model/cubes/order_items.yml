@@ -38,7 +38,7 @@ cubes:
         type: number
         sql: "1.0 * ({items_gross_revenue} - {items_cost}) / NULLIF({items_gross_revenue}, 0)"
       # endregion: gross_margin_pct
-      # The share measures carry no description on purpose: the bench (C64) ran on this model,
+      # The share measures carry no description on purpose: the bench (demo 4.4) ran on this model,
       # and tests/test_demo_4_2_mcp_server.py checks it.
       # region: revenue_share
       - name: items_gross_revenue_total

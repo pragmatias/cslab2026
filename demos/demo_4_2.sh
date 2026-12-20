@@ -1,6 +1,5 @@
 #@ titre: Démo 4.2 - Un serveur MCP à deux outils, sans SQL
 #@ question: le serveur MCP du lab n'expose-t-il que cube_meta et cube_load, sans SQL ni identité en argument, relaie-t-il les descriptions du modèle Cube et répond-il sous le profil qu'il tient de son environnement ?
-#@ claims: aucun en propre (les dix réponses gouvernées sont C07, Démo 4.3)
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt) ; pour la session à la main, Claude Code sur l'hôte
 #@ services: postgres, cube, mcp-cube
 #@ accès: MCP Cube, HTTP - http://localhost:8081/mcp ; configuration pour Claude Code - bench/mcp-cube.json ; profil de sécurité - CUBE_PROFILE dans compose.yaml (global)

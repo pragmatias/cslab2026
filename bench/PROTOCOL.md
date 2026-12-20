@@ -1,4 +1,4 @@
-# Bench of part 04 (claim C64): protocol, committed before any execution
+# Bench of part 04 (demo 4.4): protocol, committed before any execution
 
 Question: for the same 15 questions, how does an agent do with raw SQL on gold (DBHub `readonly` plus
 `rules.md`) and with Cube's REST API (MCP Cube, token `global`)? The result is indicative: one pilot,
@@ -39,9 +39,9 @@ and only the tested server's tools allowed (`gold_open` is denied). It writes, u
 
 `tests/test_demo_4_4_bench.py::test_transcripts_are_scored` scores both folders and writes `output/demo_4_4_bench.json`.
 
-## Contract arm (claim C75), added on 2026-12-08, before any run
+## Contract arm (demo 4.5), added on 2026-12-08, before any run
 
-The knowledge-graph arm (C65) cannot run on this host (not enough video memory for a local model). The
+The knowledge-graph arm cannot run on this host (not enough video memory for a local model). The
 replacement asks the same kind of question, "what does the contract say", of agents that read the three
 fictional SLA contracts through `mcp_cube/contracts_server.py` (tools `list_contracts`, `read_contract`,
 `search_contracts`, read-only, port 8082). Five questions (`bench/contracts.py`, K01-K05), truth in
@@ -181,12 +181,12 @@ written and committed before either is run.
 
 ## Move of 2026-12-12: transcripts named after their demo
 
-Paths only; no transcript, question, truth or score changes. `output/bench/claude-code/<arm>/` (C64) and
-`output/bench/_discarded/` move to `output/demo_4_4_transcripts/`; `output/bench/claude-code/mcp-contracts/` (C75)
+Paths only; no transcript, question, truth or score changes. `output/bench/claude-code/<arm>/` (demo 4.4) and
+`output/bench/_discarded/` move to `output/demo_4_4_transcripts/`; `output/bench/claude-code/mcp-contracts/` (demo 4.5)
 moves to `output/demo_4_5_transcripts/claude-code/mcp-contracts/`. The files are copied byte for byte.
-The outputs follow: `C64_bench.json` becomes `demo_4_4_bench.json`, `C64_protocol.json` `demo_4_1_protocol.json`,
-`C64_protocol_silver.json` `demo_4_4_protocol_silver.json`, `C75_bench.json` `demo_4_5_bench.json`. Above, paths
-are rewritten to the new names, except the 2026-12-09 note that no `output/bench/` folder existed then.
+The outputs take the number of their demo: `demo_4_4_bench.json`, `demo_4_1_protocol.json`,
+`demo_4_4_protocol_silver.json`, `demo_4_5_bench.json`. Above, paths are
+rewritten to the new names, except the 2026-12-09 note that no `output/bench/` folder existed then.
 
 ## Change of 2026-12-16: Claude Code only
 
@@ -212,7 +212,7 @@ The second went to `output/replay/`.
 
 - **Reference**: the first run of 2026-12-16 stays in `output/demo_4_4_transcripts/claude-code/mcp-cube/`, by the
   human's decision, taken after the scores of the runs were known. It is the only one of the three with Q12 right.
-- **The two other runs** are kept, byte for byte, in `output/demo_4_4_transcripts/_runs/mcp-cube/`: `2026-12-09/`
+- **The two other runs** are kept in `output/demo_4_4_transcripts/_runs/mcp-cube/`: `2026-12-09/`
   (Claude Code 2.1.340) and `2026-12-16-rejeu/` (copied from
   `output/replay/demo_4_4/mcp-cube/`). The `meta.json` of 2026-12-09 writes the model `haiku`, the alias passed
   then; the streams (`Qnn.jsonl`) of all three runs name `claude-haiku-5-5`.
@@ -225,5 +225,10 @@ The second went to `output/replay/`.
 ## Change of 2026-12-20: the notice of the three contracts
 
 Line 3 of `data/unstructured_docs/contrat_*.md`, the notice saying that the document is fictional, now reads "pour ce
-lab" instead of naming the lab by a number. The clauses, questions, truth, transcripts and scores do not change. The
-recorded sessions of the contract arm (C75) read the former line, and their transcripts still quote it.
+lab" instead of naming the lab by a number. The clauses, questions, truth, answers and scores do not change. The
+recorded sessions of the contract arm (demo 4.5) read the former line; in the transcripts of K02, K03
+and K05 the number was removed afterwards. The local user name in the paths the transcripts record was replaced by
+`cslab`, in both benches. K01 is kept as recorded.
+
+The same day, this file, the docstrings and the comments name the demos instead of the codes of the article's internal
+register. Text only: questions, truth, rules and scores do not change.

@@ -1,4 +1,4 @@
-"""C56 - Superset 6.1.0 and Metabase v0.65.8 connect to Cube's SQL API as to a PostgreSQL database;
+"""Demo 1.5 - Superset 6.1.0 and Metabase v0.65.8 connect to Cube's SQL API as to a PostgreSQL database;
 authentication goes through checkSqlAuth (cube/cube.js); a query on net_revenue returns the truth.
 
 Recorded in output/demo_1_5_bi_sql_api.json.

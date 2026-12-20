@@ -1,10 +1,10 @@
 """Demo 4.2 - The MCP server exposes two tools, no SQL, relays the model's descriptions, holds the security context.
 
-Replays examples/demo_4_2_mcp_server.py (no claim of its own; the ten governed answers are C07,
+Replays examples/demo_4_2_mcp_server.py (the ten governed answers are checked by
 demo 4.3). Asserted: the tools are cube_meta and cube_load, and no tool or argument carries SQL or an
 identity; cube_meta lists the members of the view with the descriptions of the Cube model, unchanged;
-the measures without a description are exactly the four shares of the total added in part 01 (C73),
-as the bench sessions of C64 saw them; cube_load answers under the server's profile (global), with the
+the measures without a description are exactly the four shares of the total added in part 01 (demo 1.4),
+as the bench sessions of demo 4.4 saw them; cube_load answers under the server's profile (global), with the
 ground truth.
 """
 import pytest
@@ -12,7 +12,7 @@ import pytest
 import demo_4_2_mcp_server
 
 LOAD_ARGUMENTS = ["dimensions", "filters", "limit", "measures", "order"]
-# The shares of the total (part 01, C73) carry no description in the model; the C64 bench ran on this model.
+# The shares of the total (demo 1.4) carry no description in the model; the bench (demo 4.4) ran on this model.
 UNDESCRIBED = [f"commerce_metrics.{m}" for m in
                ("net_revenue_share", "net_revenue_share_all_countries", "revenue_share", "revenue_share_all_categories")]
 

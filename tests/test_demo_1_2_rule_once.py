@@ -1,7 +1,7 @@
 """Demo 1.2 - The rule is written once, in Cube's YAML, and every user of the view reads it.
 
-Replays examples/demo_1_2_rule_once.py (no claim of its own; the eight paths are C06, the access
-policy is C70). The same SQL API query, as cube_global then cube_manager_fr, must give the ground
+Replays examples/demo_1_2_rule_once.py (the eight paths are checked by demo 1.6, the access
+policy by demo 3.1). The same SQL API query, as cube_global then cube_manager_fr, must give the ground
 truth of its scope (whole shop, France); the view must expose exactly the members its YAML includes.
 """
 import re

@@ -1,4 +1,4 @@
-"""C68 - Contract/practice gap: which partial refunds exceed the cap written in the contract of the customer's SLA?
+"""Demo 3.5 - Contract/practice gap: which partial refunds exceed the cap written in the contract of the customer's SLA?
 
 The SPARQL query (governance/queries/refund_cap_breaches.rq) runs on the Oxigraph projection loaded by
 governance/sync_to_oxigraph.py, where the caps were parsed from the text of the contracts. The ground truth

@@ -1,4 +1,4 @@
-"""Demo 1.3: replays the illustrative example examples/demo_1_3_average_of_averages.py (no claim).
+"""Demo 1.3: replays the illustrative example examples/demo_1_3_average_of_averages.py.
 It must run and write its output."""
 import demo_1_3_average_of_averages
 

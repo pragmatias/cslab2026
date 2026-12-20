@@ -1,6 +1,5 @@
 #@ titre: Démo 2.3 - Pré-agrégations et Cube Store
 #@ question: une requête couverte par un rollup est-elle servie par lui, avec les chiffres de la vérité terrain ? Le mode rollup-only refuse-t-il une requête non couverte ? Combien coûte chaque chemin, à titre indicatif ?
-#@ claims: C59, C08
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt) ; curl et jq sur l'hôte
 #@ services: postgres, cube, cubestore, cube-preagg, cube-rollup-only
 #@ accès: Cube sans pré-agrégation - localhost:4000 ; cube-preagg (construit les rollups) - localhost:4001 ; cube-rollup-only (Cube Store seul) - localhost:4002
@@ -41,6 +40,6 @@ TOKEN=$(docker compose --profile semantic run --rm -T tests python -c "import cl
 # endregion: uncovered
 
 # region: test
-# 5. Les tests de la démo : rollup et mode rollup-only (C59), puis latence indicative des trois chemins (C08)
+# 5. Les tests de la démo : rollup et mode rollup-only, puis latence indicative des trois chemins
 docker compose --profile semantic-preagg run --rm -T tests python -m pytest -p no:cacheprovider -v tests/test_demo_2_3_pre_aggregation.py tests/test_demo_2_3_latency.py
 # endregion: test

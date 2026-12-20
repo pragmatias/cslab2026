@@ -6,14 +6,14 @@ the tests, the examples and the bench transcripts of this repository.
 ## Run
 
 ```sh
-./validate.sh        # from scratch, every phase below; exit 0 = every claim holds
+./validate.sh        # from scratch, every phase below; exit 0 = every test passes
 ./validate.sh 1      # the demos of one part; ./validate.sh 1.3: one demo; ./validate.sh --list
 ```
 
 ## Demos by hand
 
 `demo.sh` shows and replays the demos of the article; it checks nothing (`validate.sh` does).
-Each demo is a file in `demos/`: a card (`#@` lines: question, claims, prerequisites, services, access,
+Each demo is a file in `demos/`: a card (`#@` lines: question, prerequisites, services, access,
 output, validation) and the commands the article shows, in `# region:` blocks.
 Comments in `demos/` are in French, like the article.
 
@@ -42,9 +42,9 @@ under `output/replay/`; only `REFERENCE=1` replaces the reference transcripts). 
    `mcp-cube`, `mcp-contracts`, then `metabase/init_metabase.py`;
 4. pytest on `tests/` except the governance files (one `tests/test_demo_<n>_*.py` per demo; several of them run
    the matching `examples/demo_<n>_*.py`, whose JSON lands in `output/`);
-5. governance: the BI, MCP and pre-aggregation services stop first (Cube stays, C63 needs it), then
-   OpenMetadata and Oxigraph, `om-ingest`, `governance/sync_to_oxigraph.py`, pytest on C61, C62, C63, C68 and the
-   ontology of demo 3.4 (`GOV` in `validate.sh`);
+5. governance: the BI, MCP and pre-aggregation services stop first (Cube stays, demo 3.5 needs it), then
+   OpenMetadata and Oxigraph, `om-ingest`, `governance/sync_to_oxigraph.py`, pytest on the tests of
+   demos 3.3 to 3.5 (`GOV` in `validate.sh`);
 6. `docker compose down`, exit status of the two pytest runs.
 
 Prerequisites: Docker with Compose v2, `curl` and `jq` for the demos, Claude Code to replay the bench,
@@ -100,11 +100,11 @@ the questions and the scoring are committed before each run; any change after a 
   uses the same server and tools as `mcp-postgres`, without `rules.md` (revision 3). The two `mcp-silver` arms
   (revision 4) query the `silver` schema through the DBHub source `silver_ro`, as `role_bench_silver`, which cannot
   read `gold` or `raw`; one with `bench/rules_silver.md`, one without any rules text.
-- `bench/run_contracts.sh claude-code` and `bench/contracts.py`: the contract arm (C75, five questions K01 to K05).
+- `bench/run_contracts.sh claude-code` and `bench/contracts.py`: the contract arm (demo 4.5, five questions K01 to K05).
 - Both runners use `claude-haiku-5-5` unless `MODEL` is set, and write a replayed run under `output/replay/` (ignored
   by git); `REFERENCE=1` writes the reference transcripts under `output/demo_4_4_transcripts/` or `output/demo_4_5_transcripts/`.
 - `bench/mcp-*.json`: the MCP client configurations.
-- Transcripts: `output/demo_4_4_transcripts/<client>/<arm>/` for the bench (C64), `output/demo_4_5_transcripts/<client>/mcp-contracts/` for the contract arm (C75) (`Qnn.jsonl` full stream, `Qnn.txt` final answer, `meta.json`:
+- Transcripts: `output/demo_4_4_transcripts/<client>/<arm>/` for the bench (demo 4.4), `output/demo_4_5_transcripts/<client>/mcp-contracts/` for the contract arm (demo 4.5) (`Qnn.jsonl` full stream, `Qnn.txt` final answer, `meta.json`:
   model and date, with the server and the Claude Code version for the bench, the client and its version for the contract arm). `output/demo_4_4_transcripts/_discarded/` keeps the defective first run (revision 2);
   `output/demo_4_4_transcripts/_runs/mcp-cube/` the two other runs of the `mcp-cube` arm (note of 2026-12-16), scored
   into `output/demo_4_4_runs.json`.
@@ -116,10 +116,10 @@ the questions and the scoring are committed before each run; any change after a 
 
 `dbt/` (generator, loader, dbt project, Ossie export in `dbt/project/osi/`) · `postgres/init/` (databases, login roles)
 · `cube/` (model, `cube.js`) · `superset/` · `metabase/` · `streamlit/` (app, test image)
-· `scenario_a/` (`v1`, `v2`: the copied definitions of scenario A, C72) · `dbhub/` (`dbhub.toml`)
+· `scenario_a/` (`v1`, `v2`: the copied definitions of scenario A, demo 3.2) · `dbhub/` (`dbhub.toml`)
 · `mcp_cube/` (`server.py`, `contracts_server.py`, image `cslab-mcp:1`) · `bench/` (above)
 · `governance/` (`ingest.sh`, `workflows/`, `ontology.ttl`, `queries/*.rq`, `sync_to_oxigraph.py`)
-· `data/` (`raw/`, `dbt-artifacts/`, `unstructured_docs/`) · `tests/` (`truth.py`, one file per demo, named like its output; the claim is in its docstring)
+· `data/` (`raw/`, `dbt-artifacts/`, `unstructured_docs/`) · `tests/` (`truth.py`, one file per demo, named like its output; what it checks is in its docstring)
 · `examples/` (scripts a demo runs by hand; tests replay them) · `output/` (results quoted by the article, bench transcripts).
 
 Every file in `output/` is named after the demo that quotes it: `demo_<part>_<n>_<subject>` (for example

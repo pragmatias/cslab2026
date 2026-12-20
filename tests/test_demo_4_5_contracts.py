@@ -1,4 +1,4 @@
-"""C75: an agent (Claude Code) reads the three SLA contracts through an MCP server.
+"""Demo 4.5 - an agent (Claude Code) reads the three SLA contracts through an MCP server.
 
 Two tests. The first checks the protocol before any run: the server exposes exactly three read-only
 tools, the text of the contracts carries what the five questions ask (cap, delay, clause of total

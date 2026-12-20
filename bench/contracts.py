@@ -1,8 +1,8 @@
-"""Contract arm of part 04 (claim C75): five questions on the three SLA contracts, fixed before any run.
+"""Contract arm of part 04 (demo 4.5): five questions on the three SLA contracts, fixed before any run.
 
 Truth: the caps of tests/truth.py (written by hand from the contracts) and the codes of the contracts;
 the clause of total refund is read from the text by tests/test_demo_4_5_contracts.py.
-Same answer format and same tolerance as the bench of C64 (score.py).
+Same answer format and same tolerance as the bench of demo 4.4 (score.py).
 """
 import sys
 from decimal import Decimal

@@ -1,4 +1,4 @@
-"""C69 - Scenario A security: PostgreSQL row-level security, column privileges and a masking view.
+"""Demo 3.1 - Scenario A security: PostgreSQL row-level security, column privileges and a masking view.
 
 Read as role_manager_fr (NOSUPERUSER, NOBYPASSRLS), the gold returns only country = 'FR', refuses
 the column unit_cost, and exposes customer_email only through a view that masks it. The view is

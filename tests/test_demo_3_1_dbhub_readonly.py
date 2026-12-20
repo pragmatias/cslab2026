@@ -1,4 +1,4 @@
-"""C71: the DBHub `readonly` option is a guardrail on the statement text, not a permission boundary;
+"""Demo 3.1 - the DBHub `readonly` option is a guardrail on the statement text, not a permission boundary;
 the second layer is the PostgreSQL role. Two DBHub sources, same role (role_global), MCP over HTTP."""
 import json
 import uuid

@@ -1,4 +1,4 @@
-"""C57 - Fan-out at three grains: orders (shipping), order lines (items) and payments (collected).
+"""Demo 2.2 - Fan-out at three grains: orders (shipping), order lines (items) and payments (collected).
 
 The naive question is items_gross_revenue, shipping_revenue and collected_amount by
 category x payment_method. The naive SQL joins fct_orders, fct_order_items and fct_payments,

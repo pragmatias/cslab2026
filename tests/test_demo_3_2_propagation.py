@@ -1,4 +1,4 @@
-"""C72 - Test 2: one business rule changes ("active customer", v1 -> v2). How many artefacts change in
+"""Demo 3.2 - Test 2: one business rule changes ("active customer", v1 -> v2). How many artefacts change in
 scenario A (the rule copied in Superset, Metabase, Streamlit mode 1, rules.md) and in scenario B (the
 Cube model)? After the switch, do the consumers of B equal the v2 ground truth, and after how long?
 

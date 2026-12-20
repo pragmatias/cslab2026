@@ -1,6 +1,5 @@
 #@ titre: Démo 3.2 - Quand la règle change : la propagation de « client actif »
 #@ question: la définition de « client actif » passe de v1 à v2 : combien d'artefacts changent dans le scénario A et dans le scénario B, et au bout de combien de temps chaque consommateur rend-il la vérité v2 ?
-#@ claims: C72
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt) ; curl et jq sur l'hôte
 #@ services: postgres, cube, superset, metabase, streamlit
 #@ accès: la règle v1 - cube/model/cubes/customers.yml ; la règle v2 - cube/versions/customers.v2.yml ; le scénario A - scenario_a/v1 et scenario_a/v2

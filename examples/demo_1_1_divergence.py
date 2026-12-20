@@ -3,7 +3,7 @@
 Each query is one an analyst could write in a consumer of scenario A (a Superset chart, a Metabase
 question, the Streamlit app, an agent reading rules.md). Each forgets one rule of the governed
 definition, and only one. They run on gold as role_global; the reference is tests/truth.py.
-Illustration only (no claim): the gaps depend on this synthetic dataset.
+Illustration only: the gaps depend on this synthetic dataset.
 """
 import json
 from decimal import Decimal

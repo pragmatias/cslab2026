@@ -1,6 +1,5 @@
 #@ titre: Démo 2.1 - Cubes et vues YAML sur la gold dbt
 #@ question: les membres de la vue commerce_metrics, demandés par leur nom, rendent-ils la vérité terrain, chaque mesure avec le filtre de son grain ?
-#@ claims: aucun en propre (les huit chemins sont C06, la démultiplication des jointures C57)
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt) ; curl et jq sur l'hôte
 #@ services: postgres, cube
 #@ accès: Cube, API REST - localhost:4000, jeton JWT signé avec CUBEJS_API_SECRET (le conteneur de tests le signe)

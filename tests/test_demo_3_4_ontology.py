@@ -1,7 +1,7 @@
 """Demo 3.4 - The ontology loaded in Oxigraph is the file, and the projection speaks only its vocabulary.
 
-Replays examples/demo_3_4_ontology.py (no claim of its own; the answers the graph gives are C63 and
-C68, demo 3.5). Asserted: Oxigraph holds exactly the classes and properties ontology.ttl declares;
+Replays examples/demo_3_4_ontology.py (the answers the graph gives are checked by
+demo 3.5). Asserted: Oxigraph holds exactly the classes and properties ontology.ttl declares;
 every class a projected node carries and every property it uses is declared there; the cubes, metrics,
 contracts and orders were projected. Not asserted: the nodes a property points to without the type of
 its range (RDFS infers that type, it forbids nothing), recorded as observed.

@@ -1,6 +1,5 @@
 #@ titre: Démo 1.3 - Le ratio non additif
 #@ question: la moyenne des paniers moyens d'une table agrégée rend-elle le panier moyen ? Et Cube, sous cinq filtres ?
-#@ claims: C25
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt)
 #@ services: postgres, cube
 #@ accès: PostgreSQL - localhost:5432, base warehouse - role_global, mot de passe PG_GLOBAL_PASSWORD dans .env

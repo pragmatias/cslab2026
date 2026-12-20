@@ -1,4 +1,4 @@
-"""Demo 4.1 - The protocol of the bench, checked before any session: the naive join, measured (C64).
+"""Demo 4.1 - The protocol of the bench, checked before any session: the naive join, measured.
 
 The 15 questions of bench/questions.py (10 governed, two of them simple, and 5 exploratory) each have a
 ground truth (bench/score.py on tests/truth.py). The raw SQL written with the grains in mind equals that

@@ -1,4 +1,4 @@
-"""C70 - Scenario B security: an access_policy on the view commerce_metrics (Cube v1.8.37).
+"""Demo 3.1 - Scenario B security: an access_policy on the view commerce_metrics (Cube v1.8.37).
 
 Group manager_fr: row_level on country (from the security context), unit_cost outside member_level
 (refused), customer_email outside member_level but inside member_masking (masked value). Group

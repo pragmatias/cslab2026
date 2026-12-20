@@ -1,6 +1,5 @@
 #@ titre: Démo 4.1 - La jointure naïve, mesurée
 #@ question: avant toute session d'agent, le protocole du banc tient-il : quinze questions, une vérité terrain chacune, un SQL de référence exact là où le SQL brut doit réussir, et une jointure naïve fausse sur Q09 ?
-#@ claims: C64 (le protocole ; les sessions sont la Démo 4.4)
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt)
 #@ services: postgres
 #@ accès: PostgreSQL - localhost:5432, base warehouse - role_global, mot de passe dans .env ; les questions - bench/questions.py

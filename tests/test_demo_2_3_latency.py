@@ -1,4 +1,4 @@
-"""C08 - Indicative cost of one query: net_revenue by country and month, same scope, three paths.
+"""Demo 2.3 - Indicative cost of one query: net_revenue by country and month, same scope, three paths.
 
   gold SQL     the equivalent SQL run alone on the PostgreSQL gold (the floor, no Cube)
   Cube         the `cube` service (:4000), no pre-aggregation: Cube generates the SQL and PostgreSQL runs it

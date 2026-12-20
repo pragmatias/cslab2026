@@ -1,5 +1,5 @@
 #@ titre: Rejouer toute la série
-#@ question: les claims de type test des parties 1 à 4 sont-ils tous dans l'état attendu, sur un lab reconstruit de zéro ?
+#@ question: les tests des parties 1 à 4 passent-ils tous, sur un lab reconstruit de zéro ?
 #@ sortie: output/demos/serie.log
 
 # region: serie

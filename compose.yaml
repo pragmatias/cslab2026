@@ -39,7 +39,7 @@ services:
     image: postgres:19.0-alpine
     network_mode: host
     mem_limit: 512m
-    shm_size: 128m   # parallel queries use /dev/shm; Docker's default 64 MB is too small for the fan-out join (C57)
+    shm_size: 128m   # parallel queries use /dev/shm; Docker's default 64 MB is too small for the fan-out join (demo 2.2)
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       DBT_PASSWORD: ${DBT_PASSWORD}
@@ -273,7 +273,7 @@ services:
       retries: 30
 
   # MCP contracts (profile mcp-contracts): FastMCP server over the three fictional SLA contracts,
-  # read-only, for the contract arm of part 04 (claim C75). Needs no database.
+  # read-only, for the contract arm of part 04 (demo 4.5). Needs no database.
   mcp-contracts:
     build: ./mcp_cube
     image: cslab-mcp:1

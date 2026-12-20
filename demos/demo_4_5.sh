@@ -1,6 +1,5 @@
 #@ titre: Démo 4.5 - Lire un contrat : le graphe de connaissances est remplacé par des agents
 #@ question: le serveur MCP des contrats expose-t-il trois outils en lecture seule, et le texte des contrats porte-t-il ce que demandent les cinq questions ? Que répond Claude Code dans les sessions que l'humain a déposées ?
-#@ claims: C75
 #@ prérequis: aucun service de données ; jq sur l'hôte ; pour rejouer une session : Claude Code sur l'hôte, un modèle
 #@ services: mcp-contracts
 #@ accès: MCP contrats, HTTP - http://localhost:8082/mcp ; les contrats - data/unstructured_docs/contrat_*.md ; transcriptions - output/demo_4_5_transcripts/<client>/mcp-contracts/Knn.txt ; sessions rejouées - output/replay/demo_4_5/<client>/Knn.txt

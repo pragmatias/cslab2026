@@ -1,6 +1,5 @@
 #@ titre: Démo 3.4 - L'ontologie du lab
 #@ question: Oxigraph tient-il exactement le vocabulaire de governance/ontology.ttl, et la projection du modèle Cube et des contrats n'emploie-t-elle que ce vocabulaire ?
-#@ claims: aucun en propre (les réponses du graphe sont C63 et C68, Démo 3.5)
 #@ prérequis: ./demo.sh governance (la synchronisation charge l'ontologie et la projection) ; curl et jq sur l'hôte
 #@ services: postgres, oxigraph
 #@ en-service: oxigraph

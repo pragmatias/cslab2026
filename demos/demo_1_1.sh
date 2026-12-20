@@ -1,6 +1,5 @@
 #@ titre: Démo 1.1 - Quatre requêtes plausibles, une règle oubliée chacune
 #@ question: quatre requêtes SQL plausibles sur la gold rendent-elles le chiffre d'affaires net et le panier moyen de la référence ?
-#@ claims: aucun (illustration du scénario A)
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt)
 #@ services: postgres
 #@ accès: PostgreSQL - localhost:5432, base warehouse - role_global, mot de passe PG_GLOBAL_PASSWORD dans .env

@@ -1,4 +1,4 @@
-"""C06 - net_revenue and aov_net read through eight paths equal the ground truth (tests/truth.py).
+"""Demo 1.6 - net_revenue and aov_net read through eight paths equal the ground truth (tests/truth.py).
 
 Paths: SQL on gold (scenario A, the governed rule written by hand), Cube SQL API, Cube REST API,
 Superset SQL Lab and Metabase native query (both on Cube's SQL API), Streamlit (its three modes,

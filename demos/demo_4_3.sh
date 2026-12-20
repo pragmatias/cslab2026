@@ -1,6 +1,5 @@
 #@ titre: Démo 4.3 - Dix questions gouvernées, des références de membres, la vérité
 #@ question: les dix questions gouvernées du banc, écrites comme des références de membres de la vue et envoyées par le protocole MCP, rendent-elles la vérité terrain ? La vue porte-t-elle ce que demandent les cinq questions exploratoires ?
-#@ claims: C07
 #@ prérequis: ./demo.sh setup, étapes 1 à 4 (l'entrepôt) ; jq sur l'hôte
 #@ services: postgres, cube, mcp-cube
 #@ accès: MCP Cube, HTTP - http://localhost:8081/mcp

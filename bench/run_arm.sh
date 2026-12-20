@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Human arm of the bench (C64): runs the 15 questions of bench/questions.py against ONE server, one
+# Human arm of the bench (demo 4.4): runs the 15 questions of bench/questions.py against ONE server, one
 # Claude Code session per question, in an empty working directory, with the built-in tools off.
 # Usage (from the lab root, the server already up):
 #   [MODEL=<model>] bench/run_arm.sh mcp-postgres|mcp-postgres-norules|mcp-cube|mcp-silver|mcp-silver-norules

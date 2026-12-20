@@ -1,4 +1,4 @@
-"""C22 - dbt-core 1.12.8 reads the Ossie document in dbt/project/osi/ and writes target/osi_document.json.
+"""Demo 2.4 - dbt-core 1.12.8 reads the Ossie document in dbt/project/osi/ and writes target/osi_document.json.
 
 The pipeline (profile data) copies the artifact to data/dbt-artifacts/. The test compares the
 authored document with the exported one (datasets, metrics, expressions), then runs each
@@ -69,7 +69,7 @@ def test_dbt_reads_osi_and_writes_osi_document(output_dir):
     (output_dir / "demo_2_4_export_ossie.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (output_dir / "demo_2_4_osi_document.json").write_text(json.dumps(exported, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # What the claim states: dbt read the document and wrote the artifact, version and datasets intact.
+    # What the demo states: dbt read the document and wrote the artifact, version and datasets intact.
     assert exported["version"] in ("0.1.0", "0.1.1")
     assert report["exported_datasets"] == report["written_datasets"]
     assert set(a_expr) <= set(e_expr)

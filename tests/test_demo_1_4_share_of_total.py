@@ -1,4 +1,4 @@
-"""C73 - A multi_stage measure (grain: keep_only: []) computes each category's share of the total.
+"""Demo 1.4 - A multi_stage measure (grain: keep_only: []) computes each category's share of the total.
 
 Without filter the shares sum to 1; with a filter on category the total is filtered too and the
 share becomes 1.0, unless the measure excludes that filter from the total (filter: exclude).

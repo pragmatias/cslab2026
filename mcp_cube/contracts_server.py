@@ -1,7 +1,7 @@
 """MCP server over the three fictional SLA contracts (profile mcp-contracts): the contract arm of part 04.
 
 Three tools, read-only, no network and no database: list the contracts, read one, search a word.
-It stands in for the knowledge-graph arm that the host cannot run (claim C65): an agent reads the
+It stands in for the knowledge-graph arm that the host cannot run: an agent reads the
 same documents a graph index would have been built from.
 """
 import os

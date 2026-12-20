@@ -2,7 +2,7 @@
 
 aov_net and gross_margin_pct are right on each row of gold.daily_sales / gold.daily_category_margin.
 A tool that averages those rows (AVG) returns an average of averages; the governed value is the
-ratio of the sums over the whole scope (tests/truth.py). Illustration only (no claim).
+ratio of the sums over the whole scope (tests/truth.py). Illustration only.
 """
 import json
 from decimal import Decimal

@@ -1,6 +1,5 @@
 #@ titre: Démo 1.6 - La sonde : huit lectures, une valeur
 #@ question: net_revenue et aov_net lus par huit chemins (SQL sur la gold, SQL API et API REST de Cube, Superset, Metabase, trois modes de Streamlit) rendent-ils la même valeur que la vérité terrain ?
-#@ claims: C06
 #@ prérequis: ./demo.sh setup (entrepôt, Cube et les outils de BI)
 #@ services: postgres, cube, superset, metabase, streamlit
 #@ accès: Streamlit - http://localhost:8501

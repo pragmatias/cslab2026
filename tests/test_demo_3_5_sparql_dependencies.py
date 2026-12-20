@@ -1,4 +1,4 @@
-"""C63 - Does a SPARQL query on the projected Cube model answer "which metrics depend on payments"?
+"""Demo 3.5 - Does a SPARQL query on the projected Cube model answer "which metrics depend on payments"?
 
 The oracle is Cube itself: for each measure the view commerce_metrics exposes, the SQL Cube generates
 (/cubejs-api/v1/sql) reads gold.fct_payments or it does not. The SPARQL answer (property path
